@@ -11,19 +11,9 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import BernoulliNB
 
-from common import DATA, REPORTS, SEED, ece, top_k
+from common import DATA, REPORTS, SEED, ece, keep_some_symptoms, top_k
 
 rng = np.random.default_rng(SEED)
-
-
-def keep_k(X, k):
-    """Keep at most k of each row's symptoms (random), like a user who mentions only a few."""
-    out = np.zeros_like(X)
-    for i, row in enumerate(X):
-        on = np.flatnonzero(row)
-        if len(on):
-            out[i, rng.choice(on, size=min(k, len(on)), replace=False)] = 1
-    return out
 
 
 def main():
@@ -40,7 +30,7 @@ def main():
 
     rows = []
     for k in [1, 2, 3, 4, 5, None]:
-        Xk = X_va if k is None else keep_k(X_va, k)
+        Xk = X_va if k is None else keep_some_symptoms(X_va, rng, k, k)
         for name, f in models.items():
             p = f(Xk)
             rows.append({"symptoms_given": "all" if k is None else k, "model": name,

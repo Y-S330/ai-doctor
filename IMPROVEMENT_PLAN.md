@@ -29,7 +29,8 @@ Not "smarter AI", but a better **tool** for this one job:
 | A1 | **Curate** the 773-disease dataset: keep conditions a symptom checker should cover; leave out injuries, poisonings, pregnancy complications, substance abuse, and ultra-rare or vague labels; merge near-duplicates; require enough examples. Target **~100–150 common conditions**. Remove duplicates **before** splitting into train/validation/test (no leakage). | curated list + data card |
 | A2 | **Benchmark** on the same split: Bernoulli Naive Bayes, Logistic Regression, Random Forest, Gradient Boosting, small neural net (MLP). Metrics: top-1 / top-3 / top-5 accuracy, macro-F1, log-loss, calibration error. Old model as "before". | `ml-model/reports/` with tables + charts |
 | A3 | **Pick the winner** (accuracy *and* calibration *and* speed); calibrate probabilities; choose the "uncertain" threshold on the validation set; final score on the untouched test set. Plus a **real-world sanity check**: ~30 hand-written textbook cases (e.g. "burning when peeing + frequent urination" → UTI) scored separately, because the dataset is generated, not from real patients. | model card with honest numbers |
-| A4 | **Training pipeline as a script** (`train.py`), reproducible (fixed seed, pinned versions), plus the notebook for the presentation. | one command retrains everything |
+| A4 | **Training pipeline as a script** (`train.py`), reproducible (fixed seed, pinned versions). The presentation notebook moves to Phase G. | one command retrains everything |
+| A5 | **After Phase B:** feed each condition's real common symptoms (from the knowledge layer) back into training, to fill gaps in the generated dataset (e.g. it never lists sneezing for the common cold). Re-check textbook cases. | textbook top-3 clearly above 73% |
 
 ## Phase B: Medical knowledge layer (EN + AR)
 | # | Step |
@@ -104,6 +105,13 @@ D and E need C's response format. Each batch: build → test → commit → shor
 - **Frontend**: 0 lint errors (was 4): no setState inside effects, no ref reads during render, router navigation instead of `window.location`, no debug `console.log`, alt text on images; browser console clean (no hydration errors).
 - **ML pipeline**: shared `common.py` (paths + metrics, no duplicate code); the duplicated `regurgitation` column is merged (245 symptoms); HGB benchmark uses the stable learning rate.
 - **Tests**: API test grew to 30 checks (deleting an account also deletes its chats; test users are removed).
+
+## Batch 2 result (A3 + A4) — done
+- `ml-model/pipeline/train.py`: one command; model saved as plain number tables (`ml-model/model/`), no pickle.
+- Bernoulli Naive Bayes + realistic 1-4 symptom training copies + a probability floor (fixes ~0% "vetoes").
+- Test split, typical-user input: top-1 53.5%, top-3 77.6%; all symptoms: top-1 89.6%, top-3 98.4%.
+- Confidence levels: high ≥ 60% (right 91% of the time on test), low < 30% → "not confident, see a GP".
+- Textbook cases: top-1 48%, top-3 73% — honest gap vs generated data; A5 addresses it. Details: `ml-model/reports/model_card.md`.
 
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.
