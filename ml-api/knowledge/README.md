@@ -1,0 +1,30 @@
+# Knowledge layer (English + Arabic)
+
+Plain data files the ML API reads to explain a prediction. No code runs here except the checker.
+
+| File | What it holds |
+|---|---|
+| `categories.json` | Body areas used to group symptoms in the symptom picker. |
+| `specialists.json` | Which kind of doctor to see, in English and Arabic. |
+| `urgency.json` | The 4 urgency levels and what each one tells the user. |
+| `symptoms.json` | Every symptom the model knows: display name EN/AR, body area, other words people use. |
+| `conditions/*.json` | Every condition, one file per body area: name, short description, common symptoms, what you can do, when to see a doctor, specialist, urgency. |
+| `red_flags.json` | Emergency rules: symptom combinations that mean "get help now", whatever the model says. |
+| `check_knowledge.py` | Automatic check that everything above is complete and consistent. Run it after any edit. |
+
+## Rules for editing
+- **Keys must match the model exactly.** Symptom keys = `ml-model/data/symptoms.json`, condition keys =
+  `ml-model/data/classes.json` (written by `ml-model/pipeline/curate.py`). The checker fails if one is missing or misspelled.
+- Every text has both `en` and `ar`.
+- Wording is plain and careful: "possible condition", never "you have". No medicine doses.
+- Content is general health information in plain words, in line with public sources such as MedlinePlus and
+  the NHS. It is not medical advice and was not reviewed by a doctor (stated in the app).
+
+## Who reads these files
+- `ml-api` (Batch C) — shows names, advice, urgency and red flags to the user.
+- `ml-model/pipeline/train.py` (step A5) — uses each condition's `common_symptoms` to fill gaps in the dataset.
+
+```
+cd ml-api
+venv\Scripts\python knowledge\check_knowledge.py
+```

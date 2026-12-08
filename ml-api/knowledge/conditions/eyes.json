@@ -1,0 +1,112 @@
+{
+  "allergic conjunctivitis": {
+    "name": {"en": "Eye allergy (allergic conjunctivitis)", "ar": "حساسية العين"},
+    "about": {"en": "Itchy, red, watery eyes caused by allergy, for example to pollen, dust or pets. Not contagious.", "ar": "حكة واحمرار ودموع في العينين بسبب الحساسية، مثلًا من حبوب اللقاح أو الغبار أو الحيوانات. غير معدية."},
+    "common_symptoms": ["itchiness of eye", "eye redness", "lacrimation", "eyelid swelling", "sneezing"],
+    "advice": {"en": ["Avoid rubbing your eyes; use cool compresses.", "Pharmacy anti-allergy eye drops can help.", "Avoid the trigger when you can."],
+               "ar": ["تجنب فرك العينين واستخدم كمادات باردة.", "قطرات العين المضادة للحساسية من الصيدلية قد تساعد.", "تجنب المسبب قدر الإمكان."]},
+    "see_doctor_if": {"en": ["Your eye is painful or your vision changes.", "It does not improve with drops."],
+                      "ar": ["كانت عينك مؤلمة أو تغيرت رؤيتك.", "لم تتحسن بالقطرات."]},
+    "specialist": "ophthalmologist", "urgency": "self_care"
+  },
+  "blepharitis": {
+    "name": {"en": "Eyelid inflammation (blepharitis)", "ar": "التهاب الجفن"},
+    "about": {"en": "Inflamed, red and crusty eyelid edges. Common, long-lasting, but rarely serious.", "ar": "التهاب واحمرار وقشور على حواف الجفون. شائع ومزمن لكنه نادرًا ما يكون خطيرًا."},
+    "common_symptoms": ["itchy eyelid", "eyelid swelling", "eye redness", "eye burns or stings", "eyelid lesion or rash"],
+    "advice": {"en": ["Clean the eyelid edges daily with warm water.", "Use a warm compress for 5-10 minutes.", "Avoid eye make-up while it is sore."],
+               "ar": ["نظّف حواف الجفون يوميًا بماء دافئ.", "ضع كمادة دافئة لمدة 5-10 دقائق.", "تجنب مكياج العين أثناء الالتهاب."]},
+    "see_doctor_if": {"en": ["It does not improve after a few weeks of cleaning.", "Your vision changes or the eye is painful."],
+                      "ar": ["لم يتحسن بعد عدة أسابيع من التنظيف.", "تغيرت رؤيتك أو كانت العين مؤلمة."]},
+    "specialist": "ophthalmologist", "urgency": "self_care"
+  },
+  "cataract": {
+    "name": {"en": "Cataract", "ar": "المياه البيضاء (إعتام عدسة العين)"},
+    "about": {"en": "The lens of the eye slowly becomes cloudy, making vision blurry or dim, mostly with age. Surgery works well.", "ar": "تصبح عدسة العين معتمة تدريجيًا فتتشوش الرؤية أو تضعف، غالبًا مع التقدم في العمر. الجراحة فعالة جدًا."},
+    "common_symptoms": ["diminished vision", "cloudy eye", "double vision"],
+    "advice": {"en": ["Use brighter lighting for reading.", "Be careful driving at night."],
+               "ar": ["استخدم إضاءة أقوى للقراءة.", "كن حذرًا عند القيادة ليلًا."]},
+    "see_doctor_if": {"en": ["Your vision is getting worse.", "Vision changes suddenly (urgent)."],
+                      "ar": ["كانت رؤيتك تسوء.", "تغيرت الرؤية فجأة (عاجل)."]},
+    "specialist": "ophthalmologist", "urgency": "see_doctor"
+  },
+  "chalazion": {
+    "name": {"en": "Chalazion (eyelid lump)", "ar": "البَرَد (كيس دهني في الجفن)"},
+    "about": {"en": "A painless lump in the eyelid from a blocked oil gland. Often goes away in a few weeks.", "ar": "كتلة غير مؤلمة في الجفن بسبب انسداد غدة دهنية. يزول غالبًا خلال بضعة أسابيع."},
+    "common_symptoms": ["mass on eyelid", "eyelid swelling", "swollen eye"],
+    "advice": {"en": ["Hold a warm compress on it for 10 minutes, 3-4 times a day.", "Do not squeeze it."],
+               "ar": ["ضع كمادة دافئة عليه لمدة 10 دقائق، 3-4 مرات يوميًا.", "لا تعصره."]},
+    "see_doctor_if": {"en": ["It lasts more than a month or keeps coming back.", "It becomes red and painful or affects vision."],
+                      "ar": ["استمر أكثر من شهر أو تكرر.", "أصبح محمرًا ومؤلمًا أو أثر على الرؤية."]},
+    "specialist": "ophthalmologist", "urgency": "self_care"
+  },
+  "conjunctivitis (pink eye)": {
+    "name": {"en": "Pink eye (conjunctivitis)", "ar": "التهاب الملتحمة (العين الوردية)"},
+    "about": {"en": "Inflammation of the eye's surface from a virus or bacteria, with redness and sticky discharge. Often contagious.", "ar": "التهاب سطح العين بسبب فيروس أو بكتيريا، مع احمرار وإفرازات لزجة. غالبًا معدٍ."},
+    "common_symptoms": ["eye redness", "white discharge from eye", "itchiness of eye", "lacrimation", "foreign body sensation in eye"],
+    "advice": {"en": ["Clean the eyes with cooled boiled water and clean cotton.", "Wash hands often and do not share towels.", "Do not wear contact lenses until it clears."],
+               "ar": ["نظّف العينين بماء مغلي مبرد وقطن نظيف.", "اغسل يديك كثيرًا ولا تشارك المناشف.", "لا ترتدِ العدسات اللاصقة حتى يزول."]},
+    "see_doctor_if": {"en": ["The eye is painful, sensitive to light or vision is blurred.", "A newborn baby has it, or it lasts more than a week."],
+                      "ar": ["كانت العين مؤلمة أو حساسة للضوء أو الرؤية مشوشة.", "أصيب به رضيع حديث الولادة، أو استمر أكثر من أسبوع."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "cornea infection": {
+    "name": {"en": "Infection of the cornea (keratitis)", "ar": "التهاب القرنية"},
+    "about": {"en": "Infection of the clear front of the eye, often linked to contact lenses. It can damage sight without quick treatment.", "ar": "عدوى في الجزء الشفاف الأمامي من العين، ترتبط غالبًا بالعدسات اللاصقة. قد تضر البصر إذا لم تُعالج بسرعة."},
+    "common_symptoms": ["pain in eye", "eye redness", "diminished vision", "lacrimation", "foreign body sensation in eye"],
+    "advice": {"en": ["Remove contact lenses and do not wear them again until checked.", "Do not use old eye drops."],
+               "ar": ["انزع العدسات اللاصقة ولا ترتدِها حتى يتم الفحص.", "لا تستخدم قطرات عين قديمة."]},
+    "see_doctor_if": {"en": ["Eye pain with redness and blurred vision: see an eye doctor today."],
+                      "ar": ["ألم في العين مع احمرار وتشوش الرؤية: راجع طبيب العيون اليوم."]},
+    "specialist": "ophthalmologist", "urgency": "urgent"
+  },
+  "dry eye of unknown cause": {
+    "name": {"en": "Dry eye", "ar": "جفاف العين"},
+    "about": {"en": "The eyes do not make enough good-quality tears, so they feel dry, gritty or burning. Common with screens and age.", "ar": "لا تنتج العينان دموعًا كافية أو جيدة، فتشعر بالجفاف أو الرمل أو الحرقة. شائع مع الشاشات والتقدم في العمر."},
+    "common_symptoms": ["eye burns or stings", "foreign body sensation in eye", "eye redness", "diminished vision"],
+    "advice": {"en": ["Use lubricating eye drops (artificial tears).", "Take screen breaks and blink often.", "Avoid smoke and direct air from fans."],
+               "ar": ["استخدم قطرات مرطبة للعين (دموع صناعية).", "خذ استراحات من الشاشات وارمش كثيرًا.", "تجنب الدخان وهواء المراوح المباشر."]},
+    "see_doctor_if": {"en": ["Symptoms do not improve with drops.", "Your eyes are painful or your vision gets worse."],
+                      "ar": ["لم تتحسن الأعراض بالقطرات.", "كانت عيناك مؤلمتين أو ساءت رؤيتك."]},
+    "specialist": "ophthalmologist", "urgency": "self_care"
+  },
+  "glaucoma": {
+    "name": {"en": "Glaucoma", "ar": "المياه الزرقاء (الجلوكوما)"},
+    "about": {"en": "High pressure in the eye damages the optic nerve and slowly reduces side vision. A sudden form causes severe eye pain and is an emergency.", "ar": "ارتفاع ضغط العين يضر العصب البصري ويقلل الرؤية الجانبية تدريجيًا. نوع مفاجئ منه يسبب ألمًا شديدًا في العين ويعد حالة طارئة."},
+    "common_symptoms": ["diminished vision", "pain in eye", "eye redness", "headache", "spots or clouds in vision"],
+    "advice": {"en": ["Regular eye checks find it early, especially after age 40 or with family history."],
+               "ar": ["فحوصات العين المنتظمة تكشفه مبكرًا، خاصة بعد سن الأربعين أو مع وجود تاريخ عائلي."]},
+    "see_doctor_if": {"en": ["Sudden severe eye pain, red eye, blurred vision and headache or vomiting (emergency).", "You notice loss of side vision."],
+                      "ar": ["ألم مفاجئ شديد في العين مع احمرار وتشوش الرؤية وصداع أو قيء (حالة طارئة).", "لاحظت فقدان الرؤية الجانبية."]},
+    "specialist": "ophthalmologist", "urgency": "urgent"
+  },
+  "macular degeneration": {
+    "name": {"en": "Macular degeneration", "ar": "التنكس البقعي"},
+    "about": {"en": "Age-related damage to the centre of the retina, making central vision blurry or distorted.", "ar": "تلف مرتبط بالعمر في مركز الشبكية، يجعل الرؤية المركزية مشوشة أو مشوهة."},
+    "common_symptoms": ["diminished vision", "spots or clouds in vision", "symptoms of eye"],
+    "advice": {"en": ["Do not smoke; eat leafy greens.", "Check each eye separately for straight lines looking wavy."],
+               "ar": ["لا تدخن وتناول الخضروات الورقية.", "افحص كل عين منفردة: هل تبدو الخطوط المستقيمة متموجة؟"]},
+    "see_doctor_if": {"en": ["Straight lines look wavy or a dark spot appears in the centre (see an eye doctor soon)."],
+                      "ar": ["بدت الخطوط المستقيمة متموجة أو ظهرت بقعة داكنة في المركز (راجع طبيب العيون قريبًا)."]},
+    "specialist": "ophthalmologist", "urgency": "see_doctor"
+  },
+  "retinal detachment": {
+    "name": {"en": "Retinal detachment", "ar": "انفصال الشبكية"},
+    "about": {"en": "The retina at the back of the eye pulls away. It is an emergency that can cause permanent blindness without fast treatment.", "ar": "تنفصل الشبكية في مؤخرة العين. حالة طارئة قد تسبب عمى دائمًا دون علاج سريع."},
+    "common_symptoms": ["spots or clouds in vision", "diminished vision", "blindness", "symptoms of eye"],
+    "advice": {"en": ["Do not wait: go to an eye emergency service or emergency department now."],
+               "ar": ["لا تنتظر: توجه إلى طوارئ العيون أو قسم الطوارئ الآن."]},
+    "see_doctor_if": {"en": ["Sudden new floaters, flashes of light, or a shadow or curtain over your vision."],
+                      "ar": ["ظهور مفاجئ لعوائم أو ومضات ضوء أو ظل أو ستارة على الرؤية."]},
+    "specialist": "emergency", "urgency": "emergency"
+  },
+  "stye": {
+    "name": {"en": "Stye", "ar": "الشحاذ (دمل الجفن)"},
+    "about": {"en": "A small painful red lump on the edge of the eyelid, caused by an infected eyelash root. Usually clears in 1-2 weeks.", "ar": "كتلة حمراء صغيرة مؤلمة على حافة الجفن بسبب التهاب جذر رمش. تزول عادة خلال 1-2 أسبوع."},
+    "common_symptoms": ["mass on eyelid", "eyelid swelling", "pain in eye", "eye redness"],
+    "advice": {"en": ["Hold a warm compress on it for 10 minutes, 3-4 times a day.", "Do not squeeze it or wear eye make-up."],
+               "ar": ["ضع كمادة دافئة عليه لمدة 10 دقائق، 3-4 مرات يوميًا.", "لا تعصره ولا تضع مكياج العين."]},
+    "see_doctor_if": {"en": ["The swelling spreads to the whole eyelid or face.", "Your vision is affected or it lasts more than 2 weeks."],
+                      "ar": ["امتد التورم إلى الجفن كله أو الوجه.", "تأثرت رؤيتك أو استمر أكثر من أسبوعين."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "benign positional vertigo (bppv)": {
+    "name": {"en": "Positional vertigo (BPPV)", "ar": "الدوار الموضعي الحميد"},
+    "about": {"en": "Short spells of spinning dizziness when moving the head, caused by tiny crystals moving in the inner ear. Harmless and treatable.", "ar": "نوبات قصيرة من الدوار عند تحريك الرأس، سببها تحرك بلورات صغيرة في الأذن الداخلية. غير خطير وقابل للعلاج."},
+    "common_symptoms": ["dizziness", "nausea", "vomiting"],
+    "advice": {"en": ["Move and get up slowly.", "Sit down straight away when dizzy to avoid falls."],
+               "ar": ["تحرك وانهض ببطء.", "اجلس فورًا عند الدوخة لتجنب السقوط."]},
+    "see_doctor_if": {"en": ["Dizziness keeps coming back: simple head exercises can cure it.", "Dizziness comes with weakness, slurred speech or double vision (emergency)."],
+                      "ar": ["تكرر الدوار: تمارين بسيطة للرأس قد تعالجه.", "صاحب الدوار ضعف أو ثقل في الكلام أو ازدواج الرؤية (حالة طارئة)."]},
+    "specialist": "ent", "urgency": "see_doctor"
+  },
+  "common cold": {
+    "name": {"en": "Common cold", "ar": "نزلة البرد"},
+    "about": {"en": "A mild virus infection of the nose and throat. Gets better on its own in about 7-10 days.", "ar": "عدوى فيروسية خفيفة في الأنف والحلق. تتحسن من تلقاء نفسها خلال 7-10 أيام تقريبًا."},
+    "common_symptoms": ["coryza", "nasal congestion", "sneezing", "sore throat", "cough", "headache"],
+    "advice": {"en": ["Rest, drink plenty of fluids and keep warm.", "Pharmacy pain or fever relief can help.", "Antibiotics do not work on colds."],
+               "ar": ["استرح واشرب الكثير من السوائل وحافظ على الدفء.", "مسكنات الألم أو خافضات الحرارة من الصيدلية قد تساعد.", "المضادات الحيوية لا تعالج نزلات البرد."]},
+    "see_doctor_if": {"en": ["Symptoms last more than 3 weeks or get much worse.", "You have trouble breathing or chest pain."],
+                      "ar": ["استمرت الأعراض أكثر من 3 أسابيع أو ساءت كثيرًا.", "عانيت من صعوبة في التنفس أو ألم في الصدر."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "dental caries": {
+    "name": {"en": "Tooth decay (cavity)", "ar": "تسوس الأسنان"},
+    "about": {"en": "Damage to a tooth from bacteria and sugar, causing holes and pain, especially with sweet, hot or cold food.", "ar": "تلف في السن بسبب البكتيريا والسكر يسبب ثقوبًا وألمًا، خاصة مع الطعام الحلو أو الساخن أو البارد."},
+    "common_symptoms": ["toothache", "mouth pain", "pain in gums"],
+    "advice": {"en": ["Brush twice a day with fluoride toothpaste.", "Cut down on sugary food and drinks.", "Pharmacy pain relief can help until you see a dentist."],
+               "ar": ["نظّف أسنانك مرتين يوميًا بمعجون يحتوي على الفلورايد.", "قلل الأطعمة والمشروبات السكرية.", "مسكنات الصيدلية قد تساعد حتى زيارة طبيب الأسنان."]},
+    "see_doctor_if": {"en": ["A tooth hurts for more than 2 days.", "Your face or jaw swells, or you have a fever."],
+                      "ar": ["استمر ألم السن أكثر من يومين.", "تورم وجهك أو فكك أو أصبت بحمى."]},
+    "specialist": "dentist", "urgency": "see_doctor"
+  },
+  "ear wax impaction": {
+    "name": {"en": "Ear wax build-up", "ar": "تراكم شمع الأذن"},
+    "about": {"en": "Too much ear wax blocks the ear canal, making hearing muffled or the ear feel full.", "ar": "يسد شمع الأذن الزائد قناة الأذن فيصبح السمع مكتومًا أو تشعر بامتلاء الأذن."},
+    "common_symptoms": ["plugged feeling in ear", "diminished hearing", "ringing in ear", "itchy ear(s)"],
+    "advice": {"en": ["Use pharmacy ear drops (or olive oil drops) for a few days.", "Do not use cotton buds inside the ear."],
+               "ar": ["استخدم قطرات أذن من الصيدلية (أو زيت الزيتون) لعدة أيام.", "لا تستخدم أعواد القطن داخل الأذن."]},
+    "see_doctor_if": {"en": ["Drops do not help after a week.", "You have ear pain, discharge or sudden hearing loss."],
+                      "ar": ["لم تساعد القطرات بعد أسبوع.", "عانيت من ألم أو إفرازات أو فقدان مفاجئ للسمع."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "eustachian tube dysfunction (ear disorder)": {
+    "name": {"en": "Blocked ear tube (Eustachian tube dysfunction)", "ar": "انسداد قناة استاكيوس"},
+    "about": {"en": "The small tube between the ear and the back of the nose gets blocked, often after a cold, making the ear feel full or popping.", "ar": "تنسد القناة الصغيرة بين الأذن والجزء الخلفي من الأنف، غالبًا بعد نزلة برد، فتشعر بامتلاء الأذن أو فرقعتها."},
+    "common_symptoms": ["plugged feeling in ear", "diminished hearing", "ear pain", "ringing in ear", "dizziness"],
+    "advice": {"en": ["Swallow, yawn or chew gum to help the ear 'pop'.", "Treat a blocked nose (steam, saline spray)."],
+               "ar": ["ابلع أو تثاءب أو امضغ علكة لمساعدة الأذن على الانفتاح.", "عالج انسداد الأنف (البخار أو بخاخ الماء المالح)."]},
+    "see_doctor_if": {"en": ["It lasts more than 2 weeks.", "There is strong ear pain, fever or discharge."],
+                      "ar": ["استمر أكثر من أسبوعين.", "وُجد ألم شديد في الأذن أو حمى أو إفرازات."]},
+    "specialist": "ent", "urgency": "self_care"
+  },
+  "gum disease": {
+    "name": {"en": "Gum disease (gingivitis)", "ar": "أمراض اللثة (التهاب اللثة)"},
+    "about": {"en": "Red, swollen gums that bleed when brushing, caused by plaque. Treatable, but can lead to tooth loss if ignored.", "ar": "لثة حمراء متورمة تنزف عند التنظيف بسبب الجير. قابلة للعلاج لكنها قد تؤدي لفقدان الأسنان إذا أُهملت."},
+    "common_symptoms": ["bleeding gums", "pain in gums", "gum pain", "mouth pain"],
+    "advice": {"en": ["Brush gently twice a day and floss daily.", "Do not smoke."],
+               "ar": ["نظّف أسنانك بلطف مرتين يوميًا واستخدم الخيط يوميًا.", "لا تدخن."]},
+    "see_doctor_if": {"en": ["Gums keep bleeding or teeth feel loose.", "There is swelling or pus."],
+                      "ar": ["استمر نزيف اللثة أو شعرت بتخلخل الأسنان.", "وُجد تورم أو صديد."]},
+    "specialist": "dentist", "urgency": "see_doctor"
+  },
+  "labyrinthitis": {
+    "name": {"en": "Inner ear infection (labyrinthitis)", "ar": "التهاب الأذن الداخلية (التهاب التيه)"},
+    "about": {"en": "Inflammation of the inner ear, usually after a virus, causing spinning dizziness, nausea and sometimes hearing loss.", "ar": "التهاب الأذن الداخلية غالبًا بعد عدوى فيروسية، يسبب دوارًا وغثيانًا وأحيانًا ضعفًا في السمع."},
+    "common_symptoms": ["dizziness", "nausea", "vomiting", "diminished hearing", "ringing in ear"],
+    "advice": {"en": ["Rest lying still in a dark, quiet room during spells.", "Drink fluids and get up slowly."],
+               "ar": ["استلقِ دون حركة في غرفة مظلمة وهادئة أثناء النوبات.", "اشرب السوائل وانهض ببطء."]},
+    "see_doctor_if": {"en": ["You lose hearing or cannot keep fluids down.", "Dizziness comes with weakness, slurred speech or double vision (emergency)."],
+                      "ar": ["فقدت السمع أو لم تستطع الاحتفاظ بالسوائل.", "صاحب الدوار ضعف أو ثقل في الكلام أو ازدواج الرؤية (حالة طارئة)."]},
+    "specialist": "ent", "urgency": "see_doctor"
+  },
+  "laryngitis": {
+    "name": {"en": "Laryngitis (voice box inflammation)", "ar": "التهاب الحنجرة"},
+    "about": {"en": "Inflamed voice box, usually from a cold or overusing the voice, making the voice hoarse or lost. Usually lasts about a week.", "ar": "التهاب صندوق الصوت غالبًا بسبب البرد أو الإفراط في استخدام الصوت، فيصبح الصوت مبحوحًا أو يختفي. يستمر عادة نحو أسبوع."},
+    "common_symptoms": ["hoarse voice", "sore throat", "cough", "difficulty speaking"],
+    "advice": {"en": ["Rest your voice; do not whisper.", "Drink warm fluids and breathe steam."],
+               "ar": ["أرح صوتك ولا تهمس.", "اشرب سوائل دافئة واستنشق البخار."]},
+    "see_doctor_if": {"en": ["Hoarseness lasts more than 3 weeks.", "You have trouble breathing or swallowing (urgent)."],
+                      "ar": ["استمرت البحة أكثر من 3 أسابيع.", "عانيت من صعوبة في التنفس أو البلع (عاجل)."]},
+    "specialist": "ent", "urgency": "self_care"
+  },
+  "meniere disease": {
+    "name": {"en": "Ménière's disease", "ar": "داء منيير"},
+    "about": {"en": "An inner ear condition with attacks of spinning dizziness, ringing, a full ear and changing hearing.", "ar": "حالة في الأذن الداخلية مع نوبات دوار وطنين وامتلاء في الأذن وتغير في السمع."},
+    "common_symptoms": ["dizziness", "ringing in ear", "diminished hearing", "plugged feeling in ear", "nausea"],
+    "advice": {"en": ["Lie still during attacks.", "Cutting down on salt, caffeine and alcohol may help."],
+               "ar": ["استلقِ دون حركة أثناء النوبات.", "تقليل الملح والكافيين والكحول قد يساعد."]},
+    "see_doctor_if": {"en": ["You have repeated attacks of vertigo with hearing changes."],
+                      "ar": ["تكررت نوبات الدوار مع تغير في السمع."]},
+    "specialist": "ent", "urgency": "see_doctor"
+  },
+  "nasal polyp": {
+    "name": {"en": "Nasal polyps", "ar": "زوائد أنفية (لحميات الأنف)"},
+    "about": {"en": "Soft, painless growths inside the nose that block it and reduce the sense of smell.", "ar": "نتوءات لينة غير مؤلمة داخل الأنف تسده وتضعف حاسة الشم."},
+    "common_symptoms": ["nasal congestion", "sinus congestion", "coryza", "painful sinuses"],
+    "advice": {"en": ["Saline nose rinses can help.", "Manage allergies if you have them."],
+               "ar": ["غسول الأنف بالماء المالح قد يساعد.", "عالج الحساسية إن وُجدت."]},
+    "see_doctor_if": {"en": ["Your nose is blocked for more than a few weeks or you lose your sense of smell.", "Only one side is blocked or it bleeds."],
+                      "ar": ["استمر انسداد أنفك أكثر من بضعة أسابيع أو فقدت حاسة الشم.", "كان الانسداد في جهة واحدة فقط أو صاحبه نزيف."]},
+    "specialist": "ent", "urgency": "see_doctor"
+  },
+  "oral thrush": {
+    "name": {"en": "Oral thrush (mouth yeast infection)", "ar": "فطريات الفم (السلاق)"},
+    "about": {"en": "A yeast infection causing white patches in the mouth or on the tongue. Common in babies, people using inhalers, and denture wearers.", "ar": "عدوى فطرية تسبب بقعًا بيضاء في الفم أو على اللسان. شائعة لدى الرضع ومستخدمي البخاخات ومن يرتدون أطقم الأسنان."},
+    "common_symptoms": ["tongue lesions", "mouth pain", "mouth ulcer", "mouth dryness"],
+    "advice": {"en": ["Rinse your mouth after using steroid inhalers.", "Clean dentures daily."],
+               "ar": ["اشطف فمك بعد استخدام بخاخات الكورتيزون.", "نظّف أطقم الأسنان يوميًا."]},
+    "see_doctor_if": {"en": ["You think it is thrush: antifungal treatment is usually needed.", "It is painful to swallow, or it keeps returning."],
+                      "ar": ["تظن أنها فطريات: يلزم غالبًا علاج مضاد للفطريات.", "كان البلع مؤلمًا أو تكررت."]},
+    "specialist": "general_practitioner", "urgency": "see_doctor"
+  },
+  "otitis externa (swimmer's ear)": {
+    "name": {"en": "Outer ear infection (swimmer's ear)", "ar": "التهاب الأذن الخارجية (أذن السباح)"},
+    "about": {"en": "Infection of the ear canal, often after swimming, causing pain (worse when pulling the ear), itching and discharge.", "ar": "عدوى في قناة الأذن غالبًا بعد السباحة، تسبب ألمًا (يزيد عند شد الأذن) وحكة وإفرازات."},
+    "common_symptoms": ["ear pain", "itchy ear(s)", "fluid in ear", "redness in ear", "plugged feeling in ear"],
+    "advice": {"en": ["Keep the ear dry; do not swim until it heals.", "Do not put cotton buds in the ear."],
+               "ar": ["حافظ على جفاف الأذن ولا تسبح حتى تُشفى.", "لا تضع أعواد القطن في الأذن."]},
+    "see_doctor_if": {"en": ["You think it is an outer ear infection: ear drops are usually needed.", "Pain or swelling spreads, or you have a fever."],
+                      "ar": ["تظن أنه التهاب الأذن الخارجية: تلزم غالبًا قطرات للأذن.", "انتشر الألم أو التورم أو أصبت بحمى."]},
+    "specialist": "general_practitioner", "urgency": "see_doctor"
+  },
+  "otitis media (middle ear infection)": {
+    "name": {"en": "Middle ear infection (otitis media)", "ar": "التهاب الأذن الوسطى"},
+    "about": {"en": "Infection behind the eardrum, very common in children after a cold. Often gets better in 3 days without antibiotics.", "ar": "عدوى خلف طبلة الأذن، شائعة جدًا عند الأطفال بعد نزلة البرد. تتحسن غالبًا خلال 3 أيام دون مضادات حيوية."},
+    "common_symptoms": ["ear pain", "fever", "pulling at ears", "diminished hearing", "irritable infant"],
+    "advice": {"en": ["Use pain or fever medicine as the leaflet says.", "A warm cloth over the ear may ease pain."],
+               "ar": ["استخدم مسكن الألم أو خافض الحرارة حسب النشرة.", "قطعة قماش دافئة على الأذن قد تخفف الألم."]},
+    "see_doctor_if": {"en": ["Pain or fever lasts more than 3 days, or fluid comes from the ear.", "Swelling behind the ear, stiff neck or the child is very unwell (urgent)."],
+                      "ar": ["استمر الألم أو الحمى أكثر من 3 أيام أو خرجت سوائل من الأذن.", "تورم خلف الأذن أو تيبس الرقبة أو الطفل متوعك بشدة (عاجل)."]},
+    "specialist": "general_practitioner", "urgency": "see_doctor"
+  },
+  "seasonal allergies (hay fever)": {
+    "name": {"en": "Hay fever (seasonal allergy)", "ar": "حمى القش (الحساسية الموسمية)"},
+    "about": {"en": "An allergy to pollen or dust causing sneezing, a runny or blocked nose and itchy, watery eyes.", "ar": "حساسية من حبوب اللقاح أو الغبار تسبب العطس وسيلان أو انسداد الأنف وحكة ودموع العينين."},
+    "common_symptoms": ["sneezing", "coryza", "nasal congestion", "itchiness of eye", "lacrimation"],
+    "advice": {"en": ["Pharmacy antihistamines and nasal sprays usually help.", "Keep windows closed on high-pollen days.", "Shower and change clothes after being outside."],
+               "ar": ["مضادات الهيستامين وبخاخات الأنف من الصيدلية تساعد عادة.", "أغلق النوافذ في أيام ارتفاع حبوب اللقاح.", "استحم وغيّر ملابسك بعد العودة من الخارج."]},
+    "see_doctor_if": {"en": ["Pharmacy treatment does not help.", "You start wheezing or feel short of breath."],
+                      "ar": ["لم تساعد أدوية الصيدلية.", "بدأت تشعر بصفير في الصدر أو ضيق في التنفس."]},
+    "specialist": "allergist", "urgency": "self_care"
+  },
+  "sinusitis": {
+    "name": {"en": "Sinusitis (sinus infection)", "ar": "التهاب الجيوب الأنفية"},
+    "about": {"en": "Swelling of the sinuses, often after a cold, causing face pain, a blocked nose and thick mucus. Usually better in 2-3 weeks.", "ar": "تورم الجيوب الأنفية غالبًا بعد نزلة البرد، يسبب ألمًا في الوجه وانسداد الأنف ومخاطًا كثيفًا. يتحسن عادة خلال 2-3 أسابيع."},
+    "common_symptoms": ["painful sinuses", "sinus congestion", "nasal congestion", "frontal headache", "facial pain", "coryza"],
+    "advice": {"en": ["Rest, drink fluids and breathe steam.", "Saline nose rinses and pain relief can help."],
+               "ar": ["استرح واشرب السوائل واستنشق البخار.", "غسول الأنف بالماء المالح والمسكنات قد تساعد."]},
+    "see_doctor_if": {"en": ["Symptoms last more than 10 days or get worse after improving.", "Swelling around the eyes, severe headache or confusion (urgent)."],
+                      "ar": ["استمرت الأعراض أكثر من 10 أيام أو ساءت بعد التحسن.", "تورم حول العينين أو صداع شديد أو تشوش (عاجل)."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "strep throat": {
+    "name": {"en": "Strep throat (bacterial throat infection)", "ar": "التهاب الحلق البكتيري (العقدي)"},
+    "about": {"en": "A bacterial throat infection with a sudden sore throat, fever and swollen tonsils, usually without a cough.", "ar": "عدوى بكتيرية في الحلق مع ألم مفاجئ وحمى وتورم اللوزتين، غالبًا دون سعال."},
+    "common_symptoms": ["sore throat", "fever", "swollen or red tonsils", "swollen lymph nodes", "difficulty in swallowing", "throat redness"],
+    "advice": {"en": ["Drink plenty of fluids; warm drinks or cold ice lollies soothe.", "Pharmacy pain relief can help."],
+               "ar": ["اشرب الكثير من السوائل، والمشروبات الدافئة أو المثلجات تهدئ الحلق.", "مسكنات الصيدلية قد تساعد."]},
+    "see_doctor_if": {"en": ["You have a high fever with white spots on the tonsils: a test and antibiotics may be needed.", "You cannot swallow saliva or have trouble breathing (emergency)."],
+                      "ar": ["عانيت من حمى مرتفعة مع بقع بيضاء على اللوزتين: قد يلزم فحص ومضاد حيوي.", "لم تستطع بلع اللعاب أو عانيت من صعوبة في التنفس (حالة طارئة)."]},
+    "specialist": "general_practitioner", "urgency": "see_doctor"
+  },
+  "teething syndrome": {
+    "name": {"en": "Teething", "ar": "التسنين"},
+    "about": {"en": "Discomfort in babies when new teeth come through: sore gums, drooling and fussiness. Normal.", "ar": "انزعاج الرضع عند ظهور الأسنان: ألم اللثة وسيلان اللعاب وكثرة البكاء. أمر طبيعي."},
+    "common_symptoms": ["irritable infant", "pain in gums", "symptoms of infants", "gum pain"],
+    "advice": {"en": ["Give a clean, chilled teething ring.", "Gently rub the gums with a clean finger."],
+               "ar": ["أعطِ الطفل عضاضة تسنين نظيفة مبردة.", "دلّك اللثة بلطف بإصبع نظيف."]},
+    "see_doctor_if": {"en": ["The baby has a high fever, diarrhoea or is very unwell: teething does not cause these."],
+                      "ar": ["أصيب الرضيع بحمى مرتفعة أو إسهال أو كان متوعكًا بشدة: التسنين لا يسبب هذه الأعراض."]},
+    "specialist": "pediatrician", "urgency": "self_care"
+  },
+  "temporomandibular joint disorder": {
+    "name": {"en": "Jaw joint disorder (TMJ)", "ar": "اضطراب مفصل الفك"},
+    "about": {"en": "Pain and clicking in the jaw joint, often linked to teeth grinding or stress.", "ar": "ألم وطقطقة في مفصل الفك، يرتبط غالبًا بصرير الأسنان أو التوتر."},
+    "common_symptoms": ["facial pain", "ear pain", "headache", "jaw swelling", "mouth pain"],
+    "advice": {"en": ["Eat soft food and avoid chewing gum.", "Use warm compresses and relax the jaw."],
+               "ar": ["تناول طعامًا لينًا وتجنب العلكة.", "استخدم كمادات دافئة وأرخِ الفك."]},
+    "see_doctor_if": {"en": ["Pain lasts more than 2 weeks or the jaw locks."],
+                      "ar": ["استمر الألم أكثر من أسبوعين أو انغلق الفك."]},
+    "specialist": "dentist", "urgency": "self_care"
+  },
+  "tonsillitis": {
+    "name": {"en": "Tonsillitis", "ar": "التهاب اللوزتين"},
+    "about": {"en": "Infection of the tonsils, usually by a virus, causing a sore throat, fever and red swollen tonsils.", "ar": "عدوى في اللوزتين غالبًا فيروسية، تسبب ألم الحلق والحمى واحمرار وتورم اللوزتين."},
+    "common_symptoms": ["sore throat", "swollen or red tonsils", "fever", "difficulty in swallowing", "swollen lymph nodes"],
+    "advice": {"en": ["Rest and drink plenty of fluids.", "Gargle with warm salty water (adults)."],
+               "ar": ["استرح واشرب الكثير من السوائل.", "تغرغر بماء دافئ مالح (للبالغين)."]},
+    "see_doctor_if": {"en": ["It does not improve after 4 days or you have white spots and high fever.", "You cannot swallow or open your mouth, or have trouble breathing (urgent)."],
+                      "ar": ["لم يتحسن بعد 4 أيام أو ظهرت بقع بيضاء مع حمى مرتفعة.", "لم تستطع البلع أو فتح فمك أو عانيت من صعوبة في التنفس (عاجل)."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "tooth abscess": {
+    "name": {"en": "Tooth abscess", "ar": "خراج الأسنان"},
+    "about": {"en": "A pocket of pus from a bacterial infection at a tooth root, causing strong throbbing pain and swelling.", "ar": "تجمع صديد بسبب عدوى بكتيرية عند جذر السن، يسبب ألمًا نابضًا شديدًا وتورمًا."},
+    "common_symptoms": ["toothache", "jaw swelling", "facial pain", "fever", "pain in gums"],
+    "advice": {"en": ["See a dentist as soon as you can.", "Pharmacy pain relief can help until then; avoid very hot or cold food."],
+               "ar": ["راجع طبيب الأسنان في أقرب وقت.", "مسكنات الصيدلية قد تساعد حتى ذلك الحين، وتجنب الطعام شديد السخونة أو البرودة."]},
+    "see_doctor_if": {"en": ["Swelling spreads to the eye or neck, or you have trouble swallowing or breathing (emergency)."],
+                      "ar": ["امتد التورم إلى العين أو الرقبة أو عانيت من صعوبة في البلع أو التنفس (حالة طارئة)."]},
+    "specialist": "dentist", "urgency": "urgent"
+  }
+}

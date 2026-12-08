@@ -1,0 +1,52 @@
+{
+  "anemia": {
+    "name": {"en": "Anaemia (low blood count)", "ar": "فقر الدم (الأنيميا)"},
+    "about": {"en": "Not enough healthy red blood cells, often from low iron, causing tiredness, weakness, pale skin and breathlessness.", "ar": "نقص في خلايا الدم الحمراء السليمة غالبًا بسبب نقص الحديد، يسبب التعب والضعف وشحوب الجلد وضيق النفس."},
+    "common_symptoms": ["fatigue", "weakness", "dizziness", "shortness of breath", "increased heart rate"],
+    "advice": {"en": ["Eat iron-rich foods (red meat, beans, leafy greens).", "Do not start iron tablets without a blood test."],
+               "ar": ["تناول أطعمة غنية بالحديد (اللحوم الحمراء والبقوليات والخضروات الورقية).", "لا تبدأ أقراص الحديد دون تحليل دم."]},
+    "see_doctor_if": {"en": ["You are tired all the time: a simple blood test can check.", "You have heavy periods, black stools or blood in stools."],
+                      "ar": ["كنت متعبًا طوال الوقت: تحليل دم بسيط يمكنه الكشف.", "كانت لديك دورة غزيرة أو براز أسود أو دم في البراز."]},
+    "specialist": "general_practitioner", "urgency": "see_doctor"
+  },
+  "diabetic ketoacidosis": {
+    "name": {"en": "Diabetic ketoacidosis (very high blood sugar)", "ar": "الحماض الكيتوني السكري"},
+    "about": {"en": "A dangerous complication of diabetes when the body lacks insulin: thirst, peeing a lot, vomiting, belly pain and fast breathing. An emergency.", "ar": "مضاعفة خطيرة لمرض السكري عند نقص الأنسولين: عطش وكثرة التبول وقيء وألم في البطن وتنفس سريع. حالة طارئة."},
+    "common_symptoms": ["vomiting", "nausea", "frequent urination", "mouth dryness", "breathing fast", "sharp abdominal pain"],
+    "advice": {"en": ["If you have diabetes, check your blood sugar and ketones now.", "Get emergency help if they are high or you feel very unwell."],
+               "ar": ["إذا كنت مصابًا بالسكري فافحص السكر والكيتونات الآن.", "اطلب مساعدة طارئة إذا كانت مرتفعة أو شعرت بتوعك شديد."]},
+    "see_doctor_if": {"en": ["Vomiting, fast breathing, drowsiness or confusion with high sugar: go to the emergency department now."],
+                      "ar": ["قيء أو تنفس سريع أو نعاس أو تشوش مع ارتفاع السكر: توجه إلى الطوارئ الآن."]},
+    "specialist": "emergency", "urgency": "emergency"
+  },
+  "hypoglycemia": {
+    "name": {"en": "Low blood sugar (hypoglycaemia)", "ar": "انخفاض سكر الدم"},
+    "about": {"en": "Blood sugar drops too low, mostly in people treated for diabetes: shaking, sweating, hunger, fast heartbeat and confusion.", "ar": "انخفاض السكر في الدم كثيرًا، غالبًا عند من يتعالجون من السكري: رعشة وتعرق وجوع وتسارع ضربات القلب وتشوش."},
+    "common_symptoms": ["sweating", "dizziness", "weakness", "palpitations", "anxiety and nervousness", "fainting"],
+    "advice": {"en": ["Eat or drink something sugary now (juice, sweets), then a snack.", "Check your sugar again after 15 minutes."],
+               "ar": ["تناول أو اشرب شيئًا سكريًا الآن (عصير أو حلوى) ثم وجبة خفيفة.", "افحص السكر مرة أخرى بعد 15 دقيقة."]},
+    "see_doctor_if": {"en": ["It keeps happening.", "The person is confused, cannot swallow or passes out (emergency)."],
+                      "ar": ["تكرر حدوثه.", "كان الشخص مشوشًا أو لا يستطيع البلع أو فقد الوعي (حالة طارئة)."]},
+    "specialist": "endocrinologist", "urgency": "urgent"
+  },
+  "mononucleosis": {
+    "name": {"en": "Glandular fever (mononucleosis)", "ar": "الحمى الغدية (داء كثرة الوحيدات)"},
+    "about": {"en": "A virus common in teenagers and young adults causing fever, a very sore throat, swollen glands and long tiredness.", "ar": "عدوى فيروسية شائعة عند المراهقين والشباب تسبب حمى وألمًا شديدًا في الحلق وتضخم الغدد وتعبًا طويلًا."},
+    "common_symptoms": ["sore throat", "fever", "swollen lymph nodes", "fatigue", "swollen or red tonsils", "headache"],
+    "advice": {"en": ["Rest and drink plenty of fluids.", "Avoid contact sports for at least a month (the spleen can be enlarged)."],
+               "ar": ["استرح واشرب الكثير من السوائل.", "تجنب الرياضات العنيفة لمدة شهر على الأقل (قد يتضخم الطحال)."]},
+    "see_doctor_if": {"en": ["You think it is glandular fever: a blood test can confirm.", "Sudden sharp pain in the upper left belly, or trouble breathing or swallowing (emergency)."],
+                      "ar": ["تظن أنها الحمى الغدية: تحليل الدم يمكنه التأكيد.", "ألم حاد مفاجئ في أعلى يسار البطن أو صعوبة في التنفس أو البلع (حالة طارئة)."]},
+    "specialist": "general_practitioner", "urgency": "see_doctor"
+  },
+  "sepsis": {
+    "name": {"en": "Possible sepsis (severe reaction to infection)", "ar": "احتمال تعفن الدم (الإنتان)"},
+    "about": {"en": "The body's response to an infection starts harming its own organs. A life-threatening emergency.", "ar": "تبدأ استجابة الجسم للعدوى في إيذاء أعضائه. حالة طارئة تهدد الحياة."},
+    "common_symptoms": ["fever", "chills", "breathing fast", "increased heart rate", "feeling ill", "weakness"],
+    "advice": {"en": ["Call your local emergency number now."],
+               "ar": ["اتصل برقم الطوارئ المحلي الآن."]},
+    "see_doctor_if": {"en": ["Infection with confusion, slurred speech, very fast breathing, mottled or blue skin, or no urine for a day: emergency."],
+                      "ar": ["عدوى مع تشوش أو ثقل في الكلام أو تنفس سريع جدًا أو جلد مبقع أو مزرق أو عدم التبول ليوم: حالة طارئة."]},
+    "specialist": "emergency", "urgency": "emergency"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "anxiety": {
+    "name": {"en": "Anxiety", "ar": "القلق"},
+    "about": {"en": "Feeling worried, tense or on edge much of the time, often with a racing heart, poor sleep and trouble concentrating. Common and treatable.", "ar": "الشعور بالقلق أو التوتر معظم الوقت، غالبًا مع تسارع القلب وقلة النوم وصعوبة التركيز. شائع وقابل للعلاج."},
+    "common_symptoms": ["anxiety and nervousness", "insomnia", "palpitations", "restlessness", "fatigue", "shortness of breath"],
+    "advice": {"en": ["Slow breathing, regular exercise and good sleep help.", "Cut down on caffeine and alcohol.", "Talk to someone you trust."],
+               "ar": ["التنفس البطيء والرياضة المنتظمة والنوم الجيد تساعد.", "قلل الكافيين والكحول.", "تحدث مع شخص تثق به."]},
+    "see_doctor_if": {"en": ["Worry affects your daily life for more than a few weeks.", "You have thoughts of harming yourself (get help now)."],
+                      "ar": ["أثر القلق على حياتك اليومية لأكثر من بضعة أسابيع.", "راودتك أفكار بإيذاء نفسك (اطلب المساعدة الآن)."]},
+    "specialist": "psychiatrist", "urgency": "see_doctor"
+  },
+  "bell palsy": {
+    "name": {"en": "Bell's palsy (sudden face weakness)", "ar": "شلل بيل (ضعف مفاجئ في الوجه)"},
+    "about": {"en": "Sudden weakness on one side of the face from an inflamed facial nerve. Most people recover, but a stroke must be ruled out first.", "ar": "ضعف مفاجئ في جانب واحد من الوجه بسبب التهاب العصب الوجهي. يتعافى معظم الناس، لكن يجب استبعاد السكتة الدماغية أولًا."},
+    "common_symptoms": ["focal weakness", "symptoms of the face", "facial pain", "abnormal movement of eyelid", "ear pain"],
+    "advice": {"en": ["Protect the eye if it cannot close (eye drops, tape at night)."],
+               "ar": ["احمِ العين إذا لم تُغلق (قطرات للعين ولاصق ليلًا)."]},
+    "see_doctor_if": {"en": ["Any sudden face weakness: get checked urgently to rule out stroke; treatment works best within 3 days.", "Weakness also in an arm or leg, or slurred speech (emergency)."],
+                      "ar": ["أي ضعف مفاجئ في الوجه: افحص بشكل عاجل لاستبعاد السكتة، والعلاج أفضل خلال 3 أيام.", "ضعف أيضًا في الذراع أو الساق أو ثقل في الكلام (حالة طارئة)."]},
+    "specialist": "neurologist", "urgency": "urgent"
+  },
+  "concussion": {
+    "name": {"en": "Concussion (head injury)", "ar": "ارتجاج المخ"},
+    "about": {"en": "A mild brain injury after a blow to the head, causing headache, dizziness, confusion or memory problems for a while.", "ar": "إصابة خفيفة في الدماغ بعد ضربة على الرأس، تسبب صداعًا ودوخة وتشوشًا أو مشاكل في الذاكرة لفترة."},
+    "common_symptoms": ["headache", "dizziness", "nausea", "disturbance of memory", "vomiting", "sleepiness"],
+    "advice": {"en": ["Rest your body and brain; limit screens.", "Have someone stay with you for the first 24 hours.", "Do not drive or play sport until fully recovered."],
+               "ar": ["أرح جسدك ودماغك وقلل الشاشات.", "اطلب من شخص البقاء معك أول 24 ساعة.", "لا تقد ولا تمارس الرياضة حتى تتعافى تمامًا."]},
+    "see_doctor_if": {"en": ["After a head injury: repeated vomiting, worsening headache, confusion, seizure, or very sleepy (emergency).", "Symptoms last more than 2 weeks."],
+                      "ar": ["بعد إصابة الرأس: قيء متكرر أو صداع يزداد أو تشوش أو تشنج أو نعاس شديد (حالة طارئة).", "استمرت الأعراض أكثر من أسبوعين."]},
+    "specialist": "emergency", "urgency": "urgent"
+  },
+  "dementia": {
+    "name": {"en": "Dementia (memory decline)", "ar": "الخرف (تراجع الذاكرة)"},
+    "about": {"en": "A slow decline in memory, thinking and daily abilities, mostly in older people. An early diagnosis helps with planning and support.", "ar": "تراجع تدريجي في الذاكرة والتفكير والقدرات اليومية، غالبًا عند كبار السن. التشخيص المبكر يساعد في التخطيط والدعم."},
+    "common_symptoms": ["disturbance of memory", "delusions or hallucinations", "depressive or psychotic symptoms", "problems with movement", "insomnia"],
+    "advice": {"en": ["Keep routines, write notes and stay socially active."],
+               "ar": ["حافظ على الروتين ودوّن الملاحظات وابقَ نشيطًا اجتماعيًا."]},
+    "see_doctor_if": {"en": ["Memory problems are getting worse or affect daily life.", "Sudden confusion (urgent: it may be another illness)."],
+                      "ar": ["ساءت مشاكل الذاكرة أو أثرت على الحياة اليومية.", "تشوش مفاجئ (عاجل: قد يكون مرضًا آخر)."]},
+    "specialist": "neurologist", "urgency": "see_doctor"
+  },
+  "depression": {
+    "name": {"en": "Depression", "ar": "الاكتئاب"},
+    "about": {"en": "Feeling sad, empty or hopeless most days for 2 weeks or more, with loss of interest, poor sleep, tiredness and appetite change. Common and treatable.", "ar": "الشعور بالحزن أو الفراغ أو اليأس معظم الأيام لمدة أسبوعين أو أكثر، مع فقدان الاهتمام وقلة النوم والتعب وتغير الشهية. شائع وقابل للعلاج."},
+    "common_symptoms": ["depression", "insomnia", "fatigue", "decreased appetite", "anxiety and nervousness", "sleepiness"],
+    "advice": {"en": ["Talk to someone you trust.", "Small steps help: daylight, movement, regular meals and sleep."],
+               "ar": ["تحدث مع شخص تثق به.", "الخطوات الصغيرة تساعد: ضوء النهار والحركة والوجبات والنوم المنتظم."]},
+    "see_doctor_if": {"en": ["Low mood lasts more than 2 weeks.", "You have thoughts of suicide or self-harm: contact emergency services or a crisis line now."],
+                      "ar": ["استمر المزاج المنخفض أكثر من أسبوعين.", "راودتك أفكار انتحارية أو بإيذاء النفس: اتصل بالطوارئ أو خط المساعدة الآن."]},
+    "specialist": "psychiatrist", "urgency": "see_doctor"
+  },
+  "meningitis": {
+    "name": {"en": "Possible meningitis", "ar": "احتمال التهاب السحايا"},
+    "about": {"en": "Infection of the lining of the brain, with fever, severe headache, stiff neck and sometimes a rash. A life-threatening emergency.", "ar": "عدوى في أغشية الدماغ مع حمى وصداع شديد وتيبس الرقبة وأحيانًا طفح. حالة طارئة تهدد الحياة."},
+    "common_symptoms": ["fever", "headache", "neck stiffness or tightness", "vomiting", "skin rash", "sleepiness"],
+    "advice": {"en": ["Call your local emergency number now."],
+               "ar": ["اتصل برقم الطوارئ المحلي الآن."]},
+    "see_doctor_if": {"en": ["Fever with stiff neck, severe headache, dislike of bright light, confusion or a rash that does not fade when pressed: emergency."],
+                      "ar": ["حمى مع تيبس الرقبة أو صداع شديد أو انزعاج من الضوء أو تشوش أو طفح لا يختفي بالضغط: حالة طارئة."]},
+    "specialist": "emergency", "urgency": "emergency"
+  },
+  "migraine": {
+    "name": {"en": "Migraine", "ar": "الصداع النصفي (الشقيقة)"},
+    "about": {"en": "Repeated, often throbbing headaches, usually on one side, with nausea and sensitivity to light. Some people see flashing lights (aura) first.", "ar": "صداع متكرر غالبًا نابض في جانب واحد، مع غثيان وحساسية للضوء. يرى بعض الناس ومضات ضوء (هالة) قبله."},
+    "common_symptoms": ["headache", "nausea", "spots or clouds in vision", "vomiting", "dizziness", "frontal headache"],
+    "advice": {"en": ["Rest in a dark, quiet room.", "Take pharmacy pain relief early in the attack.", "Find and avoid triggers (sleep loss, skipped meals, stress)."],
+               "ar": ["استرح في غرفة مظلمة وهادئة.", "خذ المسكن من الصيدلية في بداية النوبة.", "حدد المحفزات وتجنبها (قلة النوم وتخطي الوجبات والتوتر)."]},
+    "see_doctor_if": {"en": ["Headaches are frequent or pain medicine does not help.", "Sudden 'worst ever' headache, or headache with weakness, confusion or stiff neck (emergency)."],
+                      "ar": ["تكرر الصداع أو لم تساعد المسكنات.", "صداع مفاجئ هو الأسوأ على الإطلاق، أو صداع مع ضعف أو تشوش أو تيبس الرقبة (حالة طارئة)."]},
+    "specialist": "neurologist", "urgency": "self_care"
+  },
+  "multiple sclerosis": {
+    "name": {"en": "Multiple sclerosis (MS)", "ar": "التصلب المتعدد"},
+    "about": {"en": "A long-term condition where the immune system damages nerves, causing episodes of numbness, weakness, vision problems or balance trouble.", "ar": "حالة طويلة الأمد يهاجم فيها جهاز المناعة الأعصاب، مما يسبب نوبات من التنميل أو الضعف أو مشاكل الرؤية أو اضطراب التوازن."},
+    "common_symptoms": ["loss of sensation", "paresthesia", "diminished vision", "focal weakness", "fatigue", "dizziness"],
+    "advice": {"en": ["Write down when symptoms started and how long they lasted."],
+               "ar": ["دوّن متى بدأت الأعراض وكم استمرت."]},
+    "see_doctor_if": {"en": ["Numbness, weakness or vision problems that last more than a day.", "Sudden weakness on one side or trouble speaking (emergency)."],
+                      "ar": ["تنميل أو ضعف أو مشاكل في الرؤية تستمر أكثر من يوم.", "ضعف مفاجئ في جانب واحد أو صعوبة في الكلام (حالة طارئة)."]},
+    "specialist": "neurologist", "urgency": "see_doctor"
+  },
+  "panic disorder": {
+    "name": {"en": "Panic attacks (panic disorder)", "ar": "نوبات الهلع (اضطراب الهلع)"},
+    "about": {"en": "Sudden attacks of intense fear with a pounding heart, sweating, shaking and breathlessness. Frightening but not dangerous.", "ar": "نوبات مفاجئة من الخوف الشديد مع خفقان القلب والتعرق والارتجاف وضيق التنفس. مخيفة لكنها ليست خطيرة."},
+    "common_symptoms": ["palpitations", "anxiety and nervousness", "shortness of breath", "sweating", "dizziness", "chest tightness"],
+    "advice": {"en": ["Breathe slowly: in for 4 seconds, out for 6.", "Remind yourself the attack will pass in minutes."],
+               "ar": ["تنفس ببطء: شهيق 4 ثوانٍ وزفير 6 ثوانٍ.", "ذكّر نفسك بأن النوبة ستمر خلال دقائق."]},
+    "see_doctor_if": {"en": ["Attacks keep happening: therapy works well.", "Chest pain for the first time, or you are unsure it is panic (get checked urgently)."],
+                      "ar": ["تكررت النوبات: العلاج النفسي فعال جدًا.", "ألم في الصدر لأول مرة أو لم تكن متأكدًا أنه هلع (افحص بشكل عاجل)."]},
+    "specialist": "psychiatrist", "urgency": "see_doctor"
+  },
+  "parkinson disease": {
+    "name": {"en": "Parkinson's disease", "ar": "مرض باركنسون"},
+    "about": {"en": "A slowly progressing brain condition causing shaking at rest, stiffness and slow movement, mostly in older adults.", "ar": "حالة دماغية تتطور ببطء تسبب رعشة أثناء الراحة وتيبسًا وبطئًا في الحركة، غالبًا عند كبار السن."},
+    "common_symptoms": ["abnormal involuntary movements", "problems with movement", "stiffness all over", "difficulty speaking", "depression"],
+    "advice": {"en": ["Stay active; exercise helps movement and mood."],
+               "ar": ["ابقَ نشيطًا، فالرياضة تساعد الحركة والمزاج."]},
+    "see_doctor_if": {"en": ["You notice a tremor, slow movement or stiffness that is new or getting worse."],
+                      "ar": ["لاحظت رعشة أو بطئًا في الحركة أو تيبسًا جديدًا أو يزداد."]},
+    "specialist": "neurologist", "urgency": "see_doctor"
+  },
+  "peripheral neuropathy": {
+    "name": {"en": "Nerve damage in hands or feet (peripheral neuropathy)", "ar": "اعتلال الأعصاب الطرفية"},
+    "about": {"en": "Damaged nerves, often from diabetes, causing numbness, tingling, burning pain or weakness in the feet and hands.", "ar": "تلف في الأعصاب غالبًا بسبب السكري، يسبب تنميلًا ووخزًا وألمًا حارقًا أو ضعفًا في القدمين واليدين."},
+    "common_symptoms": ["paresthesia", "loss of sensation", "foot or toe pain", "leg weakness", "hand or finger pain"],
+    "advice": {"en": ["Check your feet daily for cuts, especially with diabetes.", "Wear well-fitting shoes."],
+               "ar": ["افحص قدميك يوميًا بحثًا عن جروح، خاصة مع السكري.", "ارتدِ أحذية مناسبة المقاس."]},
+    "see_doctor_if": {"en": ["You have new numbness or tingling that does not go away.", "A foot wound does not heal."],
+                      "ar": ["ظهر تنميل أو وخز جديد لا يزول.", "لم يلتئم جرح في القدم."]},
+    "specialist": "neurologist", "urgency": "see_doctor"
+  },
+  "post-traumatic stress disorder (ptsd)": {
+    "name": {"en": "Post-traumatic stress disorder (PTSD)", "ar": "اضطراب ما بعد الصدمة"},
+    "about": {"en": "After a frightening event: flashbacks, nightmares, feeling on edge and avoiding reminders, lasting more than a month. Treatable.", "ar": "بعد حدث مخيف: ذكريات متكررة وكوابيس وتوتر وتجنب كل ما يذكر بالحدث، لأكثر من شهر. قابل للعلاج."},
+    "common_symptoms": ["anxiety and nervousness", "insomnia", "depression", "excessive anger", "fears and phobias", "restlessness"],
+    "advice": {"en": ["Talk to people you trust; keep routines.", "Avoid using alcohol or drugs to cope."],
+               "ar": ["تحدث مع أشخاص تثق بهم وحافظ على روتينك.", "تجنب الكحول أو المخدرات للتأقلم."]},
+    "see_doctor_if": {"en": ["Symptoms last more than a month after the event.", "You have thoughts of harming yourself (get help now)."],
+                      "ar": ["استمرت الأعراض أكثر من شهر بعد الحدث.", "راودتك أفكار بإيذاء نفسك (اطلب المساعدة الآن)."]},
+    "specialist": "psychiatrist", "urgency": "see_doctor"
+  },
+  "restless leg syndrome": {
+    "name": {"en": "Restless legs syndrome", "ar": "متلازمة تململ الساقين"},
+    "about": {"en": "An uncomfortable urge to move the legs, worse in the evening and at rest, which disturbs sleep. Sometimes linked to low iron.", "ar": "رغبة مزعجة في تحريك الساقين، تسوء مساءً وأثناء الراحة وتؤثر على النوم. ترتبط أحيانًا بنقص الحديد."},
+    "common_symptoms": ["insomnia", "leg pain", "restlessness", "paresthesia", "leg cramps or spasms"],
+    "advice": {"en": ["Stretch, walk or massage the legs in the evening.", "Cut down on caffeine and alcohol."],
+               "ar": ["مدد ساقيك أو امشِ أو دلكهما مساءً.", "قلل الكافيين والكحول."]},
+    "see_doctor_if": {"en": ["It disturbs your sleep often: a blood test for iron can help."],
+                      "ar": ["أثرت على نومك كثيرًا: تحليل الحديد قد يساعد."]},
+    "specialist": "neurologist", "urgency": "see_doctor"
+  },
+  "stroke": {
+    "name": {"en": "Possible stroke", "ar": "احتمال سكتة دماغية"},
+    "about": {"en": "Blood supply to part of the brain is cut off. Signs: Face drooping, Arm weakness, Speech problems = Time to call emergency (FAST).", "ar": "انقطاع وصول الدم إلى جزء من الدماغ. العلامات: ميلان الوجه، ضعف الذراع، صعوبة الكلام = وقت الاتصال بالطوارئ فورًا."},
+    "common_symptoms": ["focal weakness", "slurring words", "difficulty speaking", "loss of sensation", "dizziness", "diminished vision"],
+    "advice": {"en": ["Call your local emergency number now and note the time symptoms started.", "Do not give food, drink or medicine."],
+               "ar": ["اتصل برقم الطوارئ المحلي الآن وسجل وقت بدء الأعراض.", "لا تعطِ المريض طعامًا أو شرابًا أو دواءً."]},
+    "see_doctor_if": {"en": ["Any sudden face drooping, arm or leg weakness, or speech trouble: emergency, even if it goes away."],
+                      "ar": ["أي ميلان مفاجئ في الوجه أو ضعف في الذراع أو الساق أو صعوبة في الكلام: حالة طارئة حتى لو زالت."]},
+    "specialist": "emergency", "urgency": "emergency"
+  },
+  "tension headache": {
+    "name": {"en": "Tension headache", "ar": "صداع التوتر"},
+    "about": {"en": "The most common headache: a dull, tight band around the head, often linked to stress, poor sleep or neck tension.", "ar": "أكثر أنواع الصداع شيوعًا: ألم خفيف كحزام مشدود حول الرأس، يرتبط غالبًا بالتوتر وقلة النوم وشد الرقبة."},
+    "common_symptoms": ["headache", "neck pain", "neck stiffness or tightness", "frontal headache", "fatigue"],
+    "advice": {"en": ["Rest, drink water and take breaks from screens.", "Pharmacy pain relief helps, but not more than 2-3 days a week."],
+               "ar": ["استرح واشرب الماء وخذ استراحات من الشاشات.", "مسكنات الصيدلية تساعد، لكن ليس أكثر من 2-3 أيام في الأسبوع."]},
+    "see_doctor_if": {"en": ["Headaches happen most days.", "Sudden severe headache, or with fever, stiff neck, weakness or confusion (emergency)."],
+                      "ar": ["حدث الصداع معظم الأيام.", "صداع مفاجئ شديد أو مع حمى أو تيبس الرقبة أو ضعف أو تشوش (حالة طارئة)."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "transient ischemic attack": {
+    "name": {"en": "Possible mini-stroke (TIA)", "ar": "احتمال سكتة دماغية عابرة"},
+    "about": {"en": "Stroke signs that go away within minutes or hours. It is a serious warning that a full stroke may follow.", "ar": "أعراض سكتة تزول خلال دقائق أو ساعات. إنذار خطير بأن سكتة كاملة قد تتبعها."},
+    "common_symptoms": ["focal weakness", "slurring words", "difficulty speaking", "loss of sensation", "diminished vision", "dizziness"],
+    "advice": {"en": ["Call your local emergency number now, even if you feel better."],
+               "ar": ["اتصل برقم الطوارئ المحلي الآن حتى لو شعرت بالتحسن."]},
+    "see_doctor_if": {"en": ["Any stroke sign, even brief: emergency."],
+                      "ar": ["أي علامة سكتة حتى لو كانت قصيرة: حالة طارئة."]},
+    "specialist": "emergency", "urgency": "emergency"
+  }
+}

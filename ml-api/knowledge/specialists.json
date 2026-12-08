@@ -1,0 +1,22 @@
+{
+  "general_practitioner": {"en": "General practitioner (family doctor)", "ar": "طبيب عام (طبيب الأسرة)"},
+  "emergency":           {"en": "Emergency department",                 "ar": "قسم الطوارئ"},
+  "dermatologist":       {"en": "Dermatologist (skin doctor)",          "ar": "طبيب الأمراض الجلدية"},
+  "ophthalmologist":     {"en": "Ophthalmologist (eye doctor)",         "ar": "طبيب العيون"},
+  "ent":                 {"en": "ENT doctor (ear, nose and throat)",    "ar": "طبيب الأنف والأذن والحنجرة"},
+  "dentist":             {"en": "Dentist",                              "ar": "طبيب الأسنان"},
+  "cardiologist":        {"en": "Cardiologist (heart doctor)",          "ar": "طبيب القلب"},
+  "pulmonologist":       {"en": "Pulmonologist (lung doctor)",          "ar": "طبيب الأمراض الصدرية"},
+  "gastroenterologist":  {"en": "Gastroenterologist (digestive doctor)", "ar": "طبيب الجهاز الهضمي"},
+  "general_surgeon":     {"en": "General surgeon",                      "ar": "جرّاح عام"},
+  "urologist":           {"en": "Urologist",                            "ar": "طبيب المسالك البولية"},
+  "gynecologist":        {"en": "Gynecologist (women's health doctor)", "ar": "طبيب النساء والتوليد"},
+  "neurologist":         {"en": "Neurologist (brain and nerve doctor)", "ar": "طبيب المخ والأعصاب"},
+  "psychiatrist":        {"en": "Psychiatrist or mental health professional", "ar": "طبيب نفسي أو مختص في الصحة النفسية"},
+  "orthopedist":         {"en": "Orthopedist (bone and joint doctor)",  "ar": "طبيب العظام"},
+  "rheumatologist":      {"en": "Rheumatologist (joint and immune doctor)", "ar": "طبيب الروماتيزم"},
+  "endocrinologist":     {"en": "Endocrinologist (hormone and diabetes doctor)", "ar": "طبيب الغدد الصماء والسكري"},
+  "allergist":           {"en": "Allergist",                            "ar": "طبيب الحساسية"},
+  "pediatrician":        {"en": "Pediatrician (children's doctor)",     "ar": "طبيب الأطفال"},
+  "vascular":            {"en": "Vascular doctor (blood vessels)",      "ar": "طبيب الأوعية الدموية"}
+}

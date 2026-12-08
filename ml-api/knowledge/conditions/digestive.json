@@ -1,0 +1,212 @@
+{
+  "acute pancreatitis": {
+    "name": {"en": "Acute pancreatitis", "ar": "التهاب البنكرياس الحاد"},
+    "about": {"en": "Sudden inflammation of the pancreas, often from gallstones or alcohol, causing severe upper belly pain spreading to the back, with vomiting.", "ar": "التهاب مفاجئ في البنكرياس غالبًا بسبب حصى المرارة أو الكحول، يسبب ألمًا شديدًا أعلى البطن يمتد إلى الظهر مع قيء."},
+    "common_symptoms": ["upper abdominal pain", "sharp abdominal pain", "vomiting", "nausea", "back pain", "fever"],
+    "advice": {"en": ["Do not eat or drink alcohol; get medical help now."],
+               "ar": ["لا تأكل ولا تشرب الكحول، واطلب المساعدة الطبية الآن."]},
+    "see_doctor_if": {"en": ["Severe upper belly pain that spreads to the back, with vomiting: go to the emergency department."],
+                      "ar": ["ألم شديد أعلى البطن يمتد إلى الظهر مع قيء: توجه إلى قسم الطوارئ."]},
+    "specialist": "emergency", "urgency": "emergency"
+  },
+  "appendicitis": {
+    "name": {"en": "Possible appendicitis", "ar": "احتمال التهاب الزائدة الدودية"},
+    "about": {"en": "Inflamed appendix: pain often starts around the belly button, then moves to the lower right belly and gets worse, with nausea and fever.", "ar": "التهاب الزائدة الدودية: يبدأ الألم غالبًا حول السرة ثم ينتقل إلى أسفل يمين البطن ويزداد، مع غثيان وحمى."},
+    "common_symptoms": ["sharp abdominal pain", "lower abdominal pain", "nausea", "vomiting", "fever", "decreased appetite"],
+    "advice": {"en": ["Do not eat, drink or take laxatives or pain medicine before being checked."],
+               "ar": ["لا تأكل ولا تشرب ولا تأخذ مليّنات أو مسكنات قبل الفحص."]},
+    "see_doctor_if": {"en": ["Belly pain that gets worse over hours, especially on the lower right: go to the emergency department now."],
+                      "ar": ["ألم في البطن يزداد خلال ساعات خاصة في أسفل اليمين: توجه إلى الطوارئ الآن."]},
+    "specialist": "emergency", "urgency": "emergency"
+  },
+  "cholecystitis": {
+    "name": {"en": "Gallbladder inflammation (cholecystitis)", "ar": "التهاب المرارة"},
+    "about": {"en": "The gallbladder becomes inflamed, usually from a gallstone, causing constant pain in the upper right belly, fever and nausea.", "ar": "تلتهب المرارة غالبًا بسبب حصوة، مما يسبب ألمًا مستمرًا في أعلى يمين البطن وحمى وغثيانًا."},
+    "common_symptoms": ["upper abdominal pain", "sharp abdominal pain", "fever", "nausea", "vomiting"],
+    "advice": {"en": ["Avoid fatty food.", "Get checked today."],
+               "ar": ["تجنب الطعام الدسم.", "احصل على فحص طبي اليوم."]},
+    "see_doctor_if": {"en": ["Upper right belly pain lasting more than a few hours, with fever.", "Yellow skin or eyes (urgent)."],
+                      "ar": ["ألم في أعلى يمين البطن يستمر أكثر من بضع ساعات مع حمى.", "اصفرار الجلد أو العينين (عاجل)."]},
+    "specialist": "general_surgeon", "urgency": "urgent"
+  },
+  "chronic constipation": {
+    "name": {"en": "Constipation", "ar": "الإمساك"},
+    "about": {"en": "Pooing less often than usual, or hard stools that are difficult to pass. Very common and usually improves with diet changes.", "ar": "قلة التبرز عن المعتاد أو براز صلب يصعب إخراجه. شائع جدًا ويتحسن غالبًا بتغيير النظام الغذائي."},
+    "common_symptoms": ["constipation", "stomach bloating", "sharp abdominal pain", "pain of the anus"],
+    "advice": {"en": ["Eat more fibre (fruit, vegetables, whole grains) and drink more water.", "Move every day.", "Do not ignore the urge to go."],
+               "ar": ["تناول المزيد من الألياف (فواكه وخضروات وحبوب كاملة) واشرب المزيد من الماء.", "تحرك يوميًا.", "لا تتجاهل الرغبة في التبرز."]},
+    "see_doctor_if": {"en": ["It lasts more than 3 weeks or there is blood in the stool.", "You lose weight without trying, or have severe belly pain and vomiting (urgent)."],
+                      "ar": ["استمر أكثر من 3 أسابيع أو ظهر دم في البراز.", "فقدت وزنًا دون سبب أو عانيت من ألم شديد في البطن مع قيء (عاجل)."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "crohn disease": {
+    "name": {"en": "Crohn's disease", "ar": "داء كرون"},
+    "about": {"en": "A long-lasting inflammatory bowel disease causing belly pain, diarrhoea, tiredness and weight loss in flare-ups.", "ar": "مرض التهابي مزمن في الأمعاء يسبب ألم البطن والإسهال والتعب وفقدان الوزن على شكل نوبات."},
+    "common_symptoms": ["diarrhea", "sharp abdominal pain", "fatigue", "blood in stool", "decreased appetite", "fever"],
+    "advice": {"en": ["Keep a food and symptom diary.", "Do not smoke: it makes Crohn's worse."],
+               "ar": ["دوّن ما تأكله وأعراضك.", "لا تدخن، فالتدخين يزيد داء كرون سوءًا."]},
+    "see_doctor_if": {"en": ["Diarrhoea or belly pain keeps coming back, or you lose weight.", "Severe pain, high fever or a lot of blood (urgent)."],
+                      "ar": ["تكرر الإسهال أو ألم البطن أو فقدت وزنًا.", "ألم شديد أو حمى مرتفعة أو دم كثير (عاجل)."]},
+    "specialist": "gastroenterologist", "urgency": "see_doctor"
+  },
+  "diverticulitis": {
+    "name": {"en": "Diverticulitis", "ar": "التهاب الرتج"},
+    "about": {"en": "Small pouches in the bowel wall become inflamed, causing pain usually in the lower left belly, fever and changes in bowel habit.", "ar": "تلتهب جيوب صغيرة في جدار الأمعاء، مما يسبب ألمًا عادة في أسفل يسار البطن وحمى وتغيرًا في عادات التبرز."},
+    "common_symptoms": ["lower abdominal pain", "sharp abdominal pain", "fever", "nausea", "constipation", "diarrhea"],
+    "advice": {"en": ["Drink plenty of fluids and rest.", "A fibre-rich diet helps prevent future attacks."],
+               "ar": ["اشرب الكثير من السوائل واسترح.", "النظام الغني بالألياف يساعد على منع النوبات المستقبلية."]},
+    "see_doctor_if": {"en": ["Lower belly pain with fever: see a doctor today.", "Severe pain, vomiting or bleeding from the bottom (emergency)."],
+                      "ar": ["ألم أسفل البطن مع حمى: راجع الطبيب اليوم.", "ألم شديد أو قيء أو نزيف من فتحة الشرج (حالة طارئة)."]},
+    "specialist": "gastroenterologist", "urgency": "urgent"
+  },
+  "esophagitis": {
+    "name": {"en": "Oesophagitis (inflamed food pipe)", "ar": "التهاب المريء"},
+    "about": {"en": "Inflammation of the food pipe, usually from acid reflux, causing heartburn and pain or difficulty when swallowing.", "ar": "التهاب أنبوب الطعام غالبًا بسبب ارتجاع الحمض، يسبب حرقة وألمًا أو صعوبة عند البلع."},
+    "common_symptoms": ["heartburn", "difficulty in swallowing", "burning chest pain", "regurgitation", "sore throat"],
+    "advice": {"en": ["Avoid spicy, fatty food, coffee and alcohol.", "Do not lie down for 3 hours after eating."],
+               "ar": ["تجنب الأطعمة الحارة والدسمة والقهوة والكحول.", "لا تستلقِ لمدة 3 ساعات بعد الأكل."]},
+    "see_doctor_if": {"en": ["Swallowing is painful or food gets stuck.", "You vomit blood or have black stools (emergency)."],
+                      "ar": ["كان البلع مؤلمًا أو علق الطعام.", "تقيأت دمًا أو كان البراز أسود (حالة طارئة)."]},
+    "specialist": "gastroenterologist", "urgency": "see_doctor"
+  },
+  "food allergy": {
+    "name": {"en": "Food allergy", "ar": "حساسية الطعام"},
+    "about": {"en": "The immune system reacts to a food (e.g. nuts, eggs, shellfish), causing hives, swelling, belly pain or, rarely, a severe reaction.", "ar": "يتفاعل جهاز المناعة مع طعام ما (مثل المكسرات أو البيض أو المأكولات البحرية) فيسبب طفحًا أو تورمًا أو ألمًا في البطن، ونادرًا تفاعلًا شديدًا."},
+    "common_symptoms": ["allergic reaction", "skin rash", "itching of skin", "lip swelling", "vomiting", "diarrhea"],
+    "advice": {"en": ["Avoid the food you reacted to and read labels.", "Pharmacy antihistamines can help mild reactions."],
+               "ar": ["تجنب الطعام الذي سبب التفاعل واقرأ الملصقات.", "مضادات الهيستامين من الصيدلية تساعد في التفاعلات الخفيفة."]},
+    "see_doctor_if": {"en": ["Swelling of the lips, tongue or throat, or trouble breathing (emergency).", "You had any reaction: an allergy test can help."],
+                      "ar": ["تورم الشفتين أو اللسان أو الحلق أو صعوبة في التنفس (حالة طارئة).", "حدث لك أي تفاعل: فحص الحساسية قد يساعد."]},
+    "specialist": "allergist", "urgency": "see_doctor"
+  },
+  "gallstone": {
+    "name": {"en": "Gallstones", "ar": "حصى المرارة"},
+    "about": {"en": "Small stones in the gallbladder. Often silent, but can cause attacks of strong upper right belly pain, often after fatty meals.", "ar": "حصى صغيرة في المرارة. غالبًا بلا أعراض، لكنها قد تسبب نوبات ألم شديد في أعلى يمين البطن، غالبًا بعد الوجبات الدسمة."},
+    "common_symptoms": ["upper abdominal pain", "sharp abdominal pain", "nausea", "vomiting", "back pain"],
+    "advice": {"en": ["Eat smaller, less fatty meals."],
+               "ar": ["تناول وجبات أصغر وأقل دسمًا."]},
+    "see_doctor_if": {"en": ["You have attacks of upper right belly pain.", "Pain lasts more than 8 hours, or comes with fever or yellow skin (urgent)."],
+                      "ar": ["عانيت من نوبات ألم في أعلى يمين البطن.", "استمر الألم أكثر من 8 ساعات أو صاحبه حمى أو اصفرار الجلد (عاجل)."]},
+    "specialist": "general_surgeon", "urgency": "see_doctor"
+  },
+  "gastritis": {
+    "name": {"en": "Gastritis (inflamed stomach lining)", "ar": "التهاب المعدة"},
+    "about": {"en": "The stomach lining becomes inflamed, from infection (H. pylori), pain medicines or alcohol, causing burning upper belly pain and nausea.", "ar": "تلتهب بطانة المعدة بسبب عدوى (جرثومة المعدة) أو المسكنات أو الكحول، مما يسبب ألمًا حارقًا أعلى البطن وغثيانًا."},
+    "common_symptoms": ["burning abdominal pain", "upper abdominal pain", "nausea", "vomiting", "stomach bloating"],
+    "advice": {"en": ["Eat small meals and avoid spicy food, alcohol and smoking.", "Avoid anti-inflammatory pain medicines such as ibuprofen."],
+               "ar": ["تناول وجبات صغيرة وتجنب الأطعمة الحارة والكحول والتدخين.", "تجنب المسكنات المضادة للالتهاب مثل الإيبوبروفين."]},
+    "see_doctor_if": {"en": ["Symptoms last more than a week.", "You vomit blood or have black stools (emergency)."],
+                      "ar": ["استمرت الأعراض أكثر من أسبوع.", "تقيأت دمًا أو كان البراز أسود (حالة طارئة)."]},
+    "specialist": "gastroenterologist", "urgency": "see_doctor"
+  },
+  "gastroenteritis": {
+    "name": {"en": "Stomach bug (gastroenteritis)", "ar": "التهاب المعدة والأمعاء (نزلة معوية)"},
+    "about": {"en": "An infection of the gut causing diarrhoea, vomiting and cramps. Usually better in a few days.", "ar": "عدوى في الجهاز الهضمي تسبب الإسهال والقيء والتقلصات. تتحسن عادة خلال أيام."},
+    "common_symptoms": ["diarrhea", "vomiting", "nausea", "sharp abdominal pain", "fever"],
+    "advice": {"en": ["Drink small sips of fluids often; oral rehydration salts help.", "Eat when you feel able.", "Wash hands well to avoid spreading it."],
+               "ar": ["اشرب رشفات صغيرة من السوائل كثيرًا، ومحلول الإماهة الفموي يساعد.", "تناول الطعام عندما تستطيع.", "اغسل يديك جيدًا لتجنب نقل العدوى."]},
+    "see_doctor_if": {"en": ["Signs of dehydration (very little urine, dizziness), or it lasts more than 3 days.", "Blood in diarrhoea, or a baby or older person is affected (urgent)."],
+                      "ar": ["علامات الجفاف (قلة البول الشديدة أو الدوخة) أو استمر أكثر من 3 أيام.", "دم في الإسهال أو كان المصاب رضيعًا أو كبيرًا في السن (عاجل)."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "gastroesophageal reflux disease (gerd)": {
+    "name": {"en": "Acid reflux (GERD)", "ar": "ارتجاع المريء"},
+    "about": {"en": "Stomach acid comes back up into the food pipe, causing heartburn and a sour taste, often after meals or when lying down.", "ar": "يرتد حمض المعدة إلى المريء مسببًا حرقة وطعمًا حامضًا، غالبًا بعد الوجبات أو عند الاستلقاء."},
+    "common_symptoms": ["heartburn", "regurgitation", "burning chest pain", "upper abdominal pain", "cough"],
+    "advice": {"en": ["Eat smaller meals and avoid eating 3 hours before bed.", "Raise the head of your bed.", "Pharmacy antacids can help."],
+               "ar": ["تناول وجبات أصغر وتجنب الأكل قبل النوم بـ3 ساعات.", "ارفع رأس السرير.", "مضادات الحموضة من الصيدلية قد تساعد."]},
+    "see_doctor_if": {"en": ["Heartburn happens most days for 3 weeks or more.", "Trouble swallowing, weight loss, or vomiting blood (urgent)."],
+                      "ar": ["حدثت الحرقة معظم الأيام لمدة 3 أسابيع أو أكثر.", "صعوبة في البلع أو فقدان الوزن أو تقيؤ دم (عاجل)."]},
+    "specialist": "gastroenterologist", "urgency": "self_care"
+  },
+  "gastrointestinal hemorrhage": {
+    "name": {"en": "Possible bleeding in the gut", "ar": "احتمال نزيف في الجهاز الهضمي"},
+    "about": {"en": "Bleeding somewhere in the digestive system, shown by vomiting blood, black tar-like stools or blood from the bottom. Can be serious.", "ar": "نزيف في مكان ما من الجهاز الهضمي، يظهر بتقيؤ الدم أو براز أسود لزج أو دم من فتحة الشرج. قد يكون خطيرًا."},
+    "common_symptoms": ["vomiting blood", "melena", "blood in stool", "rectal bleeding", "dizziness", "weakness"],
+    "advice": {"en": ["Go to the emergency department now; do not drive yourself."],
+               "ar": ["توجه إلى قسم الطوارئ الآن ولا تقد بنفسك."]},
+    "see_doctor_if": {"en": ["Vomiting blood or black stools, especially with dizziness or fainting: emergency."],
+                      "ar": ["تقيؤ الدم أو البراز الأسود خاصة مع الدوخة أو الإغماء: حالة طارئة."]},
+    "specialist": "emergency", "urgency": "emergency"
+  },
+  "hemorrhoids": {
+    "name": {"en": "Piles (haemorrhoids)", "ar": "البواسير"},
+    "about": {"en": "Swollen veins in and around the bottom, causing itching, discomfort and bright red blood after pooing. Very common.", "ar": "أوردة متورمة داخل فتحة الشرج وحولها تسبب حكة وانزعاجًا ودمًا أحمر فاتحًا بعد التبرز. شائعة جدًا."},
+    "common_symptoms": ["rectal bleeding", "pain of the anus", "itching of the anus", "mass or swelling around the anus", "constipation"],
+    "advice": {"en": ["Eat more fibre and drink water to keep stools soft.", "Do not strain; warm baths can soothe.", "Pharmacy creams can help."],
+               "ar": ["تناول المزيد من الألياف واشرب الماء ليبقى البراز لينًا.", "لا تجهد نفسك، والحمام الدافئ يهدئ.", "كريمات الصيدلية قد تساعد."]},
+    "see_doctor_if": {"en": ["Bleeding lasts more than a week or the blood is dark.", "You are over 50 with a change in bowel habit."],
+                      "ar": ["استمر النزيف أكثر من أسبوع أو كان الدم داكنًا.", "كان عمرك فوق 50 مع تغير في عادات التبرز."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "hiatal hernia": {
+    "name": {"en": "Hiatus hernia", "ar": "فتق الحجاب الحاجز"},
+    "about": {"en": "Part of the stomach pushes up through the diaphragm into the chest, often causing heartburn and reflux.", "ar": "يندفع جزء من المعدة عبر الحجاب الحاجز إلى الصدر، مما يسبب غالبًا حرقة وارتجاعًا."},
+    "common_symptoms": ["heartburn", "regurgitation", "burning chest pain", "difficulty in swallowing", "upper abdominal pain"],
+    "advice": {"en": ["Eat smaller meals and keep a healthy weight.", "Avoid lying down after eating."],
+               "ar": ["تناول وجبات أصغر وحافظ على وزن صحي.", "تجنب الاستلقاء بعد الأكل."]},
+    "see_doctor_if": {"en": ["Reflux symptoms are frequent or swallowing is hard."],
+                      "ar": ["تكررت أعراض الارتجاع أو كان البلع صعبًا."]},
+    "specialist": "gastroenterologist", "urgency": "see_doctor"
+  },
+  "indigestion": {
+    "name": {"en": "Indigestion (dyspepsia)", "ar": "عسر الهضم"},
+    "about": {"en": "Discomfort or burning in the upper belly after eating, with bloating or feeling full quickly. Very common.", "ar": "انزعاج أو حرقة في أعلى البطن بعد الأكل مع انتفاخ أو الشبع بسرعة. شائع جدًا."},
+    "common_symptoms": ["upper abdominal pain", "burning abdominal pain", "stomach bloating", "nausea", "heartburn"],
+    "advice": {"en": ["Eat smaller meals slowly.", "Cut down on fatty and spicy food, coffee and alcohol."],
+               "ar": ["تناول وجبات أصغر ببطء.", "قلل الأطعمة الدسمة والحارة والقهوة والكحول."]},
+    "see_doctor_if": {"en": ["It keeps coming back, or you are over 55 with new indigestion.", "Weight loss, trouble swallowing, vomiting or black stools (urgent)."],
+                      "ar": ["تكرر، أو كان عمرك فوق 55 مع عسر هضم جديد.", "فقدان الوزن أو صعوبة البلع أو القيء أو البراز الأسود (عاجل)."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "inguinal hernia": {
+    "name": {"en": "Inguinal hernia (groin hernia)", "ar": "الفتق الإربي"},
+    "about": {"en": "A bulge in the groin where part of the bowel pushes through a weak spot in the belly wall, often more visible when standing or coughing.", "ar": "انتفاخ في منطقة الفخذ (الأربية) حيث يندفع جزء من الأمعاء عبر نقطة ضعف في جدار البطن، ويظهر أكثر عند الوقوف أو السعال."},
+    "common_symptoms": ["groin mass", "groin pain", "swelling of scrotum", "lower abdominal pain"],
+    "advice": {"en": ["Avoid heavy lifting and straining."],
+               "ar": ["تجنب رفع الأشياء الثقيلة والإجهاد."]},
+    "see_doctor_if": {"en": ["You notice a groin lump (see a doctor soon).", "The lump becomes painful, hard or cannot be pushed back, with vomiting (emergency)."],
+                      "ar": ["لاحظت كتلة في منطقة الفخذ (راجع الطبيب قريبًا).", "أصبحت الكتلة مؤلمة أو صلبة أو لا يمكن إرجاعها مع قيء (حالة طارئة)."]},
+    "specialist": "general_surgeon", "urgency": "see_doctor"
+  },
+  "intestinal obstruction": {
+    "name": {"en": "Possible bowel blockage", "ar": "احتمال انسداد الأمعاء"},
+    "about": {"en": "Something blocks the bowel, causing cramping pain, a swollen belly, vomiting and being unable to poo or pass wind. An emergency.", "ar": "انسداد في الأمعاء يسبب ألمًا تقلصيًا وانتفاخ البطن وقيئًا وعدم القدرة على التبرز أو إخراج الغازات. حالة طارئة."},
+    "common_symptoms": ["swollen abdomen", "sharp abdominal pain", "vomiting", "constipation", "stomach bloating"],
+    "advice": {"en": ["Do not eat or drink; go to the emergency department."],
+               "ar": ["لا تأكل ولا تشرب، وتوجه إلى قسم الطوارئ."]},
+    "see_doctor_if": {"en": ["Swollen belly, vomiting and not passing stool or wind: emergency."],
+                      "ar": ["انتفاخ البطن مع قيء وعدم إخراج البراز أو الغازات: حالة طارئة."]},
+    "specialist": "emergency", "urgency": "emergency"
+  },
+  "irritable bowel syndrome": {
+    "name": {"en": "Irritable bowel syndrome (IBS)", "ar": "القولون العصبي"},
+    "about": {"en": "A common long-term gut condition causing cramps, bloating, diarrhoea and/or constipation, often linked to stress and certain foods.", "ar": "حالة شائعة طويلة الأمد في الأمعاء تسبب تقلصات وانتفاخًا وإسهالًا و/أو إمساكًا، وترتبط غالبًا بالتوتر وأطعمة معينة."},
+    "common_symptoms": ["stomach bloating", "sharp abdominal pain", "diarrhea", "constipation", "flatulence", "changes in stool appearance"],
+    "advice": {"en": ["Keep a food diary to find triggers.", "Eat regular meals, manage stress and exercise."],
+               "ar": ["دوّن ما تأكله لمعرفة المحفزات.", "تناول وجبات منتظمة وتحكم في التوتر ومارس الرياضة."]},
+    "see_doctor_if": {"en": ["You think it is IBS: a doctor should rule out other causes first.", "Blood in stool, weight loss or symptoms waking you at night."],
+                      "ar": ["تظن أنه القولون العصبي: يجب أن يستبعد الطبيب الأسباب الأخرى أولًا.", "دم في البراز أو فقدان الوزن أو أعراض توقظك ليلًا."]},
+    "specialist": "gastroenterologist", "urgency": "see_doctor"
+  },
+  "peptic ulcer": {
+    "name": {"en": "Stomach ulcer (peptic ulcer)", "ar": "قرحة المعدة (القرحة الهضمية)"},
+    "about": {"en": "An open sore in the stomach or upper gut, often from H. pylori infection or pain medicines, causing burning upper belly pain.", "ar": "قرحة مفتوحة في المعدة أو بداية الأمعاء، غالبًا بسبب جرثومة المعدة أو المسكنات، تسبب ألمًا حارقًا أعلى البطن."},
+    "common_symptoms": ["burning abdominal pain", "upper abdominal pain", "nausea", "heartburn", "melena"],
+    "advice": {"en": ["Avoid anti-inflammatory pain medicines (e.g. ibuprofen, aspirin).", "Stop smoking and cut down on alcohol."],
+               "ar": ["تجنب المسكنات المضادة للالتهاب (مثل الإيبوبروفين والأسبرين).", "توقف عن التدخين وقلل الكحول."]},
+    "see_doctor_if": {"en": ["Burning belly pain lasts more than a few days: a test for H. pylori can help.", "Vomiting blood, black stools, or sudden severe pain (emergency)."],
+                      "ar": ["استمر ألم البطن الحارق أكثر من بضعة أيام: فحص جرثومة المعدة قد يساعد.", "تقيؤ الدم أو البراز الأسود أو ألم مفاجئ شديد (حالة طارئة)."]},
+    "specialist": "gastroenterologist", "urgency": "see_doctor"
+  },
+  "ulcerative colitis": {
+    "name": {"en": "Ulcerative colitis", "ar": "التهاب القولون التقرحي"},
+    "about": {"en": "A long-lasting inflammation of the large bowel causing bloody diarrhoea, urgency and belly cramps in flare-ups.", "ar": "التهاب مزمن في الأمعاء الغليظة يسبب إسهالًا دمويًا وإلحاحًا وتقلصات في البطن على شكل نوبات."},
+    "common_symptoms": ["diarrhea", "blood in stool", "rectal bleeding", "sharp abdominal pain", "fatigue"],
+    "advice": {"en": ["Drink plenty of fluids during flare-ups.", "Keep a diary of symptoms and food."],
+               "ar": ["اشرب الكثير من السوائل أثناء النوبات.", "دوّن أعراضك وما تأكله."]},
+    "see_doctor_if": {"en": ["Diarrhoea with blood for more than a few days.", "More than 6 bloody stools a day, fever or fast heartbeat (urgent)."],
+                      "ar": ["إسهال مع دم لأكثر من بضعة أيام.", "أكثر من 6 مرات تبرز دموي يوميًا أو حمى أو تسارع ضربات القلب (عاجل)."]},
+    "specialist": "gastroenterologist", "urgency": "see_doctor"
+  }
+}

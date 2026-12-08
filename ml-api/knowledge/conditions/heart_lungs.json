@@ -1,0 +1,142 @@
+{
+  "acute bronchiolitis": {
+    "name": {"en": "Bronchiolitis (in babies)", "ar": "التهاب القصيبات (عند الرضع)"},
+    "about": {"en": "A common chest virus in babies under 2, starting like a cold, then cough, fast or noisy breathing and trouble feeding.", "ar": "عدوى فيروسية شائعة في الصدر عند الرضع دون سنتين، تبدأ كالبرد ثم سعال وتنفس سريع أو مسموع وصعوبة في الرضاعة."},
+    "common_symptoms": ["cough", "wheezing", "breathing fast", "coryza", "fever", "irritable infant"],
+    "advice": {"en": ["Give smaller feeds more often.", "Clear the nose gently with saline drops."],
+               "ar": ["أعطِ الرضيع رضعات أصغر وأكثر تكرارًا.", "نظّف الأنف بلطف بقطرات الماء المالح."]},
+    "see_doctor_if": {"en": ["The baby feeds less than half the usual amount or has fewer wet nappies.", "Pauses in breathing, blue lips or ribs pulling in with each breath (emergency)."],
+                      "ar": ["رضع الطفل أقل من نصف المعتاد أو قلّت الحفاضات المبللة.", "توقف التنفس أو ازرقاق الشفتين أو انسحاب الأضلاع مع كل نفس (حالة طارئة)."]},
+    "specialist": "pediatrician", "urgency": "see_doctor"
+  },
+  "acute bronchitis": {
+    "name": {"en": "Acute bronchitis (chest cold)", "ar": "التهاب الشعب الهوائية الحاد"},
+    "about": {"en": "Inflamed airways after a cold, causing a cough with mucus that can last up to 3 weeks. Usually a virus.", "ar": "التهاب المجاري الهوائية بعد نزلة البرد، يسبب سعالًا مع بلغم قد يستمر حتى 3 أسابيع. غالبًا فيروسي."},
+    "common_symptoms": ["cough", "coughing up sputum", "congestion in chest", "wheezing", "fatigue"],
+    "advice": {"en": ["Rest, drink fluids and avoid smoke.", "Honey and warm drinks can ease the cough (not for babies under 1)."],
+               "ar": ["استرح واشرب السوائل وتجنب الدخان.", "العسل والمشروبات الدافئة تخفف السعال (ليس للرضع دون سنة)."]},
+    "see_doctor_if": {"en": ["The cough lasts more than 3 weeks or you cough up blood.", "You have a high fever, chest pain or trouble breathing."],
+                      "ar": ["استمر السعال أكثر من 3 أسابيع أو سعلت دمًا.", "أصبت بحمى مرتفعة أو ألم في الصدر أو صعوبة في التنفس."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "angina": {
+    "name": {"en": "Angina (chest pain from the heart)", "ar": "الذبحة الصدرية"},
+    "about": {"en": "Chest pain or tightness when the heart does not get enough blood, often brought on by effort and eased by rest. A warning sign of heart disease.", "ar": "ألم أو ضيق في الصدر عندما لا يحصل القلب على دم كافٍ، غالبًا مع المجهود ويخف بالراحة. علامة تحذيرية لأمراض القلب."},
+    "common_symptoms": ["chest tightness", "sharp chest pain", "shortness of breath", "arm pain", "sweating"],
+    "advice": {"en": ["Stop and rest when pain starts.", "Do not ignore new chest pain."],
+               "ar": ["توقف واسترح عند بدء الألم.", "لا تتجاهل أي ألم جديد في الصدر."]},
+    "see_doctor_if": {"en": ["Chest pain lasts more than 10 minutes, happens at rest or is getting worse (emergency).", "You have chest pain with effort for the first time (see a doctor soon)."],
+                      "ar": ["استمر ألم الصدر أكثر من 10 دقائق أو حدث أثناء الراحة أو يزداد سوءًا (حالة طارئة).", "شعرت بألم الصدر مع المجهود لأول مرة (راجع الطبيب قريبًا)."]},
+    "specialist": "cardiologist", "urgency": "urgent"
+  },
+  "asthma": {
+    "name": {"en": "Asthma", "ar": "الربو"},
+    "about": {"en": "A long-lasting condition where the airways narrow, causing wheezing, cough and tight chest, often triggered by colds, allergies or exercise.", "ar": "حالة مزمنة تضيق فيها المجاري الهوائية فتسبب صفيرًا وسعالًا وضيقًا في الصدر، وغالبًا تحفزها نزلات البرد أو الحساسية أو الرياضة."},
+    "common_symptoms": ["wheezing", "shortness of breath", "chest tightness", "cough", "difficulty breathing"],
+    "advice": {"en": ["Avoid your triggers (smoke, dust, cold air).", "If you have an inhaler, use it as your doctor told you."],
+               "ar": ["تجنب المحفزات (الدخان والغبار والهواء البارد).", "إذا كان لديك بخاخ فاستخدمه كما أخبرك الطبيب."]},
+    "see_doctor_if": {"en": ["You think you have asthma: tests and an inhaler plan help a lot.", "Too breathless to speak, or lips turn blue (emergency)."],
+                      "ar": ["تظن أنك مصاب بالربو: الفحوصات وخطة البخاخ تساعد كثيرًا.", "ضيق نفس يمنعك من الكلام أو ازرقاق الشفتين (حالة طارئة)."]},
+    "specialist": "pulmonologist", "urgency": "see_doctor"
+  },
+  "chronic obstructive pulmonary disease (copd)": {
+    "name": {"en": "COPD (chronic lung disease)", "ar": "مرض الانسداد الرئوي المزمن"},
+    "about": {"en": "Long-term lung damage, usually from smoking, causing breathlessness, cough and mucus that slowly get worse.", "ar": "تلف طويل الأمد في الرئتين غالبًا بسبب التدخين، يسبب ضيق التنفس والسعال والبلغم ويسوء تدريجيًا."},
+    "common_symptoms": ["shortness of breath", "cough", "coughing up sputum", "wheezing", "fatigue"],
+    "advice": {"en": ["Stopping smoking is the most important step.", "Stay active and get the flu vaccine."],
+               "ar": ["الإقلاع عن التدخين هو الخطوة الأهم.", "حافظ على نشاطك وخذ لقاح الإنفلونزا."]},
+    "see_doctor_if": {"en": ["You are often short of breath or have a long-lasting cough.", "Breathing gets suddenly worse or lips turn blue (emergency)."],
+                      "ar": ["كنت تعاني كثيرًا من ضيق التنفس أو سعال مستمر.", "ساء التنفس فجأة أو ازرقت الشفتان (حالة طارئة)."]},
+    "specialist": "pulmonologist", "urgency": "see_doctor"
+  },
+  "croup": {
+    "name": {"en": "Croup", "ar": "الخانوق"},
+    "about": {"en": "A virus in young children causing a barking cough, hoarse voice and a harsh sound when breathing in, often worse at night.", "ar": "عدوى فيروسية عند الأطفال الصغار تسبب سعالًا يشبه النباح وبحة وصوتًا خشنًا عند الشهيق، وغالبًا تسوء ليلًا."},
+    "common_symptoms": ["cough", "hoarse voice", "abnormal breathing sounds", "fever", "difficulty breathing"],
+    "advice": {"en": ["Keep the child calm and sitting up; crying makes it worse.", "Give fluids."],
+               "ar": ["حافظ على هدوء الطفل وأجلسه، فالبكاء يزيد الحالة سوءًا.", "أعطِه السوائل."]},
+    "see_doctor_if": {"en": ["You think it is croup: a doctor can give medicine that helps.", "Noisy breathing at rest, drooling, or skin pulling in at the ribs (emergency)."],
+                      "ar": ["تظن أنه الخانوق: يمكن للطبيب إعطاء دواء يساعد.", "تنفس مسموع أثناء الراحة أو سيلان اللعاب أو انسحاب الجلد بين الأضلاع (حالة طارئة)."]},
+    "specialist": "pediatrician", "urgency": "urgent"
+  },
+  "flu": {
+    "name": {"en": "Flu (influenza)", "ar": "الإنفلونزا"},
+    "about": {"en": "A virus infection that comes on quickly with fever, aching body, tiredness and cough. Usually better in about a week.", "ar": "عدوى فيروسية تبدأ بسرعة مع حمى وآلام في الجسم وتعب وسعال. تتحسن عادة خلال أسبوع تقريبًا."},
+    "common_symptoms": ["fever", "chills", "ache all over", "cough", "fatigue", "headache", "sore throat"],
+    "advice": {"en": ["Rest, keep warm and drink plenty of fluids.", "Pharmacy fever and pain relief can help.", "Stay home to avoid spreading it."],
+               "ar": ["استرح وحافظ على الدفء واشرب الكثير من السوائل.", "خافضات الحرارة والمسكنات من الصيدلية قد تساعد.", "ابقَ في المنزل لتجنب نقل العدوى."]},
+    "see_doctor_if": {"en": ["You are over 65, pregnant, or have a long-term illness.", "Trouble breathing, chest pain or confusion (emergency)."],
+                      "ar": ["كان عمرك فوق 65 أو كنتِ حاملًا أو لديك مرض مزمن.", "صعوبة في التنفس أو ألم في الصدر أو تشوش (حالة طارئة)."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "heart attack": {
+    "name": {"en": "Possible heart attack", "ar": "احتمال نوبة قلبية"},
+    "about": {"en": "Blood flow to part of the heart is blocked. It is a medical emergency: every minute counts.", "ar": "انسداد تدفق الدم إلى جزء من القلب. حالة طبية طارئة وكل دقيقة مهمة."},
+    "common_symptoms": ["sharp chest pain", "chest tightness", "shortness of breath", "sweating", "arm pain", "nausea"],
+    "advice": {"en": ["Call your local emergency number now.", "Sit down, rest and stay calm while waiting.", "Do not drive yourself to hospital."],
+               "ar": ["اتصل برقم الطوارئ المحلي الآن.", "اجلس واسترح وحافظ على هدوئك أثناء الانتظار.", "لا تقد السيارة بنفسك إلى المستشفى."]},
+    "see_doctor_if": {"en": ["Chest pain or pressure that may spread to the arm, jaw or back, with sweating or breathlessness: call for help now."],
+                      "ar": ["ألم أو ضغط في الصدر قد يمتد إلى الذراع أو الفك أو الظهر مع تعرق أو ضيق نفس: اطلب المساعدة الآن."]},
+    "specialist": "emergency", "urgency": "emergency"
+  },
+  "heart failure": {
+    "name": {"en": "Heart failure", "ar": "قصور القلب"},
+    "about": {"en": "The heart does not pump as well as it should, causing breathlessness, tiredness and swollen ankles. Treatment helps a lot.", "ar": "لا يضخ القلب بالكفاءة المطلوبة، مما يسبب ضيق التنفس والتعب وتورم الكاحلين. العلاج يساعد كثيرًا."},
+    "common_symptoms": ["shortness of breath", "peripheral edema", "fatigue", "weight gain", "cough", "leg swelling"],
+    "advice": {"en": ["Weigh yourself daily; sudden gain can mean fluid build-up.", "Limit salt."],
+               "ar": ["زن نفسك يوميًا، فالزيادة المفاجئة قد تعني تجمع السوائل.", "قلل الملح."]},
+    "see_doctor_if": {"en": ["You are breathless with little effort or when lying flat, or ankles swell.", "Severe breathlessness or chest pain (emergency)."],
+                      "ar": ["شعرت بضيق النفس مع مجهود بسيط أو عند الاستلقاء، أو تورم الكاحلان.", "ضيق نفس شديد أو ألم في الصدر (حالة طارئة)."]},
+    "specialist": "cardiologist", "urgency": "urgent"
+  },
+  "obstructive sleep apnea (osa)": {
+    "name": {"en": "Sleep apnoea", "ar": "انقطاع النفس أثناء النوم"},
+    "about": {"en": "Breathing stops and starts during sleep, with loud snoring and daytime sleepiness. Linked to weight and neck size.", "ar": "يتوقف التنفس ويعود أثناء النوم مع شخير عالٍ ونعاس نهاري. يرتبط بالوزن وحجم الرقبة."},
+    "common_symptoms": ["apnea", "sleepiness", "insomnia", "fatigue", "headache"],
+    "advice": {"en": ["Losing weight, avoiding alcohol before bed and sleeping on your side can help."],
+               "ar": ["خسارة الوزن وتجنب الكحول قبل النوم والنوم على الجانب قد يساعد."]},
+    "see_doctor_if": {"en": ["Someone notices you stop breathing in your sleep, or you are very sleepy in the day (especially if you drive)."],
+                      "ar": ["لاحظ أحد توقف تنفسك أثناء النوم، أو كنت شديد النعاس نهارًا (خاصة إذا كنت تقود)."]},
+    "specialist": "pulmonologist", "urgency": "see_doctor"
+  },
+  "pneumonia": {
+    "name": {"en": "Pneumonia (lung infection)", "ar": "الالتهاب الرئوي"},
+    "about": {"en": "An infection that inflames the lungs, causing cough with mucus, fever, and breathing that is fast or painful.", "ar": "عدوى تسبب التهاب الرئتين مع سعال وبلغم وحمى وتنفس سريع أو مؤلم."},
+    "common_symptoms": ["cough", "fever", "coughing up sputum", "shortness of breath", "chills", "hurts to breath"],
+    "advice": {"en": ["Rest and drink plenty of fluids.", "Do not smoke."],
+               "ar": ["استرح واشرب الكثير من السوائل.", "لا تدخن."]},
+    "see_doctor_if": {"en": ["You think it is pneumonia: it often needs antibiotics. See a doctor today.", "Breathing is very hard, lips turn blue or you are confused (emergency)."],
+                      "ar": ["تظن أنه التهاب رئوي: يحتاج غالبًا مضادًا حيويًا. راجع الطبيب اليوم.", "صعوبة شديدة في التنفس أو ازرقاق الشفتين أو تشوش (حالة طارئة)."]},
+    "specialist": "general_practitioner", "urgency": "urgent"
+  },
+  "pulmonary embolism": {
+    "name": {"en": "Possible blood clot in the lung (pulmonary embolism)", "ar": "احتمال جلطة في الرئة (انصمام رئوي)"},
+    "about": {"en": "A blood clot blocks a blood vessel in the lungs. It is an emergency. Risk is higher after surgery, long travel or with a swollen leg.", "ar": "جلطة دموية تسد وعاءً دمويًا في الرئتين. حالة طارئة. يزيد الخطر بعد الجراحة أو السفر الطويل أو مع تورم الساق."},
+    "common_symptoms": ["shortness of breath", "sharp chest pain", "hurts to breath", "hemoptysis", "increased heart rate", "leg swelling"],
+    "advice": {"en": ["Call your local emergency number now."],
+               "ar": ["اتصل برقم الطوارئ المحلي الآن."]},
+    "see_doctor_if": {"en": ["Sudden breathlessness or chest pain that is worse when breathing in, or coughing up blood."],
+                      "ar": ["ضيق نفس مفاجئ أو ألم في الصدر يزداد مع الشهيق أو سعال مصحوب بدم."]},
+    "specialist": "emergency", "urgency": "emergency"
+  },
+  "thrombophlebitis": {
+    "name": {"en": "Vein inflammation or clot (thrombophlebitis)", "ar": "التهاب الوريد أو الجلطة الوريدية"},
+    "about": {"en": "A vein, usually in the leg, becomes inflamed by a clot, causing pain, warmth and swelling. Deep vein clots can travel to the lungs.", "ar": "يلتهب وريد غالبًا في الساق بسبب جلطة، مما يسبب ألمًا وسخونة وتورمًا. جلطات الأوردة العميقة قد تنتقل إلى الرئتين."},
+    "common_symptoms": ["leg pain", "leg swelling", "skin on leg or foot looks infected", "skin swelling"],
+    "advice": {"en": ["Do not massage the painful area.", "Get checked the same day."],
+               "ar": ["لا تدلك المنطقة المؤلمة.", "احصل على فحص طبي في اليوم نفسه."]},
+    "see_doctor_if": {"en": ["One leg is swollen, warm and painful (same day).", "You also feel short of breath or have chest pain (emergency)."],
+                      "ar": ["كانت ساق واحدة متورمة ودافئة ومؤلمة (في اليوم نفسه).", "شعرت أيضًا بضيق في التنفس أو ألم في الصدر (حالة طارئة)."]},
+    "specialist": "vascular", "urgency": "urgent"
+  },
+  "venous insufficiency": {
+    "name": {"en": "Poor vein circulation (venous insufficiency)", "ar": "القصور الوريدي"},
+    "about": {"en": "Leg veins do not return blood well, causing swollen, heavy, aching legs and sometimes varicose veins or skin changes.", "ar": "لا تعيد أوردة الساق الدم بكفاءة، مما يسبب تورم الساقين وثقلهما وألمهما وأحيانًا دوالي أو تغيرات في الجلد."},
+    "common_symptoms": ["leg swelling", "leg pain", "peripheral edema", "abnormal appearing skin", "leg cramps or spasms"],
+    "advice": {"en": ["Raise your legs when resting and walk regularly.", "Compression stockings can help."],
+               "ar": ["ارفع ساقيك أثناء الراحة وامشِ بانتظام.", "الجوارب الضاغطة قد تساعد."]},
+    "see_doctor_if": {"en": ["You get a sore on the leg that does not heal.", "One leg suddenly becomes swollen and painful (urgent)."],
+                      "ar": ["ظهرت قرحة في الساق لا تلتئم.", "تورمت ساق واحدة فجأة وأصبحت مؤلمة (عاجل)."]},
+    "specialist": "vascular", "urgency": "see_doctor"
+  }
+}

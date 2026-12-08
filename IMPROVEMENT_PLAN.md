@@ -30,7 +30,7 @@ Not "smarter AI", but a better **tool** for this one job:
 | A2 | **Benchmark** on the same split: Bernoulli Naive Bayes, Logistic Regression, Random Forest, Gradient Boosting, small neural net (MLP). Metrics: top-1 / top-3 / top-5 accuracy, macro-F1, log-loss, calibration error. Old model as "before". | `ml-model/reports/` with tables + charts |
 | A3 | **Pick the winner** (accuracy *and* calibration *and* speed); calibrate probabilities; choose the "uncertain" threshold on the validation set; final score on the untouched test set. Plus a **real-world sanity check**: ~30 hand-written textbook cases (e.g. "burning when peeing + frequent urination" → UTI) scored separately, because the dataset is generated, not from real patients. | model card with honest numbers |
 | A4 | **Training pipeline as a script** (`train.py`), reproducible (fixed seed, pinned versions). The presentation notebook moves to Phase G. | one command retrains everything |
-| A5 | **After Phase B:** feed each condition's real common symptoms (from the knowledge layer) back into training, to fill gaps in the generated dataset (e.g. it never lists sneezing for the common cold). Re-check textbook cases. | textbook top-3 clearly above 73% |
+| A5 | **After Phase B:** feed each condition's real common symptoms (from the knowledge layer) back into training, to fill gaps in the generated dataset (e.g. it never lists sneezing for the common cold). Also merge the duplicate symptom columns "gum pain" / "pain in gums" (found by the Batch 3 checker). Re-check textbook cases. | textbook top-3 clearly above 73% |
 
 ## Phase B: Medical knowledge layer (EN + AR)
 | # | Step |
@@ -112,6 +112,13 @@ D and E need C's response format. Each batch: build → test → commit → shor
 - Test split, typical-user input: top-1 53.5%, top-3 77.6%; all symptoms: top-1 89.6%, top-3 98.4%.
 - Confidence levels: high ≥ 60% (right 91% of the time on test), low < 30% → "not confident, see a GP".
 - Textbook cases: top-1 48%, top-3 73% — honest gap vs generated data; A5 addresses it. Details: `ml-model/reports/model_card.md`.
+
+## Batch 3 result (Phase B) — done
+- `ml-api/knowledge/`: 245 symptoms (EN/AR name, body area, other words people use), 144 conditions in 9 body-area
+  files (name, about, common symptoms, what you can do, when to see a doctor, specialist, urgency), 4 urgency
+  levels, 20 specialists, 14 body areas, 21 red-flag rules.
+- `check_knowledge.py`: completeness + both languages + exact model names + no shared search words + red-flag
+  self-test (textbook emergencies must alarm; mild cases must not). `loader.py`: one shared copy of the rule logic.
 
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.

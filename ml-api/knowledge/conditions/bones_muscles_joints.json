@@ -1,0 +1,152 @@
+{
+  "ankylosing spondylitis": {
+    "name": {"en": "Ankylosing spondylitis (inflammatory back pain)", "ar": "التهاب الفقار اللاصق"},
+    "about": {"en": "Long-term inflammation of the spine in younger adults, causing back pain and stiffness that is worse in the morning and better with movement.", "ar": "التهاب مزمن في العمود الفقري لدى الشباب، يسبب ألمًا وتيبسًا في الظهر يسوء صباحًا ويتحسن بالحركة."},
+    "common_symptoms": ["back pain", "low back pain", "back stiffness or tightness", "hip pain", "fatigue"],
+    "advice": {"en": ["Keep moving and do daily stretching."],
+               "ar": ["استمر في الحركة ومارس تمارين الإطالة يوميًا."]},
+    "see_doctor_if": {"en": ["Back pain lasts more than 3 months, is worse in the morning, and better with exercise."],
+                      "ar": ["استمر ألم الظهر أكثر من 3 أشهر ويسوء صباحًا ويتحسن بالرياضة."]},
+    "specialist": "rheumatologist", "urgency": "see_doctor"
+  },
+  "bursitis": {
+    "name": {"en": "Bursitis", "ar": "التهاب الجراب"},
+    "about": {"en": "Inflammation of a small fluid sac near a joint (shoulder, elbow, hip or knee), usually from overuse, causing pain and swelling.", "ar": "التهاب كيس صغير مملوء بالسوائل قرب المفصل (الكتف أو الكوع أو الورك أو الركبة) غالبًا بسبب الإجهاد، يسبب ألمًا وتورمًا."},
+    "common_symptoms": ["joint pain", "joint swelling", "shoulder pain", "elbow swelling", "knee swelling", "hip pain"],
+    "advice": {"en": ["Rest the joint and use ice packs.", "Pharmacy pain relief can help."],
+               "ar": ["أرح المفصل واستخدم كمادات الثلج.", "مسكنات الصيدلية قد تساعد."]},
+    "see_doctor_if": {"en": ["It does not improve in 2 weeks.", "The joint is red, hot and you have a fever (urgent: possible infection)."],
+                      "ar": ["لم يتحسن خلال أسبوعين.", "كان المفصل أحمر وساخنًا مع حمى (عاجل: احتمال عدوى)."]},
+    "specialist": "orthopedist", "urgency": "self_care"
+  },
+  "carpal tunnel syndrome": {
+    "name": {"en": "Carpal tunnel syndrome", "ar": "متلازمة النفق الرسغي"},
+    "about": {"en": "A squeezed nerve at the wrist causes tingling, numbness and pain in the thumb and fingers, often worse at night.", "ar": "انضغاط عصب عند الرسغ يسبب وخزًا وتنميلًا وألمًا في الإبهام والأصابع، غالبًا يسوء ليلًا."},
+    "common_symptoms": ["paresthesia", "loss of sensation", "hand or finger pain", "wrist pain", "arm weakness"],
+    "advice": {"en": ["A wrist splint at night can help.", "Take breaks from repetitive hand movements."],
+               "ar": ["جبيرة الرسغ ليلًا قد تساعد.", "خذ استراحات من حركات اليد المتكررة."]},
+    "see_doctor_if": {"en": ["Symptoms last more than a few weeks, or your hand becomes weak."],
+                      "ar": ["استمرت الأعراض أكثر من بضعة أسابيع أو أصبحت يدك ضعيفة."]},
+    "specialist": "orthopedist", "urgency": "see_doctor"
+  },
+  "chronic back pain": {
+    "name": {"en": "Back pain", "ar": "ألم الظهر"},
+    "about": {"en": "Pain in the back, very common and usually from muscles or joints. Most back pain improves with time and staying active.", "ar": "ألم في الظهر شائع جدًا وغالبًا من العضلات أو المفاصل. يتحسن معظمه مع الوقت والبقاء نشيطًا."},
+    "common_symptoms": ["back pain", "low back pain", "back stiffness or tightness", "back cramps or spasms"],
+    "advice": {"en": ["Keep moving gently; long bed rest slows recovery.", "Heat packs and pharmacy pain relief can help."],
+               "ar": ["استمر في الحركة بلطف، فالراحة الطويلة في السرير تبطئ التعافي.", "الكمادات الدافئة ومسكنات الصيدلية قد تساعد."]},
+    "see_doctor_if": {"en": ["Pain lasts more than 6 weeks or is getting worse.", "Numbness around the bottom or genitals, or loss of bladder or bowel control (emergency)."],
+                      "ar": ["استمر الألم أكثر من 6 أسابيع أو يزداد سوءًا.", "تنميل حول فتحة الشرج أو الأعضاء التناسلية أو فقدان التحكم في البول أو البراز (حالة طارئة)."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "fibromyalgia": {
+    "name": {"en": "Fibromyalgia", "ar": "الألم العضلي الليفي (الفيبروميالجيا)"},
+    "about": {"en": "A long-term condition with widespread pain, tiredness and poor sleep, without damage to joints or muscles.", "ar": "حالة طويلة الأمد مع ألم منتشر وتعب وقلة نوم، دون تلف في المفاصل أو العضلات."},
+    "common_symptoms": ["ache all over", "fatigue", "insomnia", "stiffness all over", "muscle pain", "depression"],
+    "advice": {"en": ["Gentle regular exercise (walking, swimming) helps most.", "Keep a regular sleep routine."],
+               "ar": ["الرياضة الخفيفة المنتظمة (المشي والسباحة) تساعد أكثر من غيرها.", "حافظ على روتين نوم منتظم."]},
+    "see_doctor_if": {"en": ["Widespread pain lasts more than 3 months: other causes should be checked."],
+                      "ar": ["استمر الألم المنتشر أكثر من 3 أشهر: يجب فحص الأسباب الأخرى."]},
+    "specialist": "rheumatologist", "urgency": "see_doctor"
+  },
+  "gout": {
+    "name": {"en": "Gout", "ar": "النقرس"},
+    "about": {"en": "Sudden, very painful, hot and swollen joint, often the big toe, caused by uric acid crystals.", "ar": "مفصل مؤلم جدًا وساخن ومتورم بشكل مفاجئ، غالبًا إصبع القدم الكبير، بسبب بلورات حمض اليوريك."},
+    "common_symptoms": ["foot or toe pain", "foot or toe swelling", "joint pain", "joint swelling", "ankle pain"],
+    "advice": {"en": ["Rest and raise the joint; use an ice pack.", "Drink plenty of water and avoid alcohol and lots of red meat."],
+               "ar": ["أرح المفصل وارفعه واستخدم كمادة ثلج.", "اشرب الكثير من الماء وتجنب الكحول والإكثار من اللحوم الحمراء."]},
+    "see_doctor_if": {"en": ["You think it is gout: treatment eases attacks and prevents new ones.", "A hot swollen joint with fever (urgent: possible joint infection)."],
+                      "ar": ["تظن أنه النقرس: العلاج يخفف النوبات ويمنع تكرارها.", "مفصل ساخن متورم مع حمى (عاجل: احتمال عدوى المفصل)."]},
+    "specialist": "rheumatologist", "urgency": "see_doctor"
+  },
+  "herniated disk": {
+    "name": {"en": "Slipped disc (herniated disc)", "ar": "الانزلاق الغضروفي"},
+    "about": {"en": "A spine disc bulges and presses on a nerve, causing back or neck pain that can shoot down an arm or leg with numbness.", "ar": "يبرز غضروف في العمود الفقري ويضغط على عصب، مسببًا ألمًا في الظهر أو الرقبة قد يمتد إلى الذراع أو الساق مع تنميل."},
+    "common_symptoms": ["low back pain", "leg pain", "paresthesia", "loss of sensation", "neck pain", "back pain"],
+    "advice": {"en": ["Stay gently active; avoid heavy lifting.", "Pharmacy pain relief and heat can help."],
+               "ar": ["ابقَ نشيطًا بلطف وتجنب رفع الأشياء الثقيلة.", "مسكنات الصيدلية والحرارة قد تساعد."]},
+    "see_doctor_if": {"en": ["Pain lasts more than 6 weeks, or a leg or arm gets weak.", "Numbness around the bottom or loss of bladder or bowel control (emergency)."],
+                      "ar": ["استمر الألم أكثر من 6 أسابيع أو ضعفت الساق أو الذراع.", "تنميل حول فتحة الشرج أو فقدان التحكم في البول أو البراز (حالة طارئة)."]},
+    "specialist": "orthopedist", "urgency": "see_doctor"
+  },
+  "lateral epicondylitis (tennis elbow)": {
+    "name": {"en": "Tennis elbow", "ar": "مرفق التنس"},
+    "about": {"en": "Pain on the outside of the elbow from overusing the forearm muscles, e.g. gripping or typing.", "ar": "ألم في الجهة الخارجية من الكوع بسبب إجهاد عضلات الساعد، مثل القبض أو الكتابة."},
+    "common_symptoms": ["elbow pain", "arm pain", "wrist pain", "hand or finger pain"],
+    "advice": {"en": ["Rest from the activity that causes it.", "Ice and a forearm strap can help."],
+               "ar": ["توقف عن النشاط المسبب.", "الثلج ورباط الساعد قد يساعدان."]},
+    "see_doctor_if": {"en": ["Pain lasts more than a few weeks or you cannot use your arm normally."],
+                      "ar": ["استمر الألم أكثر من بضعة أسابيع أو لم تستطع استخدام ذراعك بشكل طبيعي."]},
+    "specialist": "orthopedist", "urgency": "self_care"
+  },
+  "muscle spasm": {
+    "name": {"en": "Muscle spasm or cramp", "ar": "تشنج أو شد عضلي"},
+    "about": {"en": "A sudden, painful tightening of a muscle. Usually harmless, from exercise, dehydration or staying in one position.", "ar": "انقباض مفاجئ ومؤلم في العضلة. غير ضار غالبًا، بسبب الرياضة أو الجفاف أو البقاء في وضع واحد."},
+    "common_symptoms": ["muscle cramps, contractures, or spasms", "muscle pain", "leg cramps or spasms", "back cramps or spasms", "cramps and spasms"],
+    "advice": {"en": ["Gently stretch and massage the muscle.", "Drink enough water."],
+               "ar": ["مدد العضلة ودلكها بلطف.", "اشرب كمية كافية من الماء."]},
+    "see_doctor_if": {"en": ["Cramps are frequent, severe or come with weakness or swelling."],
+                      "ar": ["تكررت التشنجات أو كانت شديدة أو صاحبها ضعف أو تورم."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "osteoarthritis": {
+    "name": {"en": "Osteoarthritis (wear-and-tear arthritis)", "ar": "خشونة المفاصل (الفصال العظمي)"},
+    "about": {"en": "Joint cartilage wears down with age, causing pain and stiffness, mostly in knees, hips and hands, worse after use.", "ar": "تآكل غضروف المفصل مع التقدم في العمر، مما يسبب ألمًا وتيبسًا غالبًا في الركبتين والوركين واليدين، ويسوء بعد الاستخدام."},
+    "common_symptoms": ["knee pain", "joint pain", "hip pain", "knee swelling", "hand or finger stiffness or tightness"],
+    "advice": {"en": ["Stay active with low-impact exercise (walking, swimming).", "Keep a healthy weight; heat or cold packs can ease pain."],
+               "ar": ["ابقَ نشيطًا بتمارين خفيفة التأثير (المشي والسباحة).", "حافظ على وزن صحي، والكمادات الدافئة أو الباردة تخفف الألم."]},
+    "see_doctor_if": {"en": ["Joint pain limits daily activities.", "A joint is suddenly hot, red and swollen (urgent)."],
+                      "ar": ["حدّ ألم المفاصل من أنشطتك اليومية.", "أصبح المفصل فجأة ساخنًا وأحمر ومتورمًا (عاجل)."]},
+    "specialist": "orthopedist", "urgency": "see_doctor"
+  },
+  "rheumatoid arthritis": {
+    "name": {"en": "Rheumatoid arthritis", "ar": "التهاب المفاصل الروماتويدي"},
+    "about": {"en": "An immune condition causing painful, swollen, stiff joints, often in both hands, with morning stiffness lasting over 30 minutes.", "ar": "حالة مناعية تسبب ألمًا وتورمًا وتيبسًا في المفاصل، غالبًا في اليدين معًا، مع تيبس صباحي يستمر أكثر من 30 دقيقة."},
+    "common_symptoms": ["joint pain", "joint swelling", "hand or finger stiffness or tightness", "hand or finger swelling", "fatigue", "wrist pain"],
+    "advice": {"en": ["Keep joints moving with gentle exercise."],
+               "ar": ["حافظ على حركة المفاصل بتمارين خفيفة."]},
+    "see_doctor_if": {"en": ["Swollen, painful joints for more than a few weeks: early treatment protects the joints."],
+                      "ar": ["تورم وألم في المفاصل لأكثر من بضعة أسابيع: العلاج المبكر يحمي المفاصل."]},
+    "specialist": "rheumatologist", "urgency": "see_doctor"
+  },
+  "sciatica": {
+    "name": {"en": "Sciatica", "ar": "عرق النسا"},
+    "about": {"en": "Pain from an irritated sciatic nerve, shooting from the lower back down the back of one leg, sometimes with tingling or numbness.", "ar": "ألم بسبب تهيج العصب الوركي، يمتد من أسفل الظهر إلى خلف إحدى الساقين، أحيانًا مع وخز أو تنميل."},
+    "common_symptoms": ["low back pain", "leg pain", "paresthesia", "loss of sensation", "back pain"],
+    "advice": {"en": ["Keep moving gently; heat and pharmacy pain relief can help.", "Most cases improve within 4-6 weeks."],
+               "ar": ["استمر في الحركة بلطف، والحرارة ومسكنات الصيدلية قد تساعد.", "تتحسن معظم الحالات خلال 4-6 أسابيع."]},
+    "see_doctor_if": {"en": ["Pain lasts more than 6 weeks or the leg becomes weak.", "Numbness around the bottom or loss of bladder or bowel control (emergency)."],
+                      "ar": ["استمر الألم أكثر من 6 أسابيع أو ضعفت الساق.", "تنميل حول فتحة الشرج أو فقدان التحكم في البول أو البراز (حالة طارئة)."]},
+    "specialist": "general_practitioner", "urgency": "self_care"
+  },
+  "spondylosis": {
+    "name": {"en": "Spondylosis (spine wear and tear)", "ar": "خشونة الفقرات (داء الفقار)"},
+    "about": {"en": "Age-related wear of the spine, mostly in the neck or lower back, causing pain and stiffness.", "ar": "تآكل في العمود الفقري مرتبط بالعمر، غالبًا في الرقبة أو أسفل الظهر، يسبب ألمًا وتيبسًا."},
+    "common_symptoms": ["neck pain", "neck stiffness or tightness", "back pain", "paresthesia", "headache"],
+    "advice": {"en": ["Gentle neck and back exercises; good posture at screens.", "Heat and pharmacy pain relief can help."],
+               "ar": ["تمارين خفيفة للرقبة والظهر ووضعية جيدة أمام الشاشات.", "الحرارة ومسكنات الصيدلية قد تساعد."]},
+    "see_doctor_if": {"en": ["Pain spreads to the arms with numbness or weakness.", "Trouble walking or with balance (urgent)."],
+                      "ar": ["امتد الألم إلى الذراعين مع تنميل أو ضعف.", "صعوبة في المشي أو التوازن (عاجل)."]},
+    "specialist": "orthopedist", "urgency": "see_doctor"
+  },
+  "sprain or strain": {
+    "name": {"en": "Sprain or strain", "ar": "التواء أو شد عضلي"},
+    "about": {"en": "An injury to a ligament (sprain) or muscle (strain), often an ankle, knee or wrist, causing pain, swelling and bruising.", "ar": "إصابة في الرباط (التواء) أو العضلة (شد)، غالبًا في الكاحل أو الركبة أو الرسغ، تسبب ألمًا وتورمًا وكدمات."},
+    "common_symptoms": ["ankle pain", "ankle swelling", "knee pain", "wrist pain", "joint swelling", "muscle pain"],
+    "advice": {"en": ["Rest, ice for 20 minutes every few hours, a supportive bandage, and raise the limb.", "Pharmacy pain relief can help."],
+               "ar": ["الراحة والثلج لمدة 20 دقيقة كل بضع ساعات ورباط داعم ورفع الطرف.", "مسكنات الصيدلية قد تساعد."]},
+    "see_doctor_if": {"en": ["You cannot put weight on it or there is a deformity (possible fracture).", "It is not better after a week."],
+                      "ar": ["لم تستطع الارتكاز عليه أو وُجد تشوه (احتمال كسر).", "لم يتحسن بعد أسبوع."]},
+    "specialist": "orthopedist", "urgency": "self_care"
+  },
+  "tendinitis": {
+    "name": {"en": "Tendinitis (inflamed tendon)", "ar": "التهاب الأوتار"},
+    "about": {"en": "An irritated tendon from overuse, often at the shoulder, elbow, wrist, knee or heel, painful when moving.", "ar": "تهيج في الوتر بسبب الإجهاد، غالبًا في الكتف أو الكوع أو الرسغ أو الركبة أو الكعب، مؤلم عند الحركة."},
+    "common_symptoms": ["shoulder pain", "joint pain", "elbow pain", "wrist pain", "ankle pain", "arm pain"],
+    "advice": {"en": ["Rest from the activity and use ice.", "Return to activity slowly."],
+               "ar": ["توقف عن النشاط واستخدم الثلج.", "عد إلى النشاط تدريجيًا."]},
+    "see_doctor_if": {"en": ["Pain lasts more than 2 weeks or you cannot move the joint."],
+                      "ar": ["استمر الألم أكثر من أسبوعين أو لم تستطع تحريك المفصل."]},
+    "specialist": "orthopedist", "urgency": "self_care"
+  }
+}

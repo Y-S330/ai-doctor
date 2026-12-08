@@ -1,0 +1,16 @@
+{
+  "general":      {"en": "General / whole body",        "ar": "أعراض عامة / الجسم كله"},
+  "head_nerves":  {"en": "Head, brain and nerves",       "ar": "الرأس والدماغ والأعصاب"},
+  "mind":         {"en": "Mood, mind and sleep",         "ar": "المزاج والحالة النفسية والنوم"},
+  "eyes":         {"en": "Eyes",                         "ar": "العيون"},
+  "ear_nose_throat": {"en": "Ears, nose and throat",     "ar": "الأذن والأنف والحنجرة"},
+  "mouth_teeth":  {"en": "Mouth and teeth",              "ar": "الفم والأسنان"},
+  "chest_heart_lungs": {"en": "Chest, heart and breathing", "ar": "الصدر والقلب والتنفس"},
+  "belly_digestion": {"en": "Belly and digestion",       "ar": "البطن والهضم"},
+  "urinary":      {"en": "Urine and kidneys",            "ar": "البول والكلى"},
+  "women":        {"en": "Women's health",               "ar": "صحة المرأة"},
+  "men":          {"en": "Men's health",                 "ar": "صحة الرجل"},
+  "skin_hair_nails": {"en": "Skin, hair and nails",      "ar": "الجلد والشعر والأظافر"},
+  "muscles_bones": {"en": "Muscles, bones and joints",   "ar": "العضلات والعظام والمفاصل"},
+  "children":     {"en": "Babies and children",          "ar": "الرضع والأطفال"}
+}
