@@ -1,0 +1,22 @@
+# Dependencies / build output
+node_modules/
+vendor/
+.next/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets (keep the examples)
+.env
+.env.*
+!.env.example
+
+# Local tool settings
+.claude/settings.local.json
+
+# Too big for git (182 MB); kept on disk only
+datasets/Final_Augmented_dataset_Diseases_and_Symptoms.csv
+
+# Logs
+*.log
