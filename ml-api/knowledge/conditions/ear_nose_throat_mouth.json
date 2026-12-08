@@ -22,7 +22,7 @@
   "dental caries": {
     "name": {"en": "Tooth decay (cavity)", "ar": "تسوس الأسنان"},
     "about": {"en": "Damage to a tooth from bacteria and sugar, causing holes and pain, especially with sweet, hot or cold food.", "ar": "تلف في السن بسبب البكتيريا والسكر يسبب ثقوبًا وألمًا، خاصة مع الطعام الحلو أو الساخن أو البارد."},
-    "common_symptoms": ["toothache", "mouth pain", "pain in gums"],
+    "common_symptoms": ["toothache", "mouth pain", "gum pain"],
     "advice": {"en": ["Brush twice a day with fluoride toothpaste.", "Cut down on sugary food and drinks.", "Avoid very hot, cold or sweet food until you see a dentist."],
                "ar": ["نظّف أسنانك مرتين يوميًا بمعجون يحتوي على الفلورايد.", "قلل الأطعمة والمشروبات السكرية.", "تجنب الطعام شديد السخونة أو البرودة أو الحلو حتى زيارة طبيب الأسنان."]},
     "see_doctor_if": {"en": ["A tooth hurts for more than 2 days.", "Your face or jaw swells, or you have a fever."],
@@ -52,7 +52,7 @@
   "gum disease": {
     "name": {"en": "Gum disease (gingivitis)", "ar": "أمراض اللثة (التهاب اللثة)"},
     "about": {"en": "Red, swollen gums that bleed when brushing, caused by plaque. Treatable, but can lead to tooth loss if ignored.", "ar": "لثة حمراء متورمة تنزف عند التنظيف بسبب الجير. قابلة للعلاج لكنها قد تؤدي لفقدان الأسنان إذا أُهملت."},
-    "common_symptoms": ["bleeding gums", "pain in gums", "gum pain", "mouth pain"],
+    "common_symptoms": ["bleeding gums", "gum pain", "mouth pain"],
     "advice": {"en": ["Brush gently twice a day and floss daily.", "Do not smoke."],
                "ar": ["نظّف أسنانك بلطف مرتين يوميًا واستخدم الخيط يوميًا.", "لا تدخن."]},
     "see_doctor_if": {"en": ["Gums keep bleeding or teeth feel loose.", "There is swelling or pus."],
@@ -162,7 +162,7 @@
   "teething syndrome": {
     "name": {"en": "Teething", "ar": "التسنين"},
     "about": {"en": "Discomfort in babies when new teeth come through: sore gums, drooling and fussiness. Normal.", "ar": "انزعاج الرضع عند ظهور الأسنان: ألم اللثة وسيلان اللعاب وكثرة البكاء. أمر طبيعي."},
-    "common_symptoms": ["irritable infant", "pain in gums", "symptoms of infants", "gum pain"],
+    "common_symptoms": ["irritable infant", "gum pain", "symptoms of infants"],
     "advice": {"en": ["Give a clean, chilled teething ring.", "Gently rub the gums with a clean finger."],
                "ar": ["أعطِ الطفل عضاضة تسنين نظيفة مبردة.", "دلّك اللثة بلطف بإصبع نظيف."]},
     "see_doctor_if": {"en": ["The baby has a high fever, diarrhoea or is very unwell: teething does not cause these."],
@@ -192,7 +192,7 @@
   "tooth abscess": {
     "name": {"en": "Tooth abscess", "ar": "خراج الأسنان"},
     "about": {"en": "A pocket of pus from a bacterial infection at a tooth root, causing strong throbbing pain and swelling.", "ar": "تجمع صديد بسبب عدوى بكتيرية عند جذر السن، يسبب ألمًا نابضًا شديدًا وتورمًا."},
-    "common_symptoms": ["toothache", "jaw swelling", "facial pain", "fever", "pain in gums"],
+    "common_symptoms": ["toothache", "jaw swelling", "facial pain", "fever", "gum pain"],
     "advice": {"en": ["See a dentist as soon as you can.", "Avoid very hot or cold food until then."],
                "ar": ["راجع طبيب الأسنان في أقرب وقت.", "تجنب الطعام شديد السخونة أو البرودة حتى ذلك الحين."]},
     "see_doctor_if": {"en": ["Swelling spreads to the eye or neck, or you have trouble swallowing or breathing (emergency)."],

@@ -122,7 +122,7 @@ def main():
             check_list_pair(f"{where} advice", c.get("advice"))
             check_list_pair(f"{where} see_doctor_if", c.get("see_doctor_if"))
             common = c.get("common_symptoms", [])
-            if len(common) < 3:
+            if len(common) < 3:   # LINKED: train.py knowledge_rows() picks 2-4 of these per row
                 problem(f"{where}: needs at least 3 common_symptoms")
             for s in common:
                 if s not in model_symptoms:

@@ -1,7 +1,8 @@
 """
 Loads the knowledge files and applies the red-flag rules.
 
-LINKED: used by check_knowledge.py (tests) and by ml-api/main.py (Batch C) - one copy of the rule logic.
+LINKED: used by check_knowledge.py (tests), ml-model/pipeline/train.py (common symptoms -> textbook rows)
+and ml-api/main.py (Batch C) - one copy of the rule logic.
 """
 import json
 from pathlib import Path

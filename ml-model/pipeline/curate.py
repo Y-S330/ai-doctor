@@ -23,6 +23,9 @@ from sklearn.model_selection import train_test_split
 from common import DATA, REPORTS, ROOT, SEED
 
 SRC = ROOT / "datasets" / "Final_Augmented_dataset_Diseases_and_Symptoms.csv"
+# Same symptom under two names in the source -> keep one. ("regurgitation.1" = pandas' name for a repeated column.)
+# LINKED: ml-api/knowledge/symptoms.json must use the kept names only.
+SAME_SYMPTOM = {"regurgitation.1": "regurgitation", "pain in gums": "gum pain"}
 OUT = DATA
 
 # source label -> final label
@@ -129,10 +132,11 @@ def main():
 
     df = df[df[label].isin(KEEP)].copy()
     df[label] = df[label].map(lambda d: MERGE.get(d, d))
-    # The source has the same symptom twice ("regurgitation" and pandas' renamed "regurgitation.1"): combine them
-    if "regurgitation.1" in df.columns:
-        df["regurgitation"] = df[["regurgitation", "regurgitation.1"]].max(axis=1)
-        df = df.drop(columns=["regurgitation.1"])
+    # Some symptoms appear twice under two names: combine each pair into one column.
+    for duplicate, keep in SAME_SYMPTOM.items():
+        if duplicate in df.columns:
+            df[keep] = df[[keep, duplicate]].max(axis=1)
+            df = df.drop(columns=[duplicate])
     df = df.drop_duplicates().reset_index(drop=True)
 
     X_df = df.drop(columns=[label])

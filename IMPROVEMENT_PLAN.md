@@ -69,6 +69,9 @@ Not "smarter AI", but a better **tool** for this one job:
 - Low-confidence fallback: "We couldn't match your symptoms confidently. Please see a general practitioner."
 - Emergency: "If symptoms are severe or getting worse, call your local emergency number now."
 - Words like "diagnosis" are replaced by "possible conditions".
+- **No medicine, ever** (product rule): AI Doctor never names, suggests or recommends any medicine or pharmacy
+  product. It gives only precautions (what you can do, what to avoid) and when to see a doctor. Enforced by
+  `ml-api/knowledge/check_knowledge.py` (forbidden-word check in EN and AR) and repeated in the UI disclaimer.
 - Remove unproven marketing claims on the landing page (e.g. "95% Accuracy", "30 Seconds"); show the real, measured numbers instead.
 
 ## Phase G: Quality and tooling
@@ -119,6 +122,18 @@ D and E need C's response format. Each batch: build → test → commit → shor
   levels, 20 specialists, 14 body areas, 21 red-flag rules.
 - `check_knowledge.py`: completeness + both languages + exact model names + no shared search words + red-flag
   self-test (textbook emergencies must alarm; mild cases must not). `loader.py`: one shared copy of the rule logic.
+- Follow-up: all advice rewritten as precautions only (no medicine, see Phase F); the checker now fails on any
+  medicine word in EN or AR.
+
+## A5 result (knowledge fed back into training) — done
+- Duplicate symptom "pain in gums" merged into "gum pain" in `curate.py` (now 244 symptoms, 98,288 unique rows).
+- `train.py` step 3b: adds "textbook" rows per condition, each with 2-4 of its real common symptoms from the
+  knowledge layer. Amount chosen on validation: the largest that costs at most 0.5 points of typical-user top-3
+  → **50 rows per condition** (100 cost 0.9 points).
+- Textbook cases: top-1 48% → **67%**, top-3 73% → **91%**. Test split, typical user: top-1 53.5% → 53.6%,
+  top-3 77.6% → 77.4% (unchanged within noise). Confidence levels now: low < 35%, high ≥ 60% (right 92% on test).
+- Honest caveat: the textbook cases and the knowledge lists were written by the same author, so part of the gain
+  is agreement with the knowledge layer, not independent accuracy. Stated in the model card.
 
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.

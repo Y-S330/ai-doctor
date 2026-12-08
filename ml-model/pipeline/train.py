@@ -12,6 +12,8 @@ What it does, in order:
   3. Tune two settings on the validation split, using input the way users type it
      (1-4 symptoms, and half the time one unrelated symptom too):
        alpha = Naive Bayes smoothing;  floor = smallest chance any symptom has with any condition.
+  3b. Add "textbook" rows built from each condition's real common symptoms (ml-api/knowledge), to fill
+      gaps in the generated dataset - as many as possible without hurting validation accuracy.
   4. Choose the confidence thresholds (low / medium / high) on the validation split.
   5. Score the final model ONCE on the untouched test split.
   6. Score it on hand-written textbook cases (eval/textbook_cases.json).
@@ -21,6 +23,7 @@ Why Bernoulli Naive Bayes: see reports/benchmark.md and reports/selection.md - i
 accuracy, gives the most honest confidence numbers, and is tiny (< 1 MB) and instant.
 """
 import json
+import sys
 from datetime import date
 
 import numpy as np
@@ -28,6 +31,10 @@ from sklearn.metrics import log_loss
 from sklearn.naive_bayes import BernoulliNB
 
 from common import DATA, REPORTS, ROOT, SEED, ece, in_top_k, keep_some_symptoms, top_k
+
+# LINKED: the knowledge layer (ml-api/knowledge) provides each condition's common symptoms for step 3b.
+sys.path.insert(0, str(ROOT / "ml-api" / "knowledge"))
+from loader import load_knowledge  # noqa: E402  (import after the path is set)
 
 MODEL_DIR = ROOT / "ml-model" / "model"
 CASES_FILE = ROOT / "ml-model" / "eval" / "textbook_cases.json"
@@ -38,6 +45,9 @@ ALPHAS = [0.05, 0.1, 0.25, 0.5, 1.0]   # candidate smoothing values for step 3
 # right answer and another disease gets ~100%. A floor says "any symptom can occasionally happen".
 FLOORS = [0.0, 0.002, 0.005, 0.01, 0.02]
 EXTRA_SYMPTOM_CHANCE = 0.5   # share of simulated users who also mention one unrelated symptom
+# Step 3b: textbook rows per condition to try, and how much validation top-3 we accept to lose for them.
+KNOWLEDGE_ROWS = [25, 50, 100, 200]
+MAX_TOP3_LOSS = 0.005   # 0.5 percentage points
 HIGH_TARGET = 0.90   # "high" line: above it, the top guess is right at least 90% of the time
 LOW_TARGET = 0.95    # "low" line: above it, the right answer is in the top 3 at least 95% of the time
 
@@ -79,6 +89,22 @@ def add_unrelated_symptom(X_partial, X_full, rng, chance):
         if rng.random() < chance:
             out[i, rng.choice(np.flatnonzero(X_full[i] == 0))] = 1
     return out
+
+
+def knowledge_rows(conditions, classes, symptoms, per_class, rng):
+    """per_class rows for every condition, each with 2-4 of its real common symptoms (from the knowledge layer)."""
+    X = np.zeros((per_class * len(classes), len(symptoms)), dtype=np.uint8)
+    y = np.repeat(np.arange(len(classes)), per_class)
+    for row, label in enumerate(y):
+        common = [symptoms.index(s) for s in conditions[classes[label]]["common_symptoms"]]
+        k = int(rng.integers(2, min(4, len(common)) + 1))
+        X[row, rng.choice(common, size=k, replace=False)] = 1
+    return X, y
+
+
+def rank_of(p, label):
+    """Position of the label in the model's list, best guess = 1."""
+    return int((p > p[label]).sum()) + 1
 
 
 def lowest_threshold(confidence, hit, target):
@@ -133,8 +159,27 @@ def main():
             if loss < best["loss"]:
                 best = {"loss": loss, "alpha": alpha, "floor": floor, "nb": nb}
     best_alpha, best_floor, best_loss, nb = best["alpha"], best["floor"], best["loss"], best["nb"]
-    model = to_tables(nb, best_floor)
     print(f"chosen alpha={best_alpha} floor={best_floor}")
+
+    # 3b. Textbook rows from the knowledge layer ------------------------------------------------------
+    # The generated dataset misses real links (e.g. its "common cold" never has sneezing). Rows built
+    # from each condition's real common symptoms fill those gaps. More rows help real cases but slowly
+    # pull the model away from the dataset, so keep the largest amount that costs at most MAX_TOP3_LOSS.
+    conditions = load_knowledge()["conditions"]
+    nb_without_knowledge = nb
+    base_top3 = top_k(predict_proba(to_tables(nb, best_floor), X_va_real), y_va, 3)
+    best_rows = 0
+    for per_class in KNOWLEDGE_ROWS:
+        rng_know = np.random.default_rng(SEED + 3)   # same rows every run
+        X_k, y_k = knowledge_rows(conditions, classes, symptoms, per_class, rng_know)
+        candidate = BernoulliNB(alpha=best_alpha).fit(np.vstack([X_fit, X_k]), np.concatenate([y_fit, y_k]))
+        top3 = top_k(predict_proba(to_tables(candidate, best_floor), X_va_real), y_va, 3)
+        print(f"textbook rows per condition={per_class:<4} validation top3={top3:.4f} (without: {base_top3:.4f})")
+        if top3 < base_top3 - MAX_TOP3_LOSS:
+            break
+        best_rows, nb = per_class, candidate
+    model = to_tables(nb, best_floor)
+    print(f"chosen textbook rows per condition={best_rows}")
 
     # 4. Confidence thresholds (validation, realistic input) --------------------------------------
     p_va = predict_proba(model, X_va_real)
@@ -180,19 +225,26 @@ def main():
             raise ValueError(f"textbook case uses unknown names: {unknown}")
         x = np.zeros((1, len(symptoms)))
         x[0, [symptoms.index(s) for s in case["symptoms"]]] = 1
+        expected = classes.index(case["expected"])
         p = predict_proba(model, x)[0]
-        order = np.argsort(p)[::-1]
-        rank = int(np.where(order == classes.index(case["expected"]))[0][0]) + 1
+        p_before = predict_proba(to_tables(nb_without_knowledge, best_floor), x)[0]
+        top = int(p.argmax())
         case_rows.append({"expected": case["expected"], "symptoms": case["symptoms"],
-                          "top_guess": classes[order[0]], "confidence": float(p[order[0]]),
-                          "rank_of_expected": rank, "band": band(p[order[0]], low, high)})
+                          "top_guess": classes[top], "confidence": float(p[top]),
+                          "rank_of_expected": rank_of(p, expected),
+                          "rank_without_knowledge": rank_of(p_before, expected),
+                          "band": band(p[top], low, high)})
     case_top1 = np.mean([r["rank_of_expected"] == 1 for r in case_rows])
     case_top3 = np.mean([r["rank_of_expected"] <= 3 for r in case_rows])
-    print(f"textbook cases: top1={case_top1:.2f} top3={case_top3:.2f} ({len(case_rows)} cases)")
+    before_top1 = np.mean([r["rank_without_knowledge"] == 1 for r in case_rows])
+    before_top3 = np.mean([r["rank_without_knowledge"] <= 3 for r in case_rows])
+    print(f"textbook cases: top1={case_top1:.2f} top3={case_top3:.2f} "
+          f"(without textbook rows: top1={before_top1:.2f} top3={before_top3:.2f}, {len(case_rows)} cases)")
 
     # 7. Save -----------------------------------------------------------------------------------------
     # Safety check: without the floor, our numpy prediction must equal scikit-learn's exactly.
     assert np.allclose(predict_proba(to_tables(nb, 0.0), X_te[:500]), nb.predict_proba(X_te[:500]), atol=1e-9)
+    assert len(classes) == model["log_prior"].shape[0] and len(symptoms) == model["log_p_present"].shape[1]
 
     version = f"nb-{date.today().isoformat()}"
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
@@ -200,14 +252,15 @@ def main():
     np.savez(MODEL_DIR / "symptom_model.npz", **model)
     info = {
         "version": version,
-        "algorithm": f"Bernoulli Naive Bayes (alpha={best_alpha}, floor={best_floor}), "
-                     "trained with realistic 1-4 symptom copies",
+        "algorithm": f"Bernoulli Naive Bayes (alpha={best_alpha}, floor={best_floor}), trained with realistic "
+                     f"1-4 symptom copies and {best_rows} textbook rows per condition",
         "classes": classes,       # row i of each table = classes[i]
         "symptoms": symptoms,     # column j of each table = symptoms[j]
         "thresholds": {"low": low, "high": high},
         "test": test_rows,
         "bands_on_test": band_rows,
-        "textbook_cases": {"top1": float(case_top1), "top3": float(case_top3), "count": len(case_rows)},
+        "textbook_cases": {"top1": float(case_top1), "top3": float(case_top3), "count": len(case_rows),
+                           "without_textbook_rows": {"top1": float(before_top1), "top3": float(before_top3)}},
     }
     (MODEL_DIR / "model_info.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
     (REPORTS / "textbook_cases.json").write_text(json.dumps(case_rows, indent=1), encoding="utf-8")
@@ -261,19 +314,24 @@ def write_model_card(info, alpha, floor, val_loss, case_rows):
     lines += [
         "",
         f"## Textbook cases ({c['count']} hand-written, `eval/textbook_cases.json`)",
-        f"Top-1: **{c['top1']:.0%}**, top-3: **{c['top3']:.0%}**.",
+        f"Top-1: **{c['top1']:.0%}**, top-3: **{c['top3']:.0%}** "
+        f"(without the textbook rows: top-1 {c['without_textbook_rows']['top1']:.0%}, "
+        f"top-3 {c['without_textbook_rows']['top3']:.0%}).",
         "",
-        "| Expected | Symptoms | Model's top guess | Rank of expected | Level |",
+        "**Honest caveat:** the textbook cases and the knowledge layer's common-symptom lists were written by the",
+        "same author, so part of this gain measures agreement with the knowledge layer, not independent accuracy.",
+        "",
+        "| Expected | Symptoms | Model's top guess | Rank of expected (before) | Level |",
         "|---|---|---|---|---|",
     ]
     lines += [f"| {r['expected']} | {', '.join(r['symptoms'])} | {r['top_guess']} ({r['confidence']:.0%}) "
-              f"| {r['rank_of_expected']} | {r['band']} |" for r in case_rows]
+              f"| {r['rank_of_expected']} ({r['rank_without_knowledge']}) | {r['band']} |" for r in case_rows]
     lines += [
         "",
         "Misses are mostly close neighbours that symptoms alone cannot separate (stroke vs TIA, heart",
         "attack vs angina, asthma vs COPD). Some come from gaps in the generated dataset: it never lists",
-        "sneezing for the common cold or fatigue for depression. Plan: the knowledge layer (Batch B) lists",
-        "each condition's real common symptoms, and those will be fed back into training to fill the gaps.",
+        "sneezing for the common cold or fatigue for depression. Step 3b fills these gaps with textbook rows",
+        "built from each condition's real common symptoms (`ml-api/knowledge`).",
         "",
         "## Limits (shown to users in plain words)",
         "- Generated training data; real-world accuracy is lower than the test numbers above.",

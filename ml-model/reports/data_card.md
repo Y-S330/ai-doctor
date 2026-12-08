@@ -2,11 +2,11 @@
 
 - Source rows: 246,945 (57,298 exact duplicates in the source)
 - Conditions kept: 154 source labels -> **144 conditions** after merging
-- Unique rows after de-duplication: **98,945**
-- Symptoms used: **245** (of 377)
-- Avg symptoms per row: 5.63
-- Rows per condition: min 154, median 737, max 2150
-- Split (stratified, seed 42): train 69,261 / validation 14,842 / test 14,842
+- Unique rows after de-duplication: **98,288**
+- Symptoms used: **244** (of 377)
+- Avg symptoms per row: 5.62
+- Rows per condition: min 154, median 675, max 2150
+- Split (stratified, seed 42): train 68,801 / validation 14,743 / test 14,744
 
 Data is generated (not real patient records), so results describe how well the model learns the
 symptom-disease relationships in this dataset, not clinical accuracy.
@@ -51,7 +51,7 @@ symptom-disease relationships in this dataset, not clinical accuracy.
 | crohn disease | 273 |
 | croup | 807 |
 | dementia | 342 |
-| dental caries | 1185 |
+| dental caries | 932 |
 | depression | 830 |
 | diabetic ketoacidosis | 526 |
 | diaper rash | 809 |
@@ -76,7 +76,7 @@ symptom-disease relationships in this dataset, not clinical accuracy.
 | gastrointestinal hemorrhage | 1214 |
 | glaucoma | 806 |
 | gout | 1211 |
-| gum disease | 803 |
+| gum disease | 584 |
 | heart attack | 810 |
 | heart failure | 813 |
 | heavy periods | 832 |
@@ -148,7 +148,7 @@ symptom-disease relationships in this dataset, not clinical accuracy.
 | tension headache | 158 |
 | thrombophlebitis | 292 |
 | tonsillitis | 286 |
-| tooth abscess | 529 |
+| tooth abscess | 344 |
 | transient ischemic attack | 525 |
 | ulcerative colitis | 269 |
 | urethritis | 299 |

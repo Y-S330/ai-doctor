@@ -7,8 +7,9 @@
    "suprapubic pain"
   ],
   "top_guess": "urinary tract infection",
-  "confidence": 0.5290426158713858,
+  "confidence": 0.48997998079591915,
   "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
   "band": "medium"
  },
  {
@@ -20,8 +21,9 @@
    "swollen or red tonsils"
   ],
   "top_guess": "mononucleosis",
-  "confidence": 0.9209790168758907,
-  "rank_of_expected": 9,
+  "confidence": 0.9051773655710021,
+  "rank_of_expected": 3,
+  "rank_without_knowledge": 9,
   "band": "high"
  },
  {
@@ -31,9 +33,10 @@
    "nausea",
    "spots or clouds in vision"
   ],
-  "top_guess": "labyrinthitis",
-  "confidence": 0.51855030399603,
-  "rank_of_expected": 2,
+  "top_guess": "migraine",
+  "confidence": 0.5832667975294119,
+  "rank_of_expected": 1,
+  "rank_without_knowledge": 2,
   "band": "medium"
  },
  {
@@ -46,8 +49,9 @@
    "cough"
   ],
   "top_guess": "seasonal allergies (hay fever)",
-  "confidence": 0.9599364542022817,
-  "rank_of_expected": 7,
+  "confidence": 0.9198208621506103,
+  "rank_of_expected": 2,
+  "rank_without_knowledge": 8,
   "band": "high"
  },
  {
@@ -59,10 +63,11 @@
    "cough",
    "fatigue"
   ],
-  "top_guess": "strep throat",
-  "confidence": 0.5091256548759309,
-  "rank_of_expected": 2,
-  "band": "medium"
+  "top_guess": "flu",
+  "confidence": 0.9477282292029554,
+  "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
+  "band": "high"
  },
  {
   "expected": "gastroesophageal reflux disease (gerd)",
@@ -71,10 +76,11 @@
    "burning chest pain",
    "regurgitation"
   ],
-  "top_guess": "gallstone",
-  "confidence": 0.3104883263803129,
-  "rank_of_expected": 11,
-  "band": "medium"
+  "top_guess": "hiatal hernia",
+  "confidence": 0.61113865368696,
+  "rank_of_expected": 2,
+  "rank_without_knowledge": 11,
+  "band": "high"
  },
  {
   "expected": "appendicitis",
@@ -85,8 +91,9 @@
    "fever"
   ],
   "top_guess": "diverticulitis",
-  "confidence": 0.5368531929295693,
+  "confidence": 0.5370449386203018,
   "rank_of_expected": 2,
+  "rank_without_knowledge": 2,
   "band": "medium"
  },
  {
@@ -98,8 +105,9 @@
    "nausea"
   ],
   "top_guess": "pyelonephritis",
-  "confidence": 0.7750793642913947,
-  "rank_of_expected": 6,
+  "confidence": 0.7762806860645383,
+  "rank_of_expected": 3,
+  "rank_without_knowledge": 8,
   "band": "high"
  },
  {
@@ -111,9 +119,10 @@
    "fever"
   ],
   "top_guess": "gastroenteritis",
-  "confidence": 0.3276344536605013,
+  "confidence": 0.3364741325536547,
   "rank_of_expected": 1,
-  "band": "medium"
+  "rank_without_knowledge": 1,
+  "band": "low"
  },
  {
   "expected": "asthma",
@@ -123,9 +132,10 @@
    "chest tightness",
    "cough"
   ],
-  "top_guess": "chronic obstructive pulmonary disease (copd)",
-  "confidence": 0.49841671505918117,
-  "rank_of_expected": 2,
+  "top_guess": "asthma",
+  "confidence": 0.49829397393664193,
+  "rank_of_expected": 1,
+  "rank_without_knowledge": 2,
   "band": "medium"
  },
  {
@@ -137,10 +147,11 @@
    "shortness of breath",
    "chills"
   ],
-  "top_guess": "sepsis",
-  "confidence": 0.2438689608077654,
-  "rank_of_expected": 5,
-  "band": "low"
+  "top_guess": "pneumonia",
+  "confidence": 0.6320848702292176,
+  "rank_of_expected": 1,
+  "rank_without_knowledge": 5,
+  "band": "high"
  },
  {
   "expected": "heart attack",
@@ -152,8 +163,9 @@
    "shortness of breath"
   ],
   "top_guess": "angina",
-  "confidence": 0.5327214647145897,
+  "confidence": 0.5443932484394014,
   "rank_of_expected": 2,
+  "rank_without_knowledge": 2,
   "band": "medium"
  },
  {
@@ -165,8 +177,9 @@
    "loss of sensation"
   ],
   "top_guess": "transient ischemic attack",
-  "confidence": 0.6534188024723767,
+  "confidence": 0.6227478819437253,
   "rank_of_expected": 2,
+  "rank_without_knowledge": 2,
   "band": "high"
  },
  {
@@ -178,8 +191,9 @@
    "lacrimation"
   ],
   "top_guess": "conjunctivitis (pink eye)",
-  "confidence": 0.5002224671925364,
+  "confidence": 0.5006135776623536,
   "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
   "band": "medium"
  },
  {
@@ -191,8 +205,9 @@
    "diminished hearing"
   ],
   "top_guess": "otitis media (middle ear infection)",
-  "confidence": 0.6090491155465887,
+  "confidence": 0.6815900831114097,
   "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
   "band": "high"
  },
  {
@@ -204,8 +219,9 @@
    "nasal congestion"
   ],
   "top_guess": "sinusitis",
-  "confidence": 0.9968919163034459,
+  "confidence": 0.7142789570341478,
   "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
   "band": "high"
  },
  {
@@ -215,10 +231,11 @@
    "foot or toe swelling",
    "joint swelling"
   ],
-  "top_guess": "bacterial skin infection",
-  "confidence": 0.30750152587950563,
-  "rank_of_expected": 2,
-  "band": "medium"
+  "top_guess": "gout",
+  "confidence": 0.7705281323147286,
+  "rank_of_expected": 1,
+  "rank_without_knowledge": 2,
+  "band": "high"
  },
  {
   "expected": "eczema",
@@ -228,8 +245,9 @@
    "skin rash"
   ],
   "top_guess": "eczema",
-  "confidence": 0.1914556641219617,
+  "confidence": 0.18862769444541955,
   "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
   "band": "low"
  },
  {
@@ -238,9 +256,10 @@
    "acne or pimples",
    "skin lesion"
   ],
-  "top_guess": "scalp ringworm",
-  "confidence": 0.1581358061810979,
-  "rank_of_expected": 15,
+  "top_guess": "seborrheic dermatitis",
+  "confidence": 0.14492608284931469,
+  "rank_of_expected": 9,
+  "rank_without_knowledge": 15,
   "band": "low"
  },
  {
@@ -253,8 +272,9 @@
    "coryza"
   ],
   "top_guess": "seasonal allergies (hay fever)",
-  "confidence": 0.9940968770494211,
+  "confidence": 0.9948479419592092,
   "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
   "band": "high"
  },
  {
@@ -265,8 +285,9 @@
    "vulvar irritation"
   ],
   "top_guess": "vaginal yeast infection",
-  "confidence": 0.9895001237657526,
+  "confidence": 0.9570493257155582,
   "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
   "band": "high"
  },
  {
@@ -278,8 +299,9 @@
    "retention of urine"
   ],
   "top_guess": "benign prostatic hyperplasia (bph)",
-  "confidence": 0.9974675150838496,
+  "confidence": 0.997987763691502,
   "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
   "band": "high"
  },
  {
@@ -291,8 +313,9 @@
    "mass or swelling around the anus"
   ],
   "top_guess": "hemorrhoids",
-  "confidence": 0.9999763775513503,
+  "confidence": 0.9999769529675784,
   "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
   "band": "high"
  },
  {
@@ -302,9 +325,10 @@
    "leg pain",
    "paresthesia"
   ],
-  "top_guess": "ankylosing spondylitis",
-  "confidence": 0.3718601756686207,
-  "rank_of_expected": 6,
+  "top_guess": "herniated disk",
+  "confidence": 0.3526778372177755,
+  "rank_of_expected": 4,
+  "rank_without_knowledge": 6,
   "band": "medium"
  },
  {
@@ -316,8 +340,9 @@
    "loss of sensation"
   ],
   "top_guess": "carpal tunnel syndrome",
-  "confidence": 0.9976524856885525,
+  "confidence": 0.9972249338678072,
   "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
   "band": "high"
  },
  {
@@ -329,8 +354,9 @@
    "decreased appetite"
   ],
   "top_guess": "restless leg syndrome",
-  "confidence": 0.9866040049233212,
-  "rank_of_expected": 4,
+  "confidence": 0.6083348692991732,
+  "rank_of_expected": 2,
+  "rank_without_knowledge": 4,
   "band": "high"
  },
  {
@@ -343,9 +369,10 @@
    "dizziness"
   ],
   "top_guess": "panic disorder",
-  "confidence": 0.5003623051286565,
+  "confidence": 0.939884288023622,
   "rank_of_expected": 1,
-  "band": "medium"
+  "rank_without_knowledge": 1,
+  "band": "high"
  },
  {
   "expected": "tension headache",
@@ -355,8 +382,9 @@
    "neck stiffness or tightness"
   ],
   "top_guess": "tension headache",
-  "confidence": 0.6625841709037174,
+  "confidence": 0.7858036430140961,
   "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
   "band": "high"
  },
  {
@@ -367,8 +395,9 @@
    "nausea"
   ],
   "top_guess": "acute pancreatitis",
-  "confidence": 0.12876774436693275,
-  "rank_of_expected": 9,
+  "confidence": 0.13244972247387812,
+  "rank_of_expected": 7,
+  "rank_without_knowledge": 9,
   "band": "low"
  },
  {
@@ -380,9 +409,10 @@
    "palpitations"
   ],
   "top_guess": "hypoglycemia",
-  "confidence": 0.5390997663048902,
+  "confidence": 0.9002159426400937,
   "rank_of_expected": 1,
-  "band": "medium"
+  "rank_without_knowledge": 1,
+  "band": "high"
  },
  {
   "expected": "meningitis",
@@ -393,8 +423,9 @@
    "vomiting"
   ],
   "top_guess": "meningitis",
-  "confidence": 0.9698075752103501,
+  "confidence": 0.9846421691958395,
   "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
   "band": "high"
  },
  {
@@ -406,8 +437,9 @@
    "leg swelling"
   ],
   "top_guess": "pulmonary embolism",
-  "confidence": 0.9965169668923635,
+  "confidence": 0.996517882332903,
   "rank_of_expected": 1,
+  "rank_without_knowledge": 1,
   "band": "high"
  },
  {
@@ -417,9 +449,10 @@
    "jaw swelling",
    "facial pain"
   ],
-  "top_guess": "dental caries",
-  "confidence": 0.3579543040618627,
-  "rank_of_expected": 3,
+  "top_guess": "tooth abscess",
+  "confidence": 0.3997071449869669,
+  "rank_of_expected": 1,
+  "rank_without_knowledge": 2,
   "band": "medium"
  }
 ]
