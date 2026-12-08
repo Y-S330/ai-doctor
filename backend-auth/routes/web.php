@@ -15,7 +15,7 @@ Route::get('/email/verify', function () {
 
     // ❌ مفيش token
     if (!$token) {
-        return redirect('http://localhost:3000/verify-email?error=true');
+        return redirect(env('FRONTEND_URL', 'http://localhost:3000') . '/verify-email?error=true');
     }
 
     // 🔥 نجيب اليوزر من التوكن
@@ -23,7 +23,7 @@ Route::get('/email/verify', function () {
 
     // ❌ توكن غلط
     if (!$user) {
-        return redirect('http://localhost:3000/verify-email?error=true');
+        return redirect(env('FRONTEND_URL', 'http://localhost:3000') . '/verify-email?error=true');
     }
 
     // ✅ تفعيل الإيميل
@@ -32,6 +32,6 @@ Route::get('/email/verify', function () {
     }
 
     // ✅ نجاح
-    return redirect('http://localhost:3000/verify-email?success=true');
+    return redirect(env('FRONTEND_URL', 'http://localhost:3000') . '/verify-email?success=true');
 
 });

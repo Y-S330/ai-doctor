@@ -33,7 +33,7 @@ export default function ProfilePage() {
 
     const fetchUser = async () => {
       try {
-        const res = await fetch(`${BASE_URL}/api/profile`, {
+        const res = await fetch(`${BASE_URL}/api/user`, {
           method: "GET",
           headers: authHeaders(),
         });

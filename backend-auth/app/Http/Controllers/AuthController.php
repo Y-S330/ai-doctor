@@ -36,8 +36,8 @@ class AuthController extends Controller
         // 🔥 نفس التوكن اللي الفرونت هيستخدمه
         $token = sha1($user->email);
 
-        // ⚠️ مهم: حط ngrok بدل localhost
-        $verificationUrl = "https://brenden-edificatory-gisela.ngrok-free.dev/email/verify?token={$token}";
+        // Backend link (routes/web.php) that verifies, then redirects to the frontend. Uses APP_URL.
+        $verificationUrl = url("/email/verify?token={$token}");
 
         // 🔥 Email احترافي
         Mail::html("
@@ -165,7 +165,7 @@ class AuthController extends Controller
             $user->email_verified_at = null;
 
             $token = sha1($user->email);
-            $verificationUrl = "http://localhost:3000/verify-email?token={$token}";
+            $verificationUrl = url("/email/verify?token={$token}");
 
             Mail::html("
             <div style='text-align:center; padding:30px; font-family:Arial;'>

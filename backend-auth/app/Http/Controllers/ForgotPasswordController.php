@@ -25,7 +25,7 @@ class ForgotPasswordController extends Controller
         }
 
         $token = sha1($user->email);
-        $resetUrl = "http://localhost:3000/reset-password?token={$token}";
+        $resetUrl = env('FRONTEND_URL', 'http://localhost:3000') . "/reset-password?token={$token}";
 
         Mail::html("
         <html>

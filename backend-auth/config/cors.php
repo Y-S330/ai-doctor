@@ -6,8 +6,8 @@ return [
 
     'allowed_methods' => ['*'],
 
-    // 🔥 خليها مفتوحة مؤقتًا عشان تحل المشكلة
-    'allowed_origins' => ['*'],
+    // Only the Next.js frontend (set FRONTEND_URL in .env)
+    'allowed_origins' => [env('FRONTEND_URL', 'http://localhost:3000')],
 
     'allowed_origins_patterns' => [],
 

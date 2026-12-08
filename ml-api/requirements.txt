@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+numpy
+joblib
+# The .pkl model files were saved with this exact version; keep it pinned.
+scikit-learn==1.8.0
