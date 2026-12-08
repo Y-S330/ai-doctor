@@ -1,0 +1,201 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use App\Services\AuthMailer;
+use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Validation\ValidationException;
+
+class AuthController extends Controller
+{
+    public function __construct(private AuthMailer $mailer)
+    {
+    }
+
+    public function register(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $user = User::create($data);
+        $this->mailer->sendVerification($user);
+
+        return response()->json([
+            'message' => 'User registered successfully. Please verify your email.',
+            'user' => $user,
+        ], 201);
+    }
+
+    public function login(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+
+        if (!Auth::attempt($request->only('email', 'password'))) {
+            return response()->json(['error' => 'Invalid credentials', 'message' => 'Invalid credentials'], 401);
+        }
+
+        $user = Auth::user();
+
+        if (!$user->hasVerifiedEmail()) {
+            return response()->json(['error' => 'Email not verified', 'message' => 'Email not verified'], 403);
+        }
+
+        return response()->json([
+            'message' => 'Login successful',
+            'token' => $user->createToken('auth_token')->plainTextToken,
+            'user' => $user,
+        ]);
+    }
+
+    public function me(Request $request)
+    {
+        $user = $request->user();
+
+        return response()->json(array_merge($user->toArray(), [
+            'analysesCompleted' => $user->chats()->count(),
+            'daysActive' => (int) $user->created_at->diffInDays(now()) + 1,
+        ]));
+    }
+
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json(['message' => 'Logged out successfully']);
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $user = $request->user();
+
+        $data = $request->validate([
+            'name' => 'sometimes|string|max:255',
+            'email' => 'sometimes|email|max:255|unique:users,email,' . $user->id,
+            'password' => 'sometimes|min:8|confirmed',
+        ]);
+
+        if (isset($data['name'])) {
+            $user->name = $data['name'];
+        }
+
+        // Only a real change of address needs re-verification.
+        $emailChanged = isset($data['email']) && strcasecmp($data['email'], $user->email) !== 0;
+        if ($emailChanged) {
+            $user->email = $data['email'];
+            $user->email_verified_at = null;
+        }
+
+        if (isset($data['password'])) {
+            $user->password = $data['password'];
+        }
+
+        $user->save();
+
+        if ($emailChanged) {
+            $this->mailer->sendVerification($user);
+        }
+
+        return response()->json([
+            'message' => $emailChanged
+                ? 'Profile updated. Please verify your new email address.'
+                : 'Profile updated successfully',
+            'user' => $user,
+        ]);
+    }
+
+    public function deleteAccount(Request $request)
+    {
+        $request->validate(['password' => 'required']);
+
+        $user = $request->user();
+
+        if (!Hash::check($request->password, $user->password)) {
+            return response()->json(['error' => 'Wrong password', 'message' => 'Wrong password'], 403);
+        }
+
+        $user->tokens()->delete();
+        $user->delete(); // chats and messages are removed by cascading foreign keys
+
+        return response()->json(['message' => 'Account deleted successfully']);
+    }
+
+    // ---------- Email verification (signed URLs) ----------
+
+    public function verifyEmail(Request $request, string $id, string $hash)
+    {
+        $user = User::find($id);
+
+        if (!$user || !hash_equals(sha1($user->getEmailForVerification()), $hash)) {
+            return response()->json(['message' => 'Invalid verification link'], 400);
+        }
+
+        if (!$user->hasVerifiedEmail()) {
+            $user->markEmailAsVerified();
+        }
+
+        return response()->json(['message' => 'Email verified successfully']);
+    }
+
+    public function resendVerification(Request $request)
+    {
+        $request->validate(['email' => 'required|email']);
+
+        $user = User::where('email', $request->email)->first();
+        if ($user && !$user->hasVerifiedEmail()) {
+            $this->mailer->sendVerification($user);
+        }
+
+        // Same answer either way, so this can't be used to discover accounts.
+        return response()->json(['message' => 'If that account needs verification, a new email has been sent.']);
+    }
+
+    // ---------- Password reset (Laravel password broker) ----------
+
+    public function forgotPassword(Request $request)
+    {
+        $request->validate(['email' => 'required|email']);
+
+        $user = User::where('email', $request->email)->first();
+        if ($user) {
+            $this->mailer->sendPasswordReset($user);
+        }
+
+        return response()->json(['message' => 'If that email is registered, a reset link has been sent.']);
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $request->validate([
+            'token' => 'required',
+            'email' => 'required|email',
+            'password' => 'required|min:8|confirmed',
+        ]);
+
+        $status = Password::reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function (User $user, string $password) {
+                $user->password = $password;
+                $user->save();
+                $user->tokens()->delete(); // log out everywhere
+                event(new PasswordReset($user));
+            }
+        );
+
+        if ($status !== Password::PASSWORD_RESET) {
+            throw ValidationException::withMessages(['token' => [__($status)]]);
+        }
+
+        return response()->json(['message' => 'Password reset successfully']);
+    }
+}

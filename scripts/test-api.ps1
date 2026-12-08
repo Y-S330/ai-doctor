@@ -1,0 +1,129 @@
+# End-to-end API test for AI Doctor.
+# Needs: backend on :8000 started with MAIL_MAILER=log (emails go to backend/storage/logs/laravel.log),
+#        ml-api on :8002.
+# Usage: powershell -ExecutionPolicy Bypass -File scripts\test-api.ps1
+param(
+    [string]$Api = 'http://127.0.0.1:8000',
+    [string]$Frontend = 'http://localhost:3000'
+)
+
+$ErrorActionPreference = 'Stop'
+$log = Join-Path $PSScriptRoot '..\backend\storage\logs\laravel.log'
+$script:fail = 0
+$H = @{ Origin = $Frontend; Accept = 'application/json' }
+
+function Check($name, $ok, $detail = '') {
+    if ($ok) { Write-Host "PASS  $name" -ForegroundColor Green }
+    else { Write-Host "FAIL  $name  $detail" -ForegroundColor Red; $script:fail++ }
+}
+
+function Call($method, $path, $body = $null, $token = $null) {
+    $h = $H.Clone()
+    if ($token) { $h.Authorization = "Bearer $token" }
+    $p = @{ Uri = "$Api$path"; Method = $method; Headers = $h; UseBasicParsing = $true }
+    if ($body) { $p.ContentType = 'application/json; charset=utf-8'; $p.Body = [Text.Encoding]::UTF8.GetBytes(($body | ConvertTo-Json)) }
+    try {
+        $r = Invoke-WebRequest @p
+        $json = $null
+        if ($r.Content) { $json = [Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray()) | ConvertFrom-Json }
+        return @{ code = [int]$r.StatusCode; json = $json; cors = $r.Headers['Access-Control-Allow-Origin'] }
+    } catch [System.Net.WebException] {
+        $resp = $_.Exception.Response
+        if (-not $resp) { throw }
+        return @{ code = [int]$resp.StatusCode; json = $null; cors = $resp.Headers['Access-Control-Allow-Origin'] }
+    }
+}
+
+# Decode the quoted-printable mail log and return the last link that matches a pattern
+function Last-Link($pattern) {
+    $raw = Get-Content $log -Raw -Encoding UTF8
+    $raw = $raw -replace "=\r?\n", ''
+    $raw = [regex]::Replace($raw, '=([0-9A-F]{2})', { param($m) [char][Convert]::ToInt32($m.Groups[1].Value, 16) })
+    $raw = $raw -replace '&amp;', '&'
+    return ([regex]::Matches($raw, $pattern) | Select-Object -Last 1).Value
+}
+
+function Verify-User($email) {
+    $link = Last-Link "$([regex]::Escape($Frontend))/verify-email\?verify=[^`"'\s<]+"
+    $apiUrl = [uri]::UnescapeDataString(($link -split 'verify=', 2)[1])
+    return $apiUrl
+}
+
+$pw = 'TestPass123!'
+$a = "a.$(Get-Random)@example.test"
+$b = "b.$(Get-Random)@example.test"
+
+# --- Register + verify ---
+$r = Call POST '/api/register' @{ name = 'User A'; email = $a; password = $pw; password_confirmation = $pw }
+Check 'register A (201, CORS)' ($r.code -eq 201 -and $r.cors -eq $Frontend) "code=$($r.code) cors=$($r.cors)"
+$verifyA = Verify-User $a
+Check 'verification email has signed link' ($verifyA -match '/api/email/verify/\d+/[0-9a-f]{40}\?expires=\d+&signature=[0-9a-f]+') $verifyA
+
+Check 'login before verify is blocked (403)' ((Call POST '/api/login' @{ email = $a; password = $pw }).code -eq 403)
+
+$tampered = $verifyA -replace 'signature=([0-9a-f])', 'signature=0$1'
+Check 'tampered signature rejected (403)' ((Call GET ($tampered -replace [regex]::Escape($Api), '')).code -eq 403)
+Check 'old sha1 /email/verify?token= gone (404)' ((Call GET "/email/verify?token=abc").code -eq 404)
+
+$v = Call GET ($verifyA -replace [regex]::Escape($Api), '')
+Check 'signed verify link works (200)' ($v.code -eq 200) "code=$($v.code)"
+
+Call POST '/api/register' @{ name = 'User B'; email = $b; password = $pw; password_confirmation = $pw } | Out-Null
+$verifyB = Verify-User $b
+Call GET ($verifyB -replace [regex]::Escape($Api), '') | Out-Null
+
+# --- Login ---
+$la = Call POST '/api/login' @{ email = $a; password = $pw }
+Check 'login A (200 + token)' ($la.code -eq 200 -and $la.json.token)
+$ta = $la.json.token
+$tb = (Call POST '/api/login' @{ email = $b; password = $pw }).json.token
+
+# --- Chats belong to the user ---
+Check 'chat without login is refused (401)' ((Call POST '/api/chat/create').code -eq 401)
+$chat = Call POST '/api/chat/create' $null $ta
+Check 'create chat (owned by A)' ($chat.code -eq 200 -and $chat.json.chat.user_id -eq $la.json.user.id) "user_id=$($chat.json.chat.user_id)"
+$cid = $chat.json.chat.id
+
+$en = Call POST '/api/chat/send' @{ chat_id = $cid; message = 'itching, skin_rash, nodal_skin_eruptions'; lang = 'en' } $ta
+$top = $en.json.prediction.predictions[0]
+Check 'predict EN: fungal infection' ($en.code -eq 200 -and $top.disease -eq 'fungal infection') "$($top.disease) $($top.confidence)"
+
+$ar = Call POST '/api/chat/send' @{ chat_id = $cid; message = 'itching, skin_rash'; lang = 'ar' } $ta
+$topAr = $ar.json.prediction.predictions[0]
+Check 'predict AR: Arabic disease + doctor' ($ar.code -eq 200 -and $topAr.disease -match '\p{IsArabic}' -and $topAr.doctor -match '\p{IsArabic}') "$($topAr.disease)"
+
+Check 'B cannot read A''s chat (404)' ((Call GET "/api/chat/$cid/messages" $null $tb).code -eq 404)
+Check 'B cannot post into A''s chat (404)' ((Call POST '/api/chat/send' @{ chat_id = $cid; message = 'itching' } $tb).code -eq 404)
+Check 'A reads own chat (4 messages)' ((Call GET "/api/chat/$cid/messages" $null $ta).json.messages.Count -eq 4)
+
+# --- Profile ---
+$me = Call GET '/api/user' $null $ta
+Check 'GET /api/user (analysesCompleted=1)' ($me.code -eq 200 -and $me.json.analysesCompleted -eq 1) "analyses=$($me.json.analysesCompleted)"
+$up = Call PUT '/api/profile' @{ name = 'User A2'; email = $a } $ta
+$me2 = (Call GET '/api/user' $null $ta).json
+Check 'saving profile with same email keeps it verified' ($up.code -eq 200 -and $me2.email_verified_at -and $me2.name -eq 'User A2')
+
+# --- Password reset ---
+Check 'forgot password (200)' ((Call POST '/api/forgot-password' @{ email = $a }).code -eq 200)
+Check 'forgot password, unknown email (same 200)' ((Call POST '/api/forgot-password' @{ email = 'nobody@example.test' }).code -eq 200)
+$resetLink = Last-Link "$([regex]::Escape($Frontend))/reset-password\?token=[0-9a-f]+&email=[^`"'\s<]+"
+$q = [System.Web.HttpUtility]::ParseQueryString(([uri]$resetLink).Query)
+Check 'reset email has random token' ($q['token'].Length -ge 40) $resetLink
+Check 'reset with wrong token fails (422)' ((Call POST '/api/reset-password' @{ token = 'nope'; email = $a; password = 'NewPass123!'; password_confirmation = 'NewPass123!' }).code -eq 422)
+$rs = Call POST '/api/reset-password' @{ token = $q['token']; email = $q['email']; password = 'NewPass123!'; password_confirmation = 'NewPass123!' }
+Check 'reset with real token (200)' ($rs.code -eq 200) "code=$($rs.code)"
+Check 'old token revoked after reset (401)' ((Call GET '/api/user' $null $ta).code -eq 401)
+$ta = (Call POST '/api/login' @{ email = $a; password = 'NewPass123!' }).json.token
+Check 'login with new password' ([bool]$ta)
+
+# --- Delete account ---
+Check 'delete without password (422)' ((Call DELETE '/api/user' $null $tb).code -eq 422)
+Check 'delete with wrong password (403)' ((Call DELETE '/api/user' @{ password = 'wrong' } $tb).code -eq 403)
+Check 'delete with password (200)' ((Call DELETE '/api/user' @{ password = $pw } $tb).code -eq 200)
+
+# --- Logout ---
+Check 'logout (200)' ((Call POST '/api/logout' $null $ta).code -eq 200)
+Check 'token dead after logout (401)' ((Call GET '/api/user' $null $ta).code -eq 401)
+
+Write-Host ''
+if ($script:fail -eq 0) { Write-Host 'ALL PASSED' -ForegroundColor Green } else { Write-Host "$script:fail FAILED" -ForegroundColor Red; exit 1 }
