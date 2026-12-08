@@ -16,7 +16,10 @@ Plain data files the ML API reads to explain a prediction. No code runs here exc
 - **Keys must match the model exactly.** Symptom keys = `ml-model/data/symptoms.json`, condition keys =
   `ml-model/data/classes.json` (written by `ml-model/pipeline/curate.py`). The checker fails if one is missing or misspelled.
 - Every text has both `en` and `ar`.
-- Wording is plain and careful: "possible condition", never "you have". No medicine doses.
+- Wording is plain and careful: "possible condition", never "you have".
+- **No medicine, ever.** AI Doctor only gives precautions (what you can do, what to avoid) and when to see a
+  doctor. It never names or suggests a medicine or pharmacy product. The checker enforces this with a
+  forbidden-words list (English + Arabic) - keep it when editing.
 - Content is general health information in plain words, in line with public sources such as MedlinePlus and
   the NHS. It is not medical advice and was not reviewed by a doctor (stated in the app).
 

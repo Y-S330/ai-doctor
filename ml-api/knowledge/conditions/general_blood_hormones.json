@@ -3,8 +3,8 @@
     "name": {"en": "Anaemia (low blood count)", "ar": "فقر الدم (الأنيميا)"},
     "about": {"en": "Not enough healthy red blood cells, often from low iron, causing tiredness, weakness, pale skin and breathlessness.", "ar": "نقص في خلايا الدم الحمراء السليمة غالبًا بسبب نقص الحديد، يسبب التعب والضعف وشحوب الجلد وضيق النفس."},
     "common_symptoms": ["fatigue", "weakness", "dizziness", "shortness of breath", "increased heart rate"],
-    "advice": {"en": ["Eat iron-rich foods (red meat, beans, leafy greens).", "Do not start iron tablets without a blood test."],
-               "ar": ["تناول أطعمة غنية بالحديد (اللحوم الحمراء والبقوليات والخضروات الورقية).", "لا تبدأ أقراص الحديد دون تحليل دم."]},
+    "advice": {"en": ["Eat iron-rich foods (red meat, beans, leafy greens).", "A simple blood test can check your iron level."],
+               "ar": ["تناول أطعمة غنية بالحديد (اللحوم الحمراء والبقوليات والخضروات الورقية).", "تحليل دم بسيط يمكنه فحص مستوى الحديد."]},
     "see_doctor_if": {"en": ["You are tired all the time: a simple blood test can check.", "You have heavy periods, black stools or blood in stools."],
                       "ar": ["كنت متعبًا طوال الوقت: تحليل دم بسيط يمكنه الكشف.", "كانت لديك دورة غزيرة أو براز أسود أو دم في البراز."]},
     "specialist": "general_practitioner", "urgency": "see_doctor"

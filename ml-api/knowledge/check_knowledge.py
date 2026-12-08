@@ -23,6 +23,14 @@ TEXTBOOK_CASES = HERE.parents[1] / "ml-model" / "eval" / "textbook_cases.json"
 MUST_ALARM = {"heart attack", "stroke", "meningitis", "pulmonary embolism"}
 
 ARABIC = re.compile(r"[؀-ۿ]")
+# Product rule: AI Doctor never suggests medicine - only precautions and when to see a doctor.
+# Advice, "see a doctor if" and red-flag texts must not contain any of these words (English or Arabic).
+NO_MEDICINE = re.compile(
+    r"pharmac|medicine|medication|antibiotic|antifungal|antihistamine|antiviral|antacid|pain ?relief|"
+    r"painkiller|ibuprofen|aspirin|paracetamol|tablet|pills?|doses?|inhaler|adrenaline|steroid|"
+    r"laxative|ointment|creams?|drops|spray|supplement|leaflet|"
+    r"صيدل|دواء|أدوية|مسكن|مضاد حيوي|مضادات|كريم|قطرة|قطرات|أقراص|بخاخ|مرهم|جرعة|ملين|مكمل",
+    re.IGNORECASE)
 URGENT_LEVELS = {"emergency", "urgent"}   # levels a red-flag rule may use
 
 problems = []
@@ -34,6 +42,13 @@ def problem(text):
 
 def load(name):
     return json.loads((HERE / name).read_text(encoding="utf-8"))
+
+
+def check_no_medicine(where, pair):
+    for lang in ("en", "ar"):
+        found = NO_MEDICINE.search(pair.get(lang, ""))
+        if found:
+            problem(f"{where}: mentions medicine ('{found.group()}') - give a precaution instead")
 
 
 def check_text(where, pair):
@@ -57,6 +72,7 @@ def check_list_pair(where, pair):
         return
     for i, (en, ar) in enumerate(zip(pair["en"], pair["ar"])):
         check_text(f"{where}[{i}]", {"en": en, "ar": ar})
+        check_no_medicine(f"{where}[{i}]", {"en": en, "ar": ar})
 
 
 def main():
@@ -68,6 +84,7 @@ def main():
         check_text(f"categories/specialists '{key}'", pair)
     for key, level in urgency.items():
         check_text(f"urgency '{key}'", {"en": level["en"], "ar": level["ar"]})
+        check_no_medicine(f"urgency '{key}'", level)
 
     # Symptoms -----------------------------------------------------------------------------------
     symptoms = {k: v for k, v in load("symptoms.json").items() if not k.startswith("_")}
@@ -129,6 +146,7 @@ def main():
             if s not in model_symptoms:
                 problem(f"{where}: '{s}' is not a model symptom")
         check_text(f"{where} message", rule.get("message"))
+        check_no_medicine(f"{where} message", rule.get("message", {}))
 
     # Red-flag self-test on the textbook cases ------------------------------------------------------
     # Emergencies must raise an alarm; mild (self-care) conditions must not cause a false alarm.

@@ -13,10 +13,10 @@
     "name": {"en": "Bell's palsy (sudden face weakness)", "ar": "شلل بيل (ضعف مفاجئ في الوجه)"},
     "about": {"en": "Sudden weakness on one side of the face from an inflamed facial nerve. Most people recover, but a stroke must be ruled out first.", "ar": "ضعف مفاجئ في جانب واحد من الوجه بسبب التهاب العصب الوجهي. يتعافى معظم الناس، لكن يجب استبعاد السكتة الدماغية أولًا."},
     "common_symptoms": ["focal weakness", "symptoms of the face", "facial pain", "abnormal movement of eyelid", "ear pain"],
-    "advice": {"en": ["Protect the eye if it cannot close (eye drops, tape at night)."],
-               "ar": ["احمِ العين إذا لم تُغلق (قطرات للعين ولاصق ليلًا)."]},
-    "see_doctor_if": {"en": ["Any sudden face weakness: get checked urgently to rule out stroke; treatment works best within 3 days.", "Weakness also in an arm or leg, or slurred speech (emergency)."],
-                      "ar": ["أي ضعف مفاجئ في الوجه: افحص بشكل عاجل لاستبعاد السكتة، والعلاج أفضل خلال 3 أيام.", "ضعف أيضًا في الذراع أو الساق أو ثقل في الكلام (حالة طارئة)."]},
+    "advice": {"en": ["Protect the eye if it cannot close: wear glasses outside and gently tape it shut at night."],
+               "ar": ["احمِ العين إذا لم تُغلق: ارتدِ نظارة في الخارج وأغلقها بلاصق بلطف ليلًا."]},
+    "see_doctor_if": {"en": ["Any sudden face weakness: get checked urgently to rule out stroke; seeing a doctor within 3 days gives the best recovery.", "Weakness also in an arm or leg, or slurred speech (emergency)."],
+                      "ar": ["أي ضعف مفاجئ في الوجه: افحص بشكل عاجل لاستبعاد السكتة، ومراجعة الطبيب خلال 3 أيام تعطي أفضل تعافٍ.", "ضعف أيضًا في الذراع أو الساق أو ثقل في الكلام (حالة طارئة)."]},
     "specialist": "neurologist", "urgency": "urgent"
   },
   "concussion": {
@@ -63,10 +63,10 @@
     "name": {"en": "Migraine", "ar": "الصداع النصفي (الشقيقة)"},
     "about": {"en": "Repeated, often throbbing headaches, usually on one side, with nausea and sensitivity to light. Some people see flashing lights (aura) first.", "ar": "صداع متكرر غالبًا نابض في جانب واحد، مع غثيان وحساسية للضوء. يرى بعض الناس ومضات ضوء (هالة) قبله."},
     "common_symptoms": ["headache", "nausea", "spots or clouds in vision", "vomiting", "dizziness", "frontal headache"],
-    "advice": {"en": ["Rest in a dark, quiet room.", "Take pharmacy pain relief early in the attack.", "Find and avoid triggers (sleep loss, skipped meals, stress)."],
-               "ar": ["استرح في غرفة مظلمة وهادئة.", "خذ المسكن من الصيدلية في بداية النوبة.", "حدد المحفزات وتجنبها (قلة النوم وتخطي الوجبات والتوتر)."]},
-    "see_doctor_if": {"en": ["Headaches are frequent or pain medicine does not help.", "Sudden 'worst ever' headache, or headache with weakness, confusion or stiff neck (emergency)."],
-                      "ar": ["تكرر الصداع أو لم تساعد المسكنات.", "صداع مفاجئ هو الأسوأ على الإطلاق، أو صداع مع ضعف أو تشوش أو تيبس الرقبة (حالة طارئة)."]},
+    "advice": {"en": ["Rest in a dark, quiet room.", "Drink water and avoid screens and bright light during an attack.", "Find and avoid triggers (sleep loss, skipped meals, stress)."],
+               "ar": ["استرح في غرفة مظلمة وهادئة.", "اشرب الماء وتجنب الشاشات والضوء الساطع أثناء النوبة.", "حدد المحفزات وتجنبها (قلة النوم وتخطي الوجبات والتوتر)."]},
+    "see_doctor_if": {"en": ["Headaches are frequent or getting stronger.", "Sudden 'worst ever' headache, or headache with weakness, confusion or stiff neck (emergency)."],
+                      "ar": ["تكرر الصداع أو أصبح أقوى.", "صداع مفاجئ هو الأسوأ على الإطلاق، أو صداع مع ضعف أو تشوش أو تيبس الرقبة (حالة طارئة)."]},
     "specialist": "neurologist", "urgency": "self_care"
   },
   "multiple sclerosis": {
@@ -133,8 +133,8 @@
     "name": {"en": "Possible stroke", "ar": "احتمال سكتة دماغية"},
     "about": {"en": "Blood supply to part of the brain is cut off. Signs: Face drooping, Arm weakness, Speech problems = Time to call emergency (FAST).", "ar": "انقطاع وصول الدم إلى جزء من الدماغ. العلامات: ميلان الوجه، ضعف الذراع، صعوبة الكلام = وقت الاتصال بالطوارئ فورًا."},
     "common_symptoms": ["focal weakness", "slurring words", "difficulty speaking", "loss of sensation", "dizziness", "diminished vision"],
-    "advice": {"en": ["Call your local emergency number now and note the time symptoms started.", "Do not give food, drink or medicine."],
-               "ar": ["اتصل برقم الطوارئ المحلي الآن وسجل وقت بدء الأعراض.", "لا تعطِ المريض طعامًا أو شرابًا أو دواءً."]},
+    "advice": {"en": ["Call your local emergency number now and note the time symptoms started.", "Do not give anything to eat or drink."],
+               "ar": ["اتصل برقم الطوارئ المحلي الآن وسجل وقت بدء الأعراض.", "لا تعطِ المريض أي طعام أو شراب."]},
     "see_doctor_if": {"en": ["Any sudden face drooping, arm or leg weakness, or speech trouble: emergency, even if it goes away."],
                       "ar": ["أي ميلان مفاجئ في الوجه أو ضعف في الذراع أو الساق أو صعوبة في الكلام: حالة طارئة حتى لو زالت."]},
     "specialist": "emergency", "urgency": "emergency"
@@ -143,8 +143,8 @@
     "name": {"en": "Tension headache", "ar": "صداع التوتر"},
     "about": {"en": "The most common headache: a dull, tight band around the head, often linked to stress, poor sleep or neck tension.", "ar": "أكثر أنواع الصداع شيوعًا: ألم خفيف كحزام مشدود حول الرأس، يرتبط غالبًا بالتوتر وقلة النوم وشد الرقبة."},
     "common_symptoms": ["headache", "neck pain", "neck stiffness or tightness", "frontal headache", "fatigue"],
-    "advice": {"en": ["Rest, drink water and take breaks from screens.", "Pharmacy pain relief helps, but not more than 2-3 days a week."],
-               "ar": ["استرح واشرب الماء وخذ استراحات من الشاشات.", "مسكنات الصيدلية تساعد، لكن ليس أكثر من 2-3 أيام في الأسبوع."]},
+    "advice": {"en": ["Rest, drink water and take breaks from screens.", "Relax your neck and shoulders, and keep regular sleep and meals."],
+               "ar": ["استرح واشرب الماء وخذ استراحات من الشاشات.", "أرخِ رقبتك وكتفيك، وحافظ على انتظام النوم والوجبات."]},
     "see_doctor_if": {"en": ["Headaches happen most days.", "Sudden severe headache, or with fever, stiff neck, weakness or confusion (emergency)."],
                       "ar": ["حدث الصداع معظم الأيام.", "صداع مفاجئ شديد أو مع حمى أو تيبس الرقبة أو ضعف أو تشوش (حالة طارئة)."]},
     "specialist": "general_practitioner", "urgency": "self_care"

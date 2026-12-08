@@ -3,8 +3,8 @@
     "name": {"en": "Bronchiolitis (in babies)", "ar": "التهاب القصيبات (عند الرضع)"},
     "about": {"en": "A common chest virus in babies under 2, starting like a cold, then cough, fast or noisy breathing and trouble feeding.", "ar": "عدوى فيروسية شائعة في الصدر عند الرضع دون سنتين، تبدأ كالبرد ثم سعال وتنفس سريع أو مسموع وصعوبة في الرضاعة."},
     "common_symptoms": ["cough", "wheezing", "breathing fast", "coryza", "fever", "irritable infant"],
-    "advice": {"en": ["Give smaller feeds more often.", "Clear the nose gently with saline drops."],
-               "ar": ["أعطِ الرضيع رضعات أصغر وأكثر تكرارًا.", "نظّف الأنف بلطف بقطرات الماء المالح."]},
+    "advice": {"en": ["Give smaller feeds more often.", "Keep the baby upright during feeds and let them rest."],
+               "ar": ["أعطِ الرضيع رضعات أصغر وأكثر تكرارًا.", "أبقِ الرضيع في وضع مستقيم أثناء الرضاعة واتركه يرتاح."]},
     "see_doctor_if": {"en": ["The baby feeds less than half the usual amount or has fewer wet nappies.", "Pauses in breathing, blue lips or ribs pulling in with each breath (emergency)."],
                       "ar": ["رضع الطفل أقل من نصف المعتاد أو قلّت الحفاضات المبللة.", "توقف التنفس أو ازرقاق الشفتين أو انسحاب الأضلاع مع كل نفس (حالة طارئة)."]},
     "specialist": "pediatrician", "urgency": "see_doctor"
@@ -33,10 +33,10 @@
     "name": {"en": "Asthma", "ar": "الربو"},
     "about": {"en": "A long-lasting condition where the airways narrow, causing wheezing, cough and tight chest, often triggered by colds, allergies or exercise.", "ar": "حالة مزمنة تضيق فيها المجاري الهوائية فتسبب صفيرًا وسعالًا وضيقًا في الصدر، وغالبًا تحفزها نزلات البرد أو الحساسية أو الرياضة."},
     "common_symptoms": ["wheezing", "shortness of breath", "chest tightness", "cough", "difficulty breathing"],
-    "advice": {"en": ["Avoid your triggers (smoke, dust, cold air).", "If you have an inhaler, use it as your doctor told you."],
-               "ar": ["تجنب المحفزات (الدخان والغبار والهواء البارد).", "إذا كان لديك بخاخ فاستخدمه كما أخبرك الطبيب."]},
-    "see_doctor_if": {"en": ["You think you have asthma: tests and an inhaler plan help a lot.", "Too breathless to speak, or lips turn blue (emergency)."],
-                      "ar": ["تظن أنك مصاب بالربو: الفحوصات وخطة البخاخ تساعد كثيرًا.", "ضيق نفس يمنعك من الكلام أو ازرقاق الشفتين (حالة طارئة)."]},
+    "advice": {"en": ["Avoid your triggers (smoke, dust, cold air).", "If your doctor gave you an asthma plan, follow it."],
+               "ar": ["تجنب المحفزات (الدخان والغبار والهواء البارد).", "إذا أعطاك الطبيب خطة للربو فاتبعها."]},
+    "see_doctor_if": {"en": ["You think you have asthma: tests and a plan from a doctor help a lot.", "Too breathless to speak, or lips turn blue (emergency)."],
+                      "ar": ["تظن أنك مصاب بالربو: الفحوصات وخطة من الطبيب تساعد كثيرًا.", "ضيق نفس يمنعك من الكلام أو ازرقاق الشفتين (حالة طارئة)."]},
     "specialist": "pulmonologist", "urgency": "see_doctor"
   },
   "chronic obstructive pulmonary disease (copd)": {
@@ -55,16 +55,16 @@
     "common_symptoms": ["cough", "hoarse voice", "abnormal breathing sounds", "fever", "difficulty breathing"],
     "advice": {"en": ["Keep the child calm and sitting up; crying makes it worse.", "Give fluids."],
                "ar": ["حافظ على هدوء الطفل وأجلسه، فالبكاء يزيد الحالة سوءًا.", "أعطِه السوائل."]},
-    "see_doctor_if": {"en": ["You think it is croup: a doctor can give medicine that helps.", "Noisy breathing at rest, drooling, or skin pulling in at the ribs (emergency)."],
-                      "ar": ["تظن أنه الخانوق: يمكن للطبيب إعطاء دواء يساعد.", "تنفس مسموع أثناء الراحة أو سيلان اللعاب أو انسحاب الجلد بين الأضلاع (حالة طارئة)."]},
+    "see_doctor_if": {"en": ["You think it is croup: a doctor should check the child.", "Noisy breathing at rest, drooling, or skin pulling in at the ribs (emergency)."],
+                      "ar": ["تظن أنه الخانوق: يجب أن يفحص الطبيب الطفل.", "تنفس مسموع أثناء الراحة أو سيلان اللعاب أو انسحاب الجلد بين الأضلاع (حالة طارئة)."]},
     "specialist": "pediatrician", "urgency": "urgent"
   },
   "flu": {
     "name": {"en": "Flu (influenza)", "ar": "الإنفلونزا"},
     "about": {"en": "A virus infection that comes on quickly with fever, aching body, tiredness and cough. Usually better in about a week.", "ar": "عدوى فيروسية تبدأ بسرعة مع حمى وآلام في الجسم وتعب وسعال. تتحسن عادة خلال أسبوع تقريبًا."},
     "common_symptoms": ["fever", "chills", "ache all over", "cough", "fatigue", "headache", "sore throat"],
-    "advice": {"en": ["Rest, keep warm and drink plenty of fluids.", "Pharmacy fever and pain relief can help.", "Stay home to avoid spreading it."],
-               "ar": ["استرح وحافظ على الدفء واشرب الكثير من السوائل.", "خافضات الحرارة والمسكنات من الصيدلية قد تساعد.", "ابقَ في المنزل لتجنب نقل العدوى."]},
+    "advice": {"en": ["Rest, keep warm and drink plenty of fluids.", "Stay home to avoid spreading it."],
+               "ar": ["استرح وحافظ على الدفء واشرب الكثير من السوائل.", "ابقَ في المنزل لتجنب نقل العدوى."]},
     "see_doctor_if": {"en": ["You are over 65, pregnant, or have a long-term illness.", "Trouble breathing, chest pain or confusion (emergency)."],
                       "ar": ["كان عمرك فوق 65 أو كنتِ حاملًا أو لديك مرض مزمن.", "صعوبة في التنفس أو ألم في الصدر أو تشوش (حالة طارئة)."]},
     "specialist": "general_practitioner", "urgency": "self_care"
@@ -105,8 +105,8 @@
     "common_symptoms": ["cough", "fever", "coughing up sputum", "shortness of breath", "chills", "hurts to breath"],
     "advice": {"en": ["Rest and drink plenty of fluids.", "Do not smoke."],
                "ar": ["استرح واشرب الكثير من السوائل.", "لا تدخن."]},
-    "see_doctor_if": {"en": ["You think it is pneumonia: it often needs antibiotics. See a doctor today.", "Breathing is very hard, lips turn blue or you are confused (emergency)."],
-                      "ar": ["تظن أنه التهاب رئوي: يحتاج غالبًا مضادًا حيويًا. راجع الطبيب اليوم.", "صعوبة شديدة في التنفس أو ازرقاق الشفتين أو تشوش (حالة طارئة)."]},
+    "see_doctor_if": {"en": ["You think it is pneumonia: see a doctor today.", "Breathing is very hard, lips turn blue or you are confused (emergency)."],
+                      "ar": ["تظن أنه التهاب رئوي: راجع الطبيب اليوم.", "صعوبة شديدة في التنفس أو ازرقاق الشفتين أو تشوش (حالة طارئة)."]},
     "specialist": "general_practitioner", "urgency": "urgent"
   },
   "pulmonary embolism": {

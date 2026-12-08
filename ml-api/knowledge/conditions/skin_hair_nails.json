@@ -23,10 +23,10 @@
     "name": {"en": "Athlete's foot", "ar": "قدم الرياضي"},
     "about": {"en": "A fungal infection of the feet, usually between the toes, causing itchy, cracked or peeling skin.", "ar": "عدوى فطرية في القدمين، عادة بين الأصابع، تسبب حكة وتشققًا وتقشرًا في الجلد."},
     "common_symptoms": ["itching of skin", "skin dryness, peeling, scaliness, or roughness", "skin rash", "foot or toe pain"],
-    "advice": {"en": ["Keep feet clean and dry, especially between the toes.", "Change socks daily and wear breathable shoes.", "Pharmacy antifungal creams usually help."],
-               "ar": ["حافظ على نظافة القدمين وجفافهما خاصة بين الأصابع.", "غيّر الجوارب يوميًا وارتدِ أحذية جيدة التهوية.", "كريمات الفطريات من الصيدلية تساعد عادة."]},
-    "see_doctor_if": {"en": ["It does not improve after 2 weeks of treatment.", "You have diabetes, or the skin becomes red, hot or swollen."],
-                      "ar": ["لم يتحسن بعد أسبوعين من العلاج.", "كنت مصابًا بالسكري، أو أصبح الجلد أحمر أو ساخنًا أو متورمًا."]},
+    "advice": {"en": ["Keep feet clean and dry, especially between the toes.", "Change socks daily and wear breathable shoes."],
+               "ar": ["حافظ على نظافة القدمين وجفافهما خاصة بين الأصابع.", "غيّر الجوارب يوميًا وارتدِ أحذية جيدة التهوية."]},
+    "see_doctor_if": {"en": ["It does not improve after 2 weeks of keeping the feet clean and dry.", "You have diabetes, or the skin becomes red, hot or swollen."],
+                      "ar": ["لم يتحسن بعد أسبوعين من الحفاظ على نظافة القدمين وجفافهما.", "كنت مصابًا بالسكري، أو أصبح الجلد أحمر أو ساخنًا أو متورمًا."]},
     "specialist": "dermatologist", "urgency": "self_care"
   },
   "bacterial skin infection": {
@@ -53,8 +53,8 @@
     "name": {"en": "Nappy (diaper) rash", "ar": "التهاب الحفاض"},
     "about": {"en": "Red, sore skin in the nappy area of a baby, usually from wetness and rubbing.", "ar": "احمرار والتهاب جلد منطقة الحفاض عند الرضيع، غالبًا بسبب الرطوبة والاحتكاك."},
     "common_symptoms": ["diaper rash", "skin rash", "irritable infant"],
-    "advice": {"en": ["Change nappies often and let the skin air-dry.", "Use a barrier cream at each change.", "Avoid scented wipes."],
-               "ar": ["غيّر الحفاض كثيرًا واترك الجلد يجف في الهواء.", "استخدم كريمًا عازلًا عند كل تغيير.", "تجنب المناديل المعطرة."]},
+    "advice": {"en": ["Change nappies often and let the skin air-dry.", "Leave the nappy off for a while each day to let the skin breathe.", "Avoid scented wipes."],
+               "ar": ["غيّر الحفاض كثيرًا واترك الجلد يجف في الهواء.", "اترك الطفل دون حفاض لبعض الوقت يوميًا ليتنفس الجلد.", "تجنب المناديل المعطرة."]},
     "see_doctor_if": {"en": ["The rash has blisters, pus or bright red spots spreading outwards.", "The baby has a fever."],
                       "ar": ["ظهرت فقاعات أو صديد أو بقع حمراء زاهية تنتشر.", "أصيب الرضيع بحمى."]},
     "specialist": "pediatrician", "urgency": "self_care"
@@ -63,8 +63,8 @@
     "name": {"en": "Reaction to a medicine", "ar": "تفاعل تحسسي من دواء"},
     "about": {"en": "A rash or other reaction caused by a medicine. Most are mild, but some can be serious.", "ar": "طفح جلدي أو تفاعل آخر يسببه دواء. معظمها خفيف، لكن بعضها قد يكون خطيرًا."},
     "common_symptoms": ["skin rash", "itching of skin", "allergic reaction", "fever"],
-    "advice": {"en": ["Do not take another dose before asking a doctor or pharmacist.", "Write down the name of the medicine."],
-               "ar": ["لا تأخذ جرعة أخرى قبل سؤال الطبيب أو الصيدلي.", "دوّن اسم الدواء."]},
+    "advice": {"en": ["Stop and ask a doctor before taking it again.", "Write down its name and when you took it."],
+               "ar": ["توقف واسأل الطبيب قبل تناوله مرة أخرى.", "دوّن اسمه ووقت تناوله."]},
     "see_doctor_if": {"en": ["You have swelling of the lips or face, or trouble breathing (emergency).", "The skin blisters or peels, or the mouth has sores."],
                       "ar": ["حدث تورم في الشفتين أو الوجه أو صعوبة في التنفس (حالة طارئة).", "ظهرت فقاعات أو تقشر في الجلد أو تقرحات في الفم."]},
     "specialist": "general_practitioner", "urgency": "urgent"
@@ -73,8 +73,8 @@
     "name": {"en": "Eczema (atopic dermatitis)", "ar": "الإكزيما"},
     "about": {"en": "A long-lasting condition that makes skin dry, itchy and inflamed. It comes and goes in flare-ups.", "ar": "حالة مزمنة تجعل الجلد جافًا ومثيرًا للحكة وملتهبًا، وتأتي على شكل نوبات."},
     "common_symptoms": ["itching of skin", "skin dryness, peeling, scaliness, or roughness", "skin rash", "abnormal appearing skin"],
-    "advice": {"en": ["Moisturise often with a fragrance-free cream.", "Use lukewarm water and mild soap.", "Avoid scratching; keep nails short."],
-               "ar": ["رطّب الجلد كثيرًا بكريم خالٍ من العطور.", "استخدم ماءً فاترًا وصابونًا لطيفًا.", "تجنب الحك وحافظ على قِصر الأظافر."]},
+    "advice": {"en": ["Moisturise often with a fragrance-free moisturiser.", "Use lukewarm water and mild soap.", "Avoid scratching; keep nails short."],
+               "ar": ["رطّب الجلد كثيرًا بمرطب خالٍ من العطور.", "استخدم ماءً فاترًا وصابونًا لطيفًا.", "تجنب الحك وحافظ على قِصر الأظافر."]},
     "see_doctor_if": {"en": ["Itching stops you sleeping.", "The skin looks infected (crusts, pus, weeping)."],
                       "ar": ["منعتك الحكة من النوم.", "بدا الجلد ملتهبًا (قشور أو صديد أو إفرازات)."]},
     "specialist": "dermatologist", "urgency": "see_doctor"
@@ -83,10 +83,10 @@
     "name": {"en": "Fungal skin infection (ringworm)", "ar": "عدوى فطرية في الجلد (السعفة)"},
     "about": {"en": "A common infection causing an itchy, often ring-shaped red rash, in warm or moist areas of skin.", "ar": "عدوى شائعة تسبب طفحًا أحمر مثيرًا للحكة غالبًا على شكل حلقة، في مناطق الجلد الدافئة أو الرطبة."},
     "common_symptoms": ["skin rash", "itching of skin", "skin dryness, peeling, scaliness, or roughness", "abnormal appearing skin"],
-    "advice": {"en": ["Keep the skin clean and dry.", "Pharmacy antifungal creams usually work in 2-4 weeks.", "Do not share towels."],
-               "ar": ["حافظ على نظافة الجلد وجفافه.", "كريمات الفطريات من الصيدلية تنجح عادة خلال 2-4 أسابيع.", "لا تشارك المناشف."]},
-    "see_doctor_if": {"en": ["It spreads or does not improve after 2 weeks of cream.", "It is on the scalp or nails."],
-                      "ar": ["انتشرت العدوى أو لم تتحسن بعد أسبوعين من الكريم.", "كانت في فروة الرأس أو الأظافر."]},
+    "advice": {"en": ["Keep the skin clean and dry.", "Wear loose cotton clothes and dry the skin well after washing.", "Do not share towels."],
+               "ar": ["حافظ على نظافة الجلد وجفافه.", "ارتدِ ملابس قطنية واسعة وجفف الجلد جيدًا بعد الغسل.", "لا تشارك المناشف."]},
+    "see_doctor_if": {"en": ["It spreads or does not improve after 2 weeks.", "It is on the scalp or nails."],
+                      "ar": ["انتشرت العدوى أو لم تتحسن بعد أسبوعين.", "كانت في فروة الرأس أو الأظافر."]},
     "specialist": "dermatologist", "urgency": "self_care"
   },
   "impetigo": {
@@ -95,8 +95,8 @@
     "common_symptoms": ["skin lesion", "skin rash", "itching of skin", "abnormal appearing skin"],
     "advice": {"en": ["Do not touch or scratch the sores; wash hands often.", "Use separate towels.", "Keep children home until a doctor says it is not contagious."],
                "ar": ["لا تلمس القروح ولا تحكها، واغسل يديك كثيرًا.", "استخدم مناشف منفصلة.", "أبقِ الطفل في المنزل حتى يؤكد الطبيب أنها لم تعد معدية."]},
-    "see_doctor_if": {"en": ["You think it is impetigo: it usually needs an antibiotic cream.", "Sores spread or a fever starts."],
-                      "ar": ["تظن أنها قوباء: تحتاج عادة إلى كريم مضاد حيوي.", "انتشرت القروح أو بدأت حمى."]},
+    "see_doctor_if": {"en": ["You think it is impetigo: a doctor should check it.", "Sores spread or a fever starts."],
+                      "ar": ["تظن أنها قوباء: يجب أن يفحصها الطبيب.", "انتشرت القروح أو بدأت حمى."]},
     "specialist": "general_practitioner", "urgency": "see_doctor"
   },
   "ingrown toe nail": {
@@ -113,8 +113,8 @@
     "name": {"en": "Insect bite or sting", "ar": "لدغة أو لسعة حشرة"},
     "about": {"en": "A small, itchy or painful swollen bump where an insect bit or stung. Usually harmless.", "ar": "نتوء صغير متورم مثير للحكة أو مؤلم في مكان لدغة الحشرة. غير ضار غالبًا."},
     "common_symptoms": ["skin swelling", "itching of skin", "skin rash", "skin lesion"],
-    "advice": {"en": ["Wash the area and apply a cold pack.", "Try not to scratch.", "Pharmacy antihistamines or creams can ease itching."],
-               "ar": ["اغسل المنطقة وضع كمادة باردة.", "حاول ألا تحك.", "مضادات الهيستامين أو الكريمات من الصيدلية تخفف الحكة."]},
+    "advice": {"en": ["Wash the area and apply a cold pack.", "Try not to scratch."],
+               "ar": ["اغسل المنطقة وضع كمادة باردة.", "حاول ألا تحك."]},
     "see_doctor_if": {"en": ["Swelling of the face or throat, or trouble breathing (emergency).", "Redness spreads or you get a fever."],
                       "ar": ["تورم في الوجه أو الحلق أو صعوبة في التنفس (حالة طارئة).", "انتشر الاحمرار أو أصبت بحمى."]},
     "specialist": "general_practitioner", "urgency": "self_care"
@@ -165,18 +165,18 @@
     "common_symptoms": ["irregular appearing scalp", "itchy scalp", "too little hair", "dry or flaky scalp"],
     "advice": {"en": ["Do not share combs, hats or pillows.", "Wash bedding and hair tools."],
                "ar": ["لا تشارك الأمشاط أو القبعات أو الوسائد.", "اغسل المفارش وأدوات الشعر."]},
-    "see_doctor_if": {"en": ["You suspect it: it usually needs tablets, not just cream.", "There are painful, pus-filled swellings."],
-                      "ar": ["اشتبهت بها: تحتاج عادة إلى أقراص وليس كريمًا فقط.", "ظهرت انتفاخات مؤلمة مملوءة بالصديد."]},
+    "see_doctor_if": {"en": ["You suspect it: a doctor should check it.", "There are painful, pus-filled swellings."],
+                      "ar": ["اشتبهت بها: يجب أن يفحصها الطبيب.", "ظهرت انتفاخات مؤلمة مملوءة بالصديد."]},
     "specialist": "dermatologist", "urgency": "see_doctor"
   },
   "seborrheic dermatitis": {
     "name": {"en": "Seborrhoeic dermatitis (dandruff)", "ar": "التهاب الجلد الدهني (القشرة)"},
     "about": {"en": "A common skin condition causing flaky, itchy, greasy patches on the scalp, face and chest.", "ar": "حالة جلدية شائعة تسبب بقعًا دهنية متقشرة ومثيرة للحكة على فروة الرأس والوجه والصدر."},
     "common_symptoms": ["dry or flaky scalp", "itchy scalp", "skin dryness, peeling, scaliness, or roughness", "skin rash"],
-    "advice": {"en": ["Use an anti-dandruff shampoo regularly.", "Wash affected skin gently."],
-               "ar": ["استخدم شامبو مضادًا للقشرة بانتظام.", "اغسل الجلد المصاب بلطف."]},
-    "see_doctor_if": {"en": ["It does not improve with shampoo after a month.", "The skin becomes very red, painful or weeping."],
-                      "ar": ["لم يتحسن بالشامبو بعد شهر.", "أصبح الجلد شديد الاحمرار أو مؤلمًا أو تخرج منه إفرازات."]},
+    "advice": {"en": ["Wash your hair regularly and gently.", "Wash affected skin gently."],
+               "ar": ["اغسل شعرك بانتظام وبلطف.", "اغسل الجلد المصاب بلطف."]},
+    "see_doctor_if": {"en": ["It does not improve after a month.", "The skin becomes very red, painful or weeping."],
+                      "ar": ["لم يتحسن بعد شهر.", "أصبح الجلد شديد الاحمرار أو مؤلمًا أو تخرج منه إفرازات."]},
     "specialist": "dermatologist", "urgency": "self_care"
   },
   "shingles (herpes zoster)": {
@@ -185,8 +185,8 @@
     "common_symptoms": ["skin rash", "skin lesion", "itching of skin", "side pain", "fever"],
     "advice": {"en": ["Keep the rash clean and covered.", "Avoid contact with pregnant women and babies until blisters crust."],
                "ar": ["حافظ على نظافة الطفح وتغطيته.", "تجنب الاحتكاك بالحوامل والرضع حتى تجف الفقاعات."]},
-    "see_doctor_if": {"en": ["You think it is shingles: antiviral medicine works best within 3 days.", "The rash is near the eye (urgent)."],
-                      "ar": ["تظن أنه الحزام الناري: الدواء المضاد للفيروسات أفضل خلال 3 أيام.", "كان الطفح قرب العين (عاجل)."]},
+    "see_doctor_if": {"en": ["You think it is shingles: see a doctor within 3 days, when care works best.", "The rash is near the eye (urgent)."],
+                      "ar": ["تظن أنه الحزام الناري: راجع الطبيب خلال 3 أيام، فهذا أفضل وقت للرعاية.", "كان الطفح قرب العين (عاجل)."]},
     "specialist": "general_practitioner", "urgency": "urgent"
   },
   "skin cancer": {
@@ -213,8 +213,8 @@
     "name": {"en": "Viral rash", "ar": "طفح جلدي فيروسي"},
     "about": {"en": "A widespread rash caused by a virus, common in children, often with fever or cold symptoms. Usually goes away by itself.", "ar": "طفح منتشر يسببه فيروس، شائع عند الأطفال، غالبًا مع حمى أو أعراض برد. يزول عادة من تلقاء نفسه."},
     "common_symptoms": ["skin rash", "fever", "coryza", "cough", "feeling ill"],
-    "advice": {"en": ["Rest and drink plenty of fluids.", "Use fever medicine as the leaflet says if needed."],
-               "ar": ["استرح واشرب الكثير من السوائل.", "استخدم خافض الحرارة حسب النشرة عند الحاجة."]},
+    "advice": {"en": ["Rest and drink plenty of fluids.", "Dress the child in light clothes and keep the room cool."],
+               "ar": ["استرح واشرب الكثير من السوائل.", "ألبس الطفل ملابس خفيفة وحافظ على برودة الغرفة."]},
     "see_doctor_if": {"en": ["The rash does not fade when you press a glass on it (emergency).", "The child is very drowsy, not drinking or getting worse."],
                       "ar": ["لم يختفِ الطفح عند الضغط عليه بكوب زجاجي (حالة طارئة).", "كان الطفل شديد النعاس أو لا يشرب أو تسوء حالته."]},
     "specialist": "general_practitioner", "urgency": "see_doctor"
@@ -223,8 +223,8 @@
     "name": {"en": "Warts", "ar": "الثآليل"},
     "about": {"en": "Small, rough skin growths caused by a common virus, often on hands and feet. Harmless and often go away on their own.", "ar": "نتوءات جلدية صغيرة خشنة يسببها فيروس شائع، غالبًا على اليدين والقدمين. غير ضارة وتزول غالبًا من تلقاء نفسها."},
     "common_symptoms": ["warts", "skin growth", "skin lesion"],
-    "advice": {"en": ["Pharmacy wart treatments can help.", "Do not pick them, and cover them in shared showers."],
-               "ar": ["علاجات الثآليل من الصيدلية قد تساعد.", "لا تعبث بها وغطِّها في الحمامات المشتركة."]},
+    "advice": {"en": ["Keep the skin around them clean and dry.", "Do not pick them, and cover them in shared showers."],
+               "ar": ["حافظ على نظافة الجلد حولها وجفافه.", "لا تعبث بها وغطِّها في الحمامات المشتركة."]},
     "see_doctor_if": {"en": ["A growth bleeds, changes or spreads fast.", "Warts are on the face or genitals."],
                       "ar": ["نزف النتوء أو تغير أو انتشر بسرعة.", "كانت الثآليل على الوجه أو الأعضاء التناسلية."]},
     "specialist": "dermatologist", "urgency": "self_care"

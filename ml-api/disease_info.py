@@ -106,7 +106,7 @@ DISEASE_INFO = {
         "precautions": [
             "Eat regular meals",
             "Monitor blood sugar",
-            "Carry glucose tablets if needed"
+            "Carry a sugary snack or juice with you"
         ],
         "doctor": "Endocrinologist",
         "severity": "High"

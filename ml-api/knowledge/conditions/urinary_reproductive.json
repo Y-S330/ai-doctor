@@ -15,8 +15,8 @@
     "common_symptoms": ["frequent urination", "excessive urination at night", "hesitancy", "retention of urine", "symptoms of prostate"],
     "advice": {"en": ["Drink less in the evening and cut down on caffeine and alcohol."],
                "ar": ["قلل الشرب مساءً وخفف الكافيين والكحول."]},
-    "see_doctor_if": {"en": ["Peeing problems bother you: a check and treatment help.", "You cannot pee at all (emergency) or see blood in the urine."],
-                      "ar": ["أزعجتك مشاكل التبول: الفحص والعلاج يساعدان.", "لم تستطع التبول إطلاقًا (حالة طارئة) أو رأيت دمًا في البول."]},
+    "see_doctor_if": {"en": ["Peeing problems bother you: a doctor's check helps.", "You cannot pee at all (emergency) or see blood in the urine."],
+                      "ar": ["أزعجتك مشاكل التبول: فحص الطبيب يساعد.", "لم تستطع التبول إطلاقًا (حالة طارئة) أو رأيت دمًا في البول."]},
     "specialist": "urologist", "urgency": "see_doctor"
   },
   "breast infection (mastitis)": {
@@ -33,10 +33,10 @@
     "name": {"en": "Endometriosis", "ar": "الانتباذ البطاني الرحمي (بطانة الرحم المهاجرة)"},
     "about": {"en": "Tissue like the womb lining grows outside the womb, causing painful periods, pelvic pain and sometimes trouble getting pregnant.", "ar": "ينمو نسيج يشبه بطانة الرحم خارج الرحم، مما يسبب دورة مؤلمة وألمًا في الحوض وأحيانًا صعوبة في الحمل."},
     "common_symptoms": ["painful menstruation", "pelvic pain", "pain during intercourse", "heavy menstrual flow", "infertility"],
-    "advice": {"en": ["Keep a diary of pain and periods.", "Heat pads and pharmacy pain relief can ease pain."],
-               "ar": ["دوّني مواعيد الألم والدورة.", "الكمادات الدافئة ومسكنات الصيدلية تخفف الألم."]},
-    "see_doctor_if": {"en": ["Period pain stops you from daily life or pain medicines do not help."],
-                      "ar": ["منعك ألم الدورة من حياتك اليومية أو لم تساعد المسكنات."]},
+    "advice": {"en": ["Keep a diary of pain and periods.", "A warm pad on the belly can ease pain."],
+               "ar": ["دوّني مواعيد الألم والدورة.", "الكمادة الدافئة على البطن تخفف الألم."]},
+    "see_doctor_if": {"en": ["Period pain stops you from daily life."],
+                      "ar": ["منعك ألم الدورة من حياتك اليومية."]},
     "specialist": "gynecologist", "urgency": "see_doctor"
   },
   "epididymitis": {
@@ -83,8 +83,8 @@
     "name": {"en": "Kidney stone", "ar": "حصى الكلى"},
     "about": {"en": "A hard stone in the urinary tract causing severe pain in the side or back that comes in waves, often with blood in the urine and nausea.", "ar": "حصوة صلبة في المسالك البولية تسبب ألمًا شديدًا في الجنب أو الظهر يأتي على شكل موجات، غالبًا مع دم في البول وغثيان."},
     "common_symptoms": ["side pain", "blood in urine", "sharp abdominal pain", "nausea", "vomiting", "painful urination"],
-    "advice": {"en": ["Drink plenty of water.", "Pharmacy pain relief can help while waiting to be seen."],
-               "ar": ["اشرب الكثير من الماء.", "مسكنات الصيدلية قد تساعد أثناء انتظار الفحص."]},
+    "advice": {"en": ["Drink plenty of water."],
+               "ar": ["اشرب الكثير من الماء."]},
     "see_doctor_if": {"en": ["Severe side pain: see a doctor today.", "Pain with fever or chills, or you cannot pee (emergency)."],
                       "ar": ["ألم شديد في الجنب: راجع الطبيب اليوم.", "ألم مع حمى أو قشعريرة أو عدم القدرة على التبول (حالة طارئة)."]},
     "specialist": "urologist", "urgency": "urgent"
@@ -93,8 +93,8 @@
     "name": {"en": "Ovarian cyst", "ar": "كيس المبيض"},
     "about": {"en": "A fluid-filled sac on an ovary. Most are harmless and go away, but some cause pelvic pain or bloating.", "ar": "كيس مملوء بالسوائل على المبيض. معظمها غير ضار ويختفي، لكن بعضها يسبب ألمًا في الحوض أو انتفاخًا."},
     "common_symptoms": ["pelvic pain", "lower abdominal pain", "stomach bloating", "unpredictable menstruation", "pain during intercourse"],
-    "advice": {"en": ["Pharmacy pain relief and heat can ease mild pain."],
-               "ar": ["مسكنات الصيدلية والحرارة تخفف الألم الخفيف."]},
+    "advice": {"en": ["A warm pad can ease mild pain."],
+               "ar": ["الكمادة الدافئة تخفف الألم الخفيف."]},
     "see_doctor_if": {"en": ["Pelvic pain lasts or keeps coming back.", "Sudden severe pelvic pain with vomiting or fainting (emergency)."],
                       "ar": ["استمر ألم الحوض أو تكرر.", "ألم مفاجئ شديد في الحوض مع قيء أو إغماء (حالة طارئة)."]},
     "specialist": "gynecologist", "urgency": "see_doctor"
@@ -103,8 +103,8 @@
     "name": {"en": "Painful periods", "ar": "آلام الدورة الشهرية"},
     "about": {"en": "Cramping pain in the lower belly during periods. Very common and usually not a sign of anything serious.", "ar": "ألم تقلصي أسفل البطن أثناء الدورة. شائع جدًا وغالبًا ليس علامة على شيء خطير."},
     "common_symptoms": ["painful menstruation", "lower abdominal pain", "pelvic pain", "back cramps or spasms", "nausea"],
-    "advice": {"en": ["Use a heat pad and pharmacy pain relief (e.g. ibuprofen) as the leaflet says.", "Gentle exercise can help."],
-               "ar": ["استخدمي كمادة دافئة ومسكنات الصيدلية (مثل الإيبوبروفين) حسب النشرة.", "التمارين الخفيفة قد تساعد."]},
+    "advice": {"en": ["Use a warm pad on the lower belly.", "Gentle exercise can help."],
+               "ar": ["ضعي كمادة دافئة على أسفل البطن.", "التمارين الخفيفة قد تساعد."]},
     "see_doctor_if": {"en": ["Pain is severe, gets worse over time, or happens outside periods."],
                       "ar": ["كان الألم شديدًا أو يزداد مع الوقت أو يحدث خارج أيام الدورة."]},
     "specialist": "gynecologist", "urgency": "self_care"
@@ -133,10 +133,10 @@
     "name": {"en": "Kidney infection (pyelonephritis)", "ar": "التهاب الكلى (التهاب الحويضة والكلية)"},
     "about": {"en": "A bladder infection that has spread to a kidney, causing fever, side or back pain and feeling very unwell. Needs prompt treatment.", "ar": "عدوى مثانة امتدت إلى الكلية، تسبب حمى وألمًا في الجنب أو الظهر وتوعكًا شديدًا. تحتاج علاجًا سريعًا."},
     "common_symptoms": ["side pain", "fever", "painful urination", "chills", "nausea", "vomiting"],
-    "advice": {"en": ["Drink plenty of fluids and rest.", "See a doctor today: antibiotics are usually needed."],
-               "ar": ["اشرب الكثير من السوائل واسترح.", "راجع الطبيب اليوم: يلزم غالبًا مضاد حيوي."]},
-    "see_doctor_if": {"en": ["Fever with side pain and urinary symptoms (today).", "Vomiting so you cannot keep fluids or medicine down, or confusion (emergency)."],
-                      "ar": ["حمى مع ألم في الجنب وأعراض بولية (اليوم).", "قيء يمنع الاحتفاظ بالسوائل أو الدواء، أو تشوش (حالة طارئة)."]},
+    "advice": {"en": ["Drink plenty of fluids and rest.", "See a doctor today."],
+               "ar": ["اشرب الكثير من السوائل واسترح.", "راجع الطبيب اليوم."]},
+    "see_doctor_if": {"en": ["Fever with side pain and urinary symptoms (today).", "Vomiting so much you cannot keep fluids down, or confusion (emergency)."],
+                      "ar": ["حمى مع ألم في الجنب وأعراض بولية (اليوم).", "قيء شديد يمنع الاحتفاظ بالسوائل، أو تشوش (حالة طارئة)."]},
     "specialist": "general_practitioner", "urgency": "urgent"
   },
   "urethritis": {
@@ -153,8 +153,8 @@
     "name": {"en": "Urinary tract infection (UTI)", "ar": "التهاب المسالك البولية"},
     "about": {"en": "A bladder infection causing burning when peeing, needing to pee often and lower belly pain. Common, especially in women.", "ar": "عدوى في المثانة تسبب حرقة عند التبول وكثرة التبول وألمًا أسفل البطن. شائعة خاصة عند النساء."},
     "common_symptoms": ["painful urination", "frequent urination", "suprapubic pain", "unusual color or odor to urine", "blood in urine"],
-    "advice": {"en": ["Drink plenty of water.", "Pharmacy pain relief can ease discomfort."],
-               "ar": ["اشرب الكثير من الماء.", "مسكنات الصيدلية تخفف الانزعاج."]},
+    "advice": {"en": ["Drink plenty of water.", "Do not hold in urine; empty your bladder fully."],
+               "ar": ["اشرب الكثير من الماء.", "لا تحبس البول وأفرغ المثانة بالكامل."]},
     "see_doctor_if": {"en": ["Symptoms do not improve in 2 days, you are a man, pregnant, or it keeps returning.", "Fever, back or side pain, or vomiting (urgent: possible kidney infection)."],
                       "ar": ["لم تتحسن الأعراض خلال يومين، أو كنت رجلًا أو حاملًا، أو تكررت.", "حمى أو ألم في الظهر أو الجنب أو قيء (عاجل: احتمال التهاب الكلى)."]},
     "specialist": "general_practitioner", "urgency": "see_doctor"
@@ -173,10 +173,10 @@
     "name": {"en": "Vaginal thrush (yeast infection)", "ar": "الالتهاب الفطري المهبلي"},
     "about": {"en": "A common yeast infection causing itching, soreness and thick white discharge. Not sexually transmitted.", "ar": "عدوى فطرية شائعة تسبب حكة وألمًا وإفرازات بيضاء كثيفة. ليست منقولة جنسيًا."},
     "common_symptoms": ["vaginal itching", "vaginal discharge", "vulvar irritation", "vaginal redness", "pain during intercourse"],
-    "advice": {"en": ["Pharmacy antifungal treatment usually works.", "Wear cotton underwear; avoid perfumed washes."],
-               "ar": ["علاج الفطريات من الصيدلية ينجح عادة.", "ارتدي ملابس داخلية قطنية وتجنبي الغسولات المعطرة."]},
-    "see_doctor_if": {"en": ["It is your first time, you are pregnant, or it keeps coming back.", "Treatment does not work within a week."],
-                      "ar": ["كانت المرة الأولى، أو كنتِ حاملًا، أو تكرر.", "لم ينجح العلاج خلال أسبوع."]},
+    "advice": {"en": ["Avoid tight clothes and change out of wet clothes quickly.", "Wear cotton underwear; avoid perfumed washes."],
+               "ar": ["تجنبي الملابس الضيقة وغيّري الملابس المبللة بسرعة.", "ارتدي ملابس داخلية قطنية وتجنبي الغسولات المعطرة."]},
+    "see_doctor_if": {"en": ["It is your first time, you are pregnant, or it keeps coming back.", "It does not improve within a week."],
+                      "ar": ["كانت المرة الأولى، أو كنتِ حاملًا، أو تكرر.", "لم يتحسن خلال أسبوع."]},
     "specialist": "gynecologist", "urgency": "self_care"
   },
   "vaginitis": {

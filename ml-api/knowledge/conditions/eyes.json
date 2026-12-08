@@ -3,10 +3,10 @@
     "name": {"en": "Eye allergy (allergic conjunctivitis)", "ar": "حساسية العين"},
     "about": {"en": "Itchy, red, watery eyes caused by allergy, for example to pollen, dust or pets. Not contagious.", "ar": "حكة واحمرار ودموع في العينين بسبب الحساسية، مثلًا من حبوب اللقاح أو الغبار أو الحيوانات. غير معدية."},
     "common_symptoms": ["itchiness of eye", "eye redness", "lacrimation", "eyelid swelling", "sneezing"],
-    "advice": {"en": ["Avoid rubbing your eyes; use cool compresses.", "Pharmacy anti-allergy eye drops can help.", "Avoid the trigger when you can."],
-               "ar": ["تجنب فرك العينين واستخدم كمادات باردة.", "قطرات العين المضادة للحساسية من الصيدلية قد تساعد.", "تجنب المسبب قدر الإمكان."]},
-    "see_doctor_if": {"en": ["Your eye is painful or your vision changes.", "It does not improve with drops."],
-                      "ar": ["كانت عينك مؤلمة أو تغيرت رؤيتك.", "لم تتحسن بالقطرات."]},
+    "advice": {"en": ["Avoid rubbing your eyes; use cool compresses.", "Wash your face and rinse your eyes with clean water after being outside.", "Avoid the trigger when you can."],
+               "ar": ["تجنب فرك العينين واستخدم كمادات باردة.", "اغسل وجهك واشطف عينيك بماء نظيف بعد العودة من الخارج.", "تجنب المسبب قدر الإمكان."]},
+    "see_doctor_if": {"en": ["Your eye is painful or your vision changes.", "It does not improve within a week."],
+                      "ar": ["كانت عينك مؤلمة أو تغيرت رؤيتك.", "لم تتحسن خلال أسبوع."]},
     "specialist": "ophthalmologist", "urgency": "self_care"
   },
   "blepharitis": {
@@ -53,8 +53,8 @@
     "name": {"en": "Infection of the cornea (keratitis)", "ar": "التهاب القرنية"},
     "about": {"en": "Infection of the clear front of the eye, often linked to contact lenses. It can damage sight without quick treatment.", "ar": "عدوى في الجزء الشفاف الأمامي من العين، ترتبط غالبًا بالعدسات اللاصقة. قد تضر البصر إذا لم تُعالج بسرعة."},
     "common_symptoms": ["pain in eye", "eye redness", "diminished vision", "lacrimation", "foreign body sensation in eye"],
-    "advice": {"en": ["Remove contact lenses and do not wear them again until checked.", "Do not use old eye drops."],
-               "ar": ["انزع العدسات اللاصقة ولا ترتدِها حتى يتم الفحص.", "لا تستخدم قطرات عين قديمة."]},
+    "advice": {"en": ["Remove contact lenses and do not wear them again until checked.", "Do not put anything in the eye until it is checked."],
+               "ar": ["انزع العدسات اللاصقة ولا ترتدِها حتى يتم الفحص.", "لا تضع أي شيء في العين حتى يتم فحصها."]},
     "see_doctor_if": {"en": ["Eye pain with redness and blurred vision: see an eye doctor today."],
                       "ar": ["ألم في العين مع احمرار وتشوش الرؤية: راجع طبيب العيون اليوم."]},
     "specialist": "ophthalmologist", "urgency": "urgent"
@@ -63,10 +63,10 @@
     "name": {"en": "Dry eye", "ar": "جفاف العين"},
     "about": {"en": "The eyes do not make enough good-quality tears, so they feel dry, gritty or burning. Common with screens and age.", "ar": "لا تنتج العينان دموعًا كافية أو جيدة، فتشعر بالجفاف أو الرمل أو الحرقة. شائع مع الشاشات والتقدم في العمر."},
     "common_symptoms": ["eye burns or stings", "foreign body sensation in eye", "eye redness", "diminished vision"],
-    "advice": {"en": ["Use lubricating eye drops (artificial tears).", "Take screen breaks and blink often.", "Avoid smoke and direct air from fans."],
-               "ar": ["استخدم قطرات مرطبة للعين (دموع صناعية).", "خذ استراحات من الشاشات وارمش كثيرًا.", "تجنب الدخان وهواء المراوح المباشر."]},
-    "see_doctor_if": {"en": ["Symptoms do not improve with drops.", "Your eyes are painful or your vision gets worse."],
-                      "ar": ["لم تتحسن الأعراض بالقطرات.", "كانت عيناك مؤلمتين أو ساءت رؤيتك."]},
+    "advice": {"en": ["Use a humidifier and keep your eyes away from direct heat.", "Take screen breaks and blink often.", "Avoid smoke and direct air from fans."],
+               "ar": ["استخدم جهاز ترطيب الهواء وأبعد عينيك عن مصادر الحرارة المباشرة.", "خذ استراحات من الشاشات وارمش كثيرًا.", "تجنب الدخان وهواء المراوح المباشر."]},
+    "see_doctor_if": {"en": ["Symptoms do not improve after a few weeks.", "Your eyes are painful or your vision gets worse."],
+                      "ar": ["لم تتحسن الأعراض بعد بضعة أسابيع.", "كانت عيناك مؤلمتين أو ساءت رؤيتك."]},
     "specialist": "ophthalmologist", "urgency": "self_care"
   },
   "glaucoma": {
