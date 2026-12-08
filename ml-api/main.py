@@ -1,6 +1,8 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from disease_info import DISEASE_INFO
+from disease_info_ar import DISEASE_INFO_AR, DISEASE_NAMES_AR, SEVERITY_AR, SYMPTOMS_AR
+from typing import Literal
 import joblib
 import numpy as np
 
@@ -15,6 +17,7 @@ label_encoder = joblib.load("label_encoder.pkl")
 # Input format
 class SymptomsInput(BaseModel):
     symptoms: list[str]
+    lang: Literal["en", "ar"] = "en"
 
 # Home route
 @app.get("/")
@@ -48,7 +51,8 @@ def predict(data: SymptomsInput):
 
     for symptom in data.symptoms:
 
-        symptom = symptom.lower().strip()
+        # Accept "Skin Rash" as well as "skin_rash"
+        symptom = "_".join(symptom.lower().split())
 
         if symptom in symptom_index:
            input_vector[symptom_index[symptom]] = 1
@@ -90,7 +94,8 @@ def predict(data: SymptomsInput):
             }
         )
 
-        predictions.append({
+        item = {
+            "disease_key": disease,
             "disease": disease,
             "confidence": confidence,
             "description": info["description"],
@@ -98,12 +103,22 @@ def predict(data: SymptomsInput):
             "precautions": info["precautions"],
             "doctor": info["doctor"],
             "severity": info["severity"]
-        })
+        }
+
+        if data.lang == "ar":
+            ar = DISEASE_INFO_AR.get(disease.lower(), {})
+            item.update(ar)
+            item["disease"] = DISEASE_NAMES_AR.get(disease.lower(), disease)
+            item["severity"] = SEVERITY_AR.get(info["severity"], info["severity"])
+
+        predictions.append(item)
+
+    if data.lang == "ar":
+        valid_symptoms = [SYMPTOMS_AR.get(s, s) for s in valid_symptoms]
 
     return {
-        
-    "valid_symptoms": valid_symptoms,
-    "invalid_symptoms": invalid_symptoms,
-    "predictions": predictions
-}
+        "valid_symptoms": valid_symptoms,
+        "invalid_symptoms": invalid_symptoms,
+        "predictions": predictions
+    }
     
