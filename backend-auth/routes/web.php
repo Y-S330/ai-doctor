@@ -19,7 +19,7 @@ Route::get('/email/verify', function () {
     }
 
     // 🔥 نجيب اليوزر من التوكن
-    $user = User::whereRaw('sha1(email) = ?', [$token])->first();
+    $user = User::all()->first(fn ($u) => hash_equals(sha1($u->email), (string) $token)); // DB-agnostic (SQLite has no sha1); replaced in Step 2
 
     // ❌ توكن غلط
     if (!$user) {

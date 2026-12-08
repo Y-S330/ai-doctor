@@ -33,7 +33,7 @@ Route::get('/verify', function (Request $request) {
     }
 
     // 🔥 نجيب اليوزر عن طريق sha1(email)
-    $user = User::whereRaw('sha1(email) = ?', [$token])->first();
+    $user = User::all()->first(fn ($u) => hash_equals(sha1($u->email), (string) $token)); // DB-agnostic (SQLite has no sha1); replaced in Step 2
 
     if (!$user) {
         return response()->json([
