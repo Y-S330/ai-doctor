@@ -113,8 +113,11 @@ def predict(data: SymptomsInput):
 
         predictions.append(item)
 
+    # Readable names for display ("skin_rash" -> "skin rash" / "طفح جلدي")
     if data.lang == "ar":
         valid_symptoms = [SYMPTOMS_AR.get(s, s) for s in valid_symptoms]
+    else:
+        valid_symptoms = [" ".join(p for p in s.split("_") if p) for s in valid_symptoms]
 
     return {
         "valid_symptoms": valid_symptoms,

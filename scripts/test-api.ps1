@@ -37,8 +37,10 @@ function Call($method, $path, $body = $null, $token = $null) {
 # Decode the quoted-printable mail log and return the last link that matches a pattern
 function Last-Link($pattern) {
     $raw = Get-Content $log -Raw -Encoding UTF8
+    # Some messages are quoted-printable (soft line breaks, '=' as =3D), some are not.
+    # Only undo those two: a blanket =XX decode would corrupt plain 'token=11ab..'.
     $raw = $raw -replace "=\r?\n", ''
-    $raw = [regex]::Replace($raw, '=([0-9A-F]{2})', { param($m) [char][Convert]::ToInt32($m.Groups[1].Value, 16) })
+    $raw = $raw -replace '=3D', '='
     $raw = $raw -replace '&amp;', '&'
     return ([regex]::Matches($raw, $pattern) | Select-Object -Last 1).Value
 }

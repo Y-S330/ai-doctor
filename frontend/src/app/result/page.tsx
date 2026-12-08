@@ -1,11 +1,8 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import { useEffect, useState } from "react";
-import { useRef } from "react";
 export default function ResultPage() {
   const { t, i18n } = useTranslation();
-  console.log("Language =", i18n.language);
   const router = useRouter();
   const stored =
     typeof window !== "undefined"
@@ -13,7 +10,6 @@ export default function ResultPage() {
       : null;
 
   const data = stored ? JSON.parse(stored) : null;
-  console.log(data);
 
   const allPredictions = data?.prediction?.predictions || [];
   const prediction = allPredictions[0];
@@ -33,57 +29,10 @@ export default function ResultPage() {
 
   const doctor = prediction?.doctor || "";
 
-  const [translatedDescription, setTranslatedDescription] =
-    useState(description);
-
-  const [translatedPrecautions, setTranslatedPrecautions] = useState<string[]>(
-    [],
-  );
-
-  const translatedOnce = useRef(false);
-
-  useEffect(() => {
-    if (i18n.language !== "ar") {
-      translatedOnce.current = false;
-      setTranslatedDescription(description);
-      setTranslatedPrecautions(precautions);
-      return;
-    }
-
-    if (translatedOnce.current) return;
-
-    translatedOnce.current = true;
-
-    const translateText = async (text: string) => {
-      const res = await fetch("/api/translate", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          text,
-          target: "ar",
-        }),
-      });
-
-      const result = await res.json();
-
-      return result.translated || text;
-    };
-
-    const run = async () => {
-      const desc = await translateText(description);
-
-      const translated = await Promise.all(
-        precautions.map((p: string) => translateText(p)),
-      );
-
-      setTranslatedDescription(desc);
-      setTranslatedPrecautions(translated);
-    };
-
-    run();
-  }, [i18n.language]);
+  // The API already returns the text in the chosen language (ml-api has built-in Arabic),
+  // so no extra translation calls are needed here.
+  const translatedDescription = description;
+  const translatedPrecautions: string[] = precautions;
 
   const changeLang = async (lang: "en" | "ar") => {
     await i18n.changeLanguage(lang);

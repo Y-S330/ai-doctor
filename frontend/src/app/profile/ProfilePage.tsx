@@ -123,10 +123,14 @@ export default function ProfilePage() {
 
     if (!confirmDelete) return;
 
+    const password = prompt("Enter your password to confirm:");
+    if (!password) return;
+
     try {
       const res = await fetch(`${BASE_URL}/api/user`, {
         method: "DELETE",
-        headers: authHeaders(),
+        headers: authHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify({ password }),
       });
 
       if (!res.ok && res.status !== 401) {

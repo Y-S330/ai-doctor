@@ -5,29 +5,47 @@ Every move is listed in `../MOVE_LOG.csv` (old path -> new path). Nothing was de
 
 ## Parts
 
-| Folder | What it is | Run |
+| Folder | What it is | Port |
 |---|---|---|
-| `frontend/` | Next.js 16 web app (newest version: FIXED_4, with `src/lib/auth.ts`) | `npm run dev` (set URLs in `.env.local`) |
-| `backend-auth/` | Laravel: register / login / reset password / profile (Sanctum tokens, MySQL `medical_chat`) | `php artisan migrate` then `php artisan serve` |
-| `backend-chat/` | Laravel: chats + messages, calls the ML API, translates to Arabic (SQLite) | `php artisan serve --port 8001` |
-| `ml-api/` | FastAPI: `/symptoms`, `/diseases`, `/predict` (Random Forest, 44 symptoms, 10 diseases) | `python -m uvicorn main:app --reload` |
-| `ml-model/` | RF training notebook, model files, Streamlit test app | `streamlit run app.py` |
-| `datasets/` | Original Kaggle datasets | — |
+| `frontend/` | Next.js 16 web app | 3000 |
+| `backend/` | Laravel 12 API: accounts (register, signed email verification, login, password reset, profile) **and** chats/predictions. Sanctum tokens, SQLite for local dev | 8000 |
+| `ml-api/` | FastAPI: `/symptoms`, `/diseases`, `/predict` (Random Forest, 44 symptoms, 10 diseases; built-in Arabic with `lang: "ar"`) | 8002 |
+| `ml-model/` | RF training notebook, model files, Streamlit test app | — |
+| `datasets/` | Original Kaggle datasets (the 182 MB augmented CSV is not in git) | — |
 | `docs/` | Final documentation (4 July), presentations, demo video | — |
+| `scripts/` | `test-api.ps1`: 28-check end-to-end API test | — |
 
-Flow: frontend -> backend-auth (accounts) and frontend -> backend-chat -> ml-api (predictions).
+Flow: frontend -> backend -> ml-api.
 
-## Status (checked 8 Dec 2026)
-- ml-api: runs and predicts correctly.
-- frontend: TypeScript check passes (0 errors).
-- backend-auth / backend-chat: code reviewed, not run (no PHP in the test environment).
+## Run locally (Windows)
 
-## Known issues to fix
-- 🔴 `backend-chat/app/Http/Controllers/ChatController.php`: ML API ngrok URL is hard-coded; move it to `.env`.
-- 🔴 `frontend/src/app/profile/ProfilePage.tsx`: loads `GET /api/profile`, which doesn't exist; backend has `GET /api/user`.
-- 🔴 `ml-api/`: no `requirements.txt`; model was saved with scikit-learn 1.8.0, so pin that version.
-- 🔴 `.env` files in both Laravel apps hold real secrets: never commit them.
-- 🟡 Model confidence is low on some clear cases (e.g. fungal infection at 43%).
-- 🟡 Chats are saved as `user_id = 1` instead of the logged-in user.
-- 🟡 Email verification token is `sha1(email)`, which is guessable.
-- 🟡 Verify-email page doesn't appear to call the backend; to check.
+Needs PHP 8.2+ (with curl, fileinfo, mbstring, openssl, pdo_sqlite, zip, intl and a CA bundle), Composer, Node 20+, Python 3.11+.
+
+```powershell
+# 1. ML API
+cd ml-api; python -m venv venv; .\venv\Scripts\pip install -r requirements.txt
+.\venv\Scripts\python -m uvicorn main:app --port 8002
+
+# 2. Backend (first time: copy .env.example to .env, then key:generate)
+cd backend; composer install; php artisan key:generate; php artisan migrate
+php artisan serve --port 8000
+
+# 3. Frontend (first time: copy .env.example to .env.local)
+cd frontend; npm install; npm run dev
+```
+
+Tests (backend started with `MAIL_MAILER=log` so emails land in `backend/storage/logs/laravel.log`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\test-api.ps1
+```
+
+## Status (8 Dec 2026)
+- Step 0–2 of the fix plan done: one backend, chats belong to the logged-in user, signed email verification,
+  secure password reset tokens, rate limits, Arabic results without online translation, `.env.example` files.
+- Tested end to end: API test script (28/28) and in the browser (register → verify → login → analyze EN/AR → profile → logout).
+
+## Still to do
+- 🟡 Model confidence is low on some cases (fungal infection: 43% with 3 matching symptoms, 24% with 2). Step 3.
+- 🟡 `start-all.bat` to start every service. Step 3.
+- 🟡 Deploy as a public website (last step).

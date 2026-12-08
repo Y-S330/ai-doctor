@@ -11,7 +11,6 @@ import {
   FaEyeSlash,
 } from "react-icons/fa";
 import { useRouter } from "next/navigation";
-import { setToken, extractToken } from "@/lib/auth";
 
 type Inputs = {
   fullName: string;
@@ -63,13 +62,8 @@ const RegisterPage: React.FC = () => {
       const result = await res.json();
 
       if (res.ok) {
-        const token = extractToken(result);
-        if (!token) {
-          alert("Account created but no token was returned by the server.");
-          return;
-        }
-        setToken(token);
-        router.push("/profile");
+        // The account must be verified by email before the first login.
+        router.push(`/verify-email?email=${encodeURIComponent(data.email)}`);
       } else {
         alert(
           result.errors

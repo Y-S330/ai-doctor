@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { symptomsAR } from "../translations";
+import { authHeaders, clearAuth, getToken } from "@/lib/auth";
 export const symptomMap: Record<string, string> = {
   Headache: "headache",
   Migraine: "headache",
@@ -60,6 +61,10 @@ export const symptomMap: Record<string, string> = {
   "Family History": "family_history",
 };
 
+// Module-level so it survives React's dev-mode double mounting:
+// one click on "Analyze" = one saved analysis.
+let activeRun: string | null = null;
+
 export default function AnalyzingPage() {
   const router = useRouter();
   const { t, i18n } = useTranslation();
@@ -79,21 +84,26 @@ export default function AnalyzingPage() {
   useEffect(() => {
     if (hasRun.current) return;
     hasRun.current = true;
+    const runKey = `${searchParams.toString()}|${i18n.language}`;
+    if (activeRun === runKey) return;
+    activeRun = runKey;
     const analyze = async () => {
+      // Chats are saved to the logged-in user's account, so a login is required.
+      if (!getToken()) {
+        router.replace("/login");
+        return;
+      }
+      const API = process.env.NEXT_PUBLIC_API_URL;
+      const config = { headers: authHeaders() };
+
       try {
-        const createChat = await axios.post(
-          `${process.env.NEXT_PUBLIC_CHAT_API_URL}/api/chat/create`,
-          {
-            user_id: 1,
-          },
-        );
+        const createChat = await axios.post(`${API}/api/chat/create`, {}, config);
 
         const chatId = createChat.data.chat.id;
         localStorage.setItem("chatId", chatId.toString());
 
-        console.log("Language =", i18n.language);
         const sendMessage = await axios.post(
-          `${process.env.NEXT_PUBLIC_CHAT_API_URL}/api/chat/send`,
+          `${API}/api/chat/send`,
           {
             chat_id: chatId,
             message: symptoms
@@ -104,8 +114,8 @@ export default function AnalyzingPage() {
               .join(", "),
             lang: i18n.language.toLowerCase().slice(0, 2),
           },
+          config,
         );
-        console.log("Prediction sent");
 
         localStorage.setItem(
           "analysisResult",
@@ -122,8 +132,11 @@ export default function AnalyzingPage() {
       } catch (error) {
         console.error("Analysis Error:", error);
 
-        if (axios.isAxiosError(error)) {
-          console.log(error.response?.data);
+        // Expired or invalid login: sign in again
+        if (axios.isAxiosError(error) && error.response?.status === 401) {
+          clearAuth();
+          router.replace("/login");
+          return;
         }
 
         alert(
@@ -142,7 +155,9 @@ export default function AnalyzingPage() {
       setProgress((prev) => (prev < 95 ? prev + 1 : prev));
     }, 40);
 
-    analyze();
+    analyze().finally(() => {
+      activeRun = null;
+    });
 
     return () => {
       clearInterval(stepsTimer);

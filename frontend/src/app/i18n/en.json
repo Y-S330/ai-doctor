@@ -19,6 +19,8 @@
   "mainDepartment": "Main Department",
   "medicalWarning": "⚠️ This is a guideline only, based on current expectations, and not a final medical referral.",
 
+  "topPredictions": "Top Possible Conditions",
+
   "basedOnSymptoms": "Based on the entered symptoms, this is the most probable result from the model.",
   "analysisSummary": "Based on your symptoms, we've identified possible conditions. Please review the results below and follow the recommendations.",
   "disclaimerText": "This AI-powered analysis is for informational purposes only and should not replace professional medical advice, diagnosis, or treatment. Always consult with a qualified healthcare provider regarding any medical concerns.",

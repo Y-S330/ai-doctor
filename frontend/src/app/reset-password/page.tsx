@@ -8,6 +8,7 @@ import { useEffect } from "react";
 export default function ResetPasswordPage() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
+  const email = searchParams.get("email");
 
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -47,9 +48,11 @@ export default function ResetPasswordPage() {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            Accept: "application/json",
           },
           body: JSON.stringify({
             token,
+            email,
             password,
             password_confirmation: confirm,
           }),

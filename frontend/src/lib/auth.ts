@@ -39,7 +39,9 @@ export function extractToken(data: unknown): string | null {
 }
 
 /** Authorization header for authenticated requests. */
-export function authHeaders(extra: Record<string, string> = {}): HeadersInit {
+export function authHeaders(
+  extra: Record<string, string> = {},
+): Record<string, string> {
   const token = getToken();
   return {
     Accept: "application/json",
