@@ -1,0 +1,98 @@
+# AI Doctor — Improvement Plan (beginner → intermediate)
+
+**Goal:** a symptom checker people actually use before things get serious: "Should I see a doctor, which kind, and how soon?"
+It is an **assistant, not a replacement**. Every result says so, and uncertain results say "we're not sure, see a doctor".
+
+**Rules while doing this:** work in batches; test + commit after each batch; never remove files
+(unused things move to `../extra/<label>`; removal only at the very end, with your OK); deployment is last.
+
+---
+
+## Where we start (honest baseline)
+- Model: Random Forest, **10 diseases, 44 symptoms**, trained on `dataset.csv`, where **4,616 of 4,920 rows are duplicates** (~300 real rows).
+- Confidence is low and not calibrated (24% for a clear fungal infection).
+- Symptom list is hard-coded in the frontend; results show one disease; no history; no urgency advice.
+
+## The "slight edge" over ChatGPT / Google
+Not "smarter AI", but a better **tool** for this one job:
+1. **Asks the right follow-up question** ("Do you also have fever?"), picked by the model to separate the top candidates, the way a doctor narrows things down.
+2. **Urgency triage + red flags**: rules that show "Go to emergency now" for dangerous combinations (e.g. chest pain + shortness of breath), whatever the model says.
+3. **Calibrated, honest confidence**: when the percentage says 70%, it really is right about 70% of the time, and low confidence shows a clear "uncertain" message.
+4. **Explains why**: which of your symptoms pointed to each condition.
+5. **Bilingual (EN/AR, right-to-left)**, fast, private, no chat needed, **history** of past checks, and a **printable summary to take to the doctor**.
+
+---
+
+## Phase A: Data and model (ML) — the core
+| # | Step | Done when |
+|---|---|---|
+| A1 | **Curate** the 773-disease dataset: keep conditions a symptom checker should cover; leave out injuries, poisonings, pregnancy complications, substance abuse, and ultra-rare or vague labels; merge near-duplicates; require enough examples. Target **~100–150 common conditions**. Remove duplicates **before** splitting into train/validation/test (no leakage). | curated list + data card |
+| A2 | **Benchmark** on the same split: Bernoulli Naive Bayes, Logistic Regression, Random Forest, Gradient Boosting, small neural net (MLP). Metrics: top-1 / top-3 / top-5 accuracy, macro-F1, log-loss, calibration error. Old model as "before". | `ml-model/reports/` with tables + charts |
+| A3 | **Pick the winner** (accuracy *and* calibration *and* speed); calibrate probabilities; choose the "uncertain" threshold on the validation set; final score on the untouched test set. | model card with honest numbers |
+| A4 | **Training pipeline as a script** (`train.py`), reproducible (fixed seed, pinned versions), plus the notebook for the presentation. | one command retrains everything |
+
+## Phase B: Medical knowledge layer (EN + AR)
+| # | Step |
+|---|---|
+| B1 | Per condition: name, short description, common symptoms, self-care tips, "see a doctor if…", **specialist**, **urgency level** (self-care / see a doctor soon / urgent / emergency), all in English and Arabic. Descriptions based on public NIH/MedlinePlus material (MedQuAD, already in `datasets/`). |
+| B2 | Symptom catalogue: every symptom gets EN/AR names, a body-system category, and synonyms (for search and "describe in your own words"). |
+| B3 | Red-flag rules (emergency combinations), reviewed against public triage guidance. |
+| B4 | Automatic checks: every condition and symptom has both languages and all fields; no missing text. |
+
+## Phase C: ML API (FastAPI)
+| # | Step |
+|---|---|
+| C1 | `/predict` → top-5 with calibrated %, confidence band (high / medium / low), urgency, red flags, "why" symptoms, disclaimer text, model version. |
+| C2 | `/next-question` → best follow-up symptom to ask. `/symptoms` → categories + bilingual names + synonyms. |
+| C3 | Free-text input (EN/AR) → matched symptoms (synonyms + fuzzy matching), shown to the user for confirmation. |
+| C4 | Input validation, clear errors, health endpoint, `pytest` tests. |
+
+## Phase D: Backend (Laravel)
+| # | Step |
+|---|---|
+| D1 | Save each check as structured data (symptoms, results, language, model version). History endpoints: list, view, delete one, delete all. |
+| D2 | Clean code: form-request validation, consistent JSON errors, API resources; PHPUnit feature tests (auth, ownership, history). |
+| D3 | Keep everything configurable by `.env` (ready for hosting later). |
+
+## Phase E: Frontend / UI (Next.js)
+| # | Step |
+|---|---|
+| E1 | New symptom picker for all symptoms: search in EN/AR (with synonyms), body-area categories, selected chips. The hard-coded list goes. |
+| E2 | New results page: urgency banner, red-flag emergency banner, top conditions with confidence bands in plain words, "why", specialist, self-care, follow-up questions that refine the result, disclaimer. |
+| E3 | History page + printable/PDF summary for the doctor. |
+| E4 | Full EN/AR + RTL check of every page, mobile layout, loading/error states, accessibility basics, no debug logs. Profile stats show real numbers. |
+
+## Phase F: Safety wording (everywhere, EN + AR)
+- Fixed disclaimer: "AI Doctor is an assistant, not a doctor. It can be wrong. Always confirm with a healthcare professional."
+- Low-confidence fallback: "We couldn't match your symptoms confidently. Please see a general practitioner."
+- Emergency: "If symptoms are severe or getting worse, call your local emergency number now."
+- Words like "diagnosis" are replaced by "possible conditions".
+
+## Phase G: Quality and tooling
+- `start-all.bat` (starts everything), README, all tests runnable with one command.
+- Evaluation report + charts for the graduation presentation (before vs after).
+- Unused files moved to `../extra/unused-YYYY-MM-DD/` with a note of where each came from.
+
+## Phase H: Deploy as a public website (last)
+
+---
+
+## Order and why
+A → B → C → D → E, with F and G running alongside. B needs A's final disease list; C needs A's model and B's content;
+D and E need C's response format. Each batch: build → test → commit → short report.
+
+## Batches
+1. Move unused files; A1 + A2 (curate data, benchmark models). **Report numbers before choosing.**
+2. A3 + A4 (final model, pipeline, model card).
+3. B (knowledge layer, EN/AR).
+4. C (new ML API + tests).
+5. D (backend history + tests).
+6. E1–E2 (symptom picker, results page).
+7. E3–E4 + F (history, PDF, polish, safety wording).
+8. G (scripts, report, README). Then H.
+
+## Risks, handled up front
+- **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.
+- **Medical text quality**: plain, conservative wording from public NIH sources; nothing prescribes medication.
+- **More classes = lower top-1 accuracy**: expected; top-3 and calibration matter more for a "should I see a doctor" tool.
+- **Breaking what works**: the current model stays until the new one beats it on the same test; the API test script runs every batch.
