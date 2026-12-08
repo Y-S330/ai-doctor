@@ -32,7 +32,7 @@ export default function ForgotPasswordPage() {
       } else {
         alert(data.message || "Something went wrong");
       }
-    } catch (error) {
+    } catch {
       alert("Network error");
     }
 

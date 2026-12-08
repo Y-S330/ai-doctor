@@ -28,7 +28,7 @@ Not "smarter AI", but a better **tool** for this one job:
 |---|---|---|
 | A1 | **Curate** the 773-disease dataset: keep conditions a symptom checker should cover; leave out injuries, poisonings, pregnancy complications, substance abuse, and ultra-rare or vague labels; merge near-duplicates; require enough examples. Target **~100–150 common conditions**. Remove duplicates **before** splitting into train/validation/test (no leakage). | curated list + data card |
 | A2 | **Benchmark** on the same split: Bernoulli Naive Bayes, Logistic Regression, Random Forest, Gradient Boosting, small neural net (MLP). Metrics: top-1 / top-3 / top-5 accuracy, macro-F1, log-loss, calibration error. Old model as "before". | `ml-model/reports/` with tables + charts |
-| A3 | **Pick the winner** (accuracy *and* calibration *and* speed); calibrate probabilities; choose the "uncertain" threshold on the validation set; final score on the untouched test set. | model card with honest numbers |
+| A3 | **Pick the winner** (accuracy *and* calibration *and* speed); calibrate probabilities; choose the "uncertain" threshold on the validation set; final score on the untouched test set. Plus a **real-world sanity check**: ~30 hand-written textbook cases (e.g. "burning when peeing + frequent urination" → UTI) scored separately, because the dataset is generated, not from real patients. | model card with honest numbers |
 | A4 | **Training pipeline as a script** (`train.py`), reproducible (fixed seed, pinned versions), plus the notebook for the presentation. | one command retrains everything |
 
 ## Phase B: Medical knowledge layer (EN + AR)
@@ -53,6 +53,7 @@ Not "smarter AI", but a better **tool** for this one job:
 | D1 | Save each check as structured data (symptoms, results, language, model version). History endpoints: list, view, delete one, delete all. |
 | D2 | Clean code: form-request validation, consistent JSON errors, API resources; PHPUnit feature tests (auth, ownership, history). |
 | D3 | Keep everything configurable by `.env` (ready for hosting later). |
+| D4 | Delete old test users from the dev database (the API test now cleans up after itself). |
 
 ## Phase E: Frontend / UI (Next.js)
 | # | Step |
@@ -67,6 +68,7 @@ Not "smarter AI", but a better **tool** for this one job:
 - Low-confidence fallback: "We couldn't match your symptoms confidently. Please see a general practitioner."
 - Emergency: "If symptoms are severe or getting worse, call your local emergency number now."
 - Words like "diagnosis" are replaced by "possible conditions".
+- Remove unproven marketing claims on the landing page (e.g. "95% Accuracy", "30 Seconds"); show the real, measured numbers instead.
 
 ## Phase G: Quality and tooling
 - `start-all.bat` (starts everything), README, all tests runnable with one command.
@@ -74,6 +76,10 @@ Not "smarter AI", but a better **tool** for this one job:
 - Unused files moved to `../extra/unused-YYYY-MM-DD/` with a note of where each came from.
 
 ## Phase H: Deploy as a public website (last)
+- Only the frontend and the Laravel API are public; the ML API stays private (reachable only from the backend).
+- Production `.env`: `APP_DEBUG=false`, real `APP_URL`/`FRONTEND_URL`, HTTPS, trusted proxies set for the host.
+- A real database (MySQL/Postgres) instead of SQLite if the host needs it; mail through the host's SMTP.
+- Large tracked media (the 27 MB video) → Git LFS or left out of the repo before pushing to GitHub.
 
 ---
 
@@ -90,6 +96,14 @@ D and E need C's response format. Each batch: build → test → commit → shor
 6. E1–E2 (symptom picker, results page).
 7. E3–E4 + F (history, PDF, polish, safety wording).
 8. G (scripts, report, README). Then H.
+
+## Review (before Batch 2) — what was checked and fixed
+- **Security updates**: Laravel 12.76 (`composer audit` clean: fixed a critical Sanctum token bypass and signed-URL expiry bugs); Next.js 16.5.1 + `npm audit fix` (only unused `nodemailer` left, removed in the final cleanup).
+- **Backend**: login tokens now expire (7 days, `SANCTUM_EXPIRATION`); login checks the password directly instead of starting a web session; a mail-server failure no longer returns 500 after the account is created (logged, user can resend); `/api/test-ai` is rate-limited.
+- **ML API**: request size is bounded (≤ 50 symptoms, ≤ 100 characters each).
+- **Frontend**: 0 lint errors (was 4): no setState inside effects, no ref reads during render, router navigation instead of `window.location`, no debug `console.log`, alt text on images; browser console clean (no hydration errors).
+- **ML pipeline**: shared `common.py` (paths + metrics, no duplicate code); the duplicated `regurgitation` column is merged (245 symptoms); HGB benchmark uses the stable learning rate.
+- **Tests**: API test grew to 30 checks (deleting an account also deletes its chats; test users are removed).
 
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.

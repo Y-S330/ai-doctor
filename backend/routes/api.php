@@ -31,4 +31,4 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/chat/{id}/messages', [ChatController::class, 'getMessages']);
 });
 
-Route::get('/test-ai', [ChatController::class, 'testAiConnection']);
+Route::get('/test-ai', [ChatController::class, 'testAiConnection'])->middleware('throttle:auth');

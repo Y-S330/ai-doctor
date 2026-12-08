@@ -1,8 +1,8 @@
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from disease_info import DISEASE_INFO
 from disease_info_ar import DISEASE_INFO_AR, DISEASE_NAMES_AR, SEVERITY_AR, SYMPTOMS_AR
-from typing import Literal
+from typing import Annotated, Literal
 import joblib
 import numpy as np
 
@@ -16,7 +16,8 @@ label_encoder = joblib.load("label_encoder.pkl")
 
 # Input format
 class SymptomsInput(BaseModel):
-    symptoms: list[str]
+    # Bounded input: at most 50 symptoms of up to 100 characters each
+    symptoms: list[Annotated[str, Field(max_length=100)]] = Field(max_length=50)
     lang: Literal["en", "ar"] = "en"
 
 # Home route

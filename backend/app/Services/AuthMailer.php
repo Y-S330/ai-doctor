@@ -19,7 +19,7 @@ class AuthMailer
     }
 
     /** Signed, expiring link (Laravel signed URLs) instead of a guessable token. */
-    public function sendVerification(User $user): void
+    public function sendVerification(User $user): bool
     {
         $apiUrl = URL::temporarySignedRoute(
             'verification.verify',
@@ -29,14 +29,12 @@ class AuthMailer
 
         $link = $this->frontendUrl() . '/verify-email?verify=' . urlencode($apiUrl);
 
-        Mail::html(
-            view('emails.verify', ['name' => $user->name, 'link' => $link])->render(),
-            fn ($m) => $m->to($user->email)->subject('Verify Your Email - Ai Doctor')
-        );
+        return $this->send($user, 'Verify Your Email - AI Doctor',
+            view('emails.verify', ['name' => $user->name, 'link' => $link])->render());
     }
 
     /** Uses Laravel's password broker: random token, stored hashed, expires (config/auth.php). */
-    public function sendPasswordReset(User $user): void
+    public function sendPasswordReset(User $user): bool
     {
         $token = Password::broker()->createToken($user);
 
@@ -45,9 +43,22 @@ class AuthMailer
             'email' => $user->email,
         ]);
 
-        Mail::html(
-            view('emails.reset', ['link' => $link])->render(),
-            fn ($m) => $m->to($user->email)->subject('Reset Your Password - Ai Doctor')
-        );
+        return $this->send($user, 'Reset Your Password - AI Doctor',
+            view('emails.reset', ['link' => $link])->render());
+    }
+
+    /**
+     * A mail server failure must not turn into a 500 after the user was already
+     * created. Log it and let the caller decide; the user can ask for a resend.
+     */
+    private function send(User $user, string $subject, string $html): bool
+    {
+        try {
+            Mail::html($html, fn ($m) => $m->to($user->email)->subject($subject));
+            return true;
+        } catch (\Throwable $e) {
+            report($e);
+            return false;
+        }
     }
 }

@@ -6,7 +6,6 @@ use App\Models\User;
 use App\Services\AuthMailer;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
@@ -26,10 +25,13 @@ class AuthController extends Controller
         ]);
 
         $user = User::create($data);
-        $this->mailer->sendVerification($user);
+        $mailSent = $this->mailer->sendVerification($user);
 
         return response()->json([
-            'message' => 'User registered successfully. Please verify your email.',
+            'message' => $mailSent
+                ? 'User registered successfully. Please verify your email.'
+                : 'Account created, but the verification email could not be sent. Use "Resend" on the next page.',
+            'mail_sent' => $mailSent,
             'user' => $user,
         ], 201);
     }
@@ -41,11 +43,12 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        if (!Auth::attempt($request->only('email', 'password'))) {
+        // Token API: check the password directly instead of starting a web session.
+        $user = User::where('email', $request->input('email'))->first();
+
+        if (!$user || !Hash::check($request->input('password'), $user->password)) {
             return response()->json(['error' => 'Invalid credentials', 'message' => 'Invalid credentials'], 401);
         }
-
-        $user = Auth::user();
 
         if (!$user->hasVerifiedEmail()) {
             return response()->json(['error' => 'Email not verified', 'message' => 'Email not verified'], 403);

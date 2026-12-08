@@ -6,16 +6,14 @@ k randomly kept symptoms (k = 1..5). Also tests a blend of Naive Bayes + Logisti
 Validation only; the test split stays untouched until the final model is chosen.
 """
 import json
-from pathlib import Path
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import BernoulliNB
 
-ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "ml-model" / "data"
-REPORTS = ROOT / "ml-model" / "reports"
-rng = np.random.default_rng(42)
+from common import DATA, REPORTS, SEED, ece, top_k
+
+rng = np.random.default_rng(SEED)
 
 
 def keep_k(X, k):
@@ -26,18 +24,6 @@ def keep_k(X, k):
         if len(on):
             out[i, rng.choice(on, size=min(k, len(on)), replace=False)] = 1
     return out
-
-
-def topk(p, y, k):
-    top = np.argsort(p, axis=1)[:, -k:]
-    return float(np.mean([y[i] in top[i] for i in range(len(y))]))
-
-
-def ece(p, y, bins=15):
-    conf, ok = p.max(1), p.argmax(1) == y
-    e = np.linspace(0, 1, bins + 1)
-    return float(sum((m := (conf > lo) & (conf <= hi)).mean() * abs(ok[m].mean() - conf[m].mean())
-                     for lo, hi in zip(e[:-1], e[1:]) if ((conf > lo) & (conf <= hi)).any()))
 
 
 def main():
@@ -58,7 +44,7 @@ def main():
         for name, f in models.items():
             p = f(Xk)
             rows.append({"symptoms_given": "all" if k is None else k, "model": name,
-                         "top1": topk(p, y_va, 1), "top3": topk(p, y_va, 3), "top5": topk(p, y_va, 5),
+                         "top1": top_k(p, y_va, 1), "top3": top_k(p, y_va, 3), "top5": top_k(p, y_va, 5),
                          "ece": ece(p, y_va), "median_top1_conf": float(np.median(p.max(1)))})
             r = rows[-1]
             print(f"k={str(r['symptoms_given']):>3}  {name:20s} top1={r['top1']:.3f} top3={r['top3']:.3f} "

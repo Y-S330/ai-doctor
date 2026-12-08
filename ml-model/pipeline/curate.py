@@ -15,17 +15,15 @@ Rules:
 Output: ml-model/data/curated.npz (+ labels/symptoms json) and a data card in ml-model/reports/.
 """
 import json
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-ROOT = Path(__file__).resolve().parents[2]
+from common import DATA, REPORTS, ROOT, SEED
+
 SRC = ROOT / "datasets" / "Final_Augmented_dataset_Diseases_and_Symptoms.csv"
-OUT = ROOT / "ml-model" / "data"
-REPORTS = ROOT / "ml-model" / "reports"
-SEED = 42
+OUT = DATA
 
 # source label -> final label
 MERGE = {

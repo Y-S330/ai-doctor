@@ -47,7 +47,8 @@ return [
     |
     */
 
-    'expiration' => null,
+    // Tokens expire after this many minutes (default 7 days); the user logs in again.
+    'expiration' => (int) env('SANCTUM_EXPIRATION', 60 * 24 * 7),
 
     /*
     |--------------------------------------------------------------------------

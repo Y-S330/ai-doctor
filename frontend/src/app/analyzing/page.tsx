@@ -1,7 +1,7 @@
 "use client";
 
 import axios from "axios";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { symptomsAR } from "../translations";
@@ -72,9 +72,15 @@ export default function AnalyzingPage() {
 
   const searchParams = useSearchParams();
 
-  const symptoms = useRef(
-    JSON.parse(decodeURIComponent(searchParams.get("symptoms") || "[]")),
-  ).current;
+  const symptomsParam = searchParams.get("symptoms") || "[]";
+  const symptoms: string[] = useMemo(() => {
+    try {
+      const parsed = JSON.parse(decodeURIComponent(symptomsParam));
+      return Array.isArray(parsed) ? parsed.map(String) : [];
+    } catch {
+      return [];
+    }
+  }, [symptomsParam]);
 
   const [step, setStep] = useState(0);
 
@@ -163,6 +169,8 @@ export default function AnalyzingPage() {
       clearInterval(stepsTimer);
       clearInterval(progressTimer);
     };
+    // Runs once per visit on purpose; the activeRun guard handles dev double-mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

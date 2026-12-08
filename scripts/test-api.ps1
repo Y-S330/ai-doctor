@@ -127,5 +127,13 @@ Check 'delete with password (200)' ((Call DELETE '/api/user' @{ password = $pw }
 Check 'logout (200)' ((Call POST '/api/logout' $null $ta).code -eq 200)
 Check 'token dead after logout (401)' ((Call GET '/api/user' $null $ta).code -eq 401)
 
+# --- Deleting A also removes A's chats and messages (cascade), and cleans up test users ---
+$ta = (Call POST '/api/login' @{ email = $a; password = 'NewPass123!' }).json.token
+Check 'delete A with password (200)' ((Call DELETE '/api/user' @{ password = 'NewPass123!' } $ta).code -eq 200)
+$db = Join-Path $PSScriptRoot '..\backend\database\database.sqlite'
+$py = Join-Path $PSScriptRoot '..\ml-api\venv\Scripts\python.exe'
+$left = & $py -c "import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); print(c.execute('select (select count(*) from chats where id=?)+(select count(*) from messages where chat_id=?)',(int(sys.argv[2]),)*2).fetchone()[0])" $db $cid
+Check 'A''s chat + messages removed with account' ($left -eq '0') "rows left=$left"
+
 Write-Host ''
 if ($script:fail -eq 0) { Write-Host 'ALL PASSED' -ForegroundColor Green } else { Write-Host "$script:fail FAILED" -ForegroundColor Red; exit 1 }

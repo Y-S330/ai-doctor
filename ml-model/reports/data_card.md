@@ -3,8 +3,8 @@
 - Source rows: 246,945 (57,298 exact duplicates in the source)
 - Conditions kept: 154 source labels -> **144 conditions** after merging
 - Unique rows after de-duplication: **98,945**
-- Symptoms used: **246** (of 377)
-- Avg symptoms per row: 5.64
+- Symptoms used: **245** (of 377)
+- Avg symptoms per row: 5.63
 - Rows per condition: min 154, median 737, max 2150
 - Split (stratified, seed 42): train 69,261 / validation 14,842 / test 14,842
 

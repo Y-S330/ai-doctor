@@ -40,7 +40,6 @@ export default function ResultPage() {
     const symptoms = JSON.parse(
       localStorage.getItem("analysisSymptoms") || "[]",
     );
-    console.log("Changing to", lang);
 
     router.push(
       `/analyzing?symptoms=${encodeURIComponent(JSON.stringify(symptoms))}`,
@@ -79,7 +78,6 @@ export default function ResultPage() {
             <div className="flex items-center rounded-2xl border border-[#dbe4f0] bg-white p-1">
               <button
                 onClick={() => {
-                  console.log("EN button clicked");
                   changeLang("en");
                 }}
                 className={`flex items-center gap-2 rounded-xl px-5 py-2 shadow-sm ${
@@ -94,7 +92,6 @@ export default function ResultPage() {
 
               <button
                 onClick={() => {
-                  console.log("AR button clicked");
                   changeLang("ar");
                 }}
                 className={`flex items-center gap-2 rounded-xl px-5 py-2 ${

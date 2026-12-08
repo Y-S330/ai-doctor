@@ -72,7 +72,7 @@ export default function ResetPasswordPage() {
       } else {
         alert(data.message || "Error");
       }
-    } catch (err) {
+    } catch {
       alert("Network error");
     }
 

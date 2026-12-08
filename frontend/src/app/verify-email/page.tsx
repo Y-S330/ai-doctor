@@ -16,22 +16,20 @@ function VerifyEmailContent() {
   // Signed link from the email: <API>/api/email/verify/{id}/{hash}?expires=..&signature=..
   const verifyUrl = searchParams.get("verify");
 
-  const [status, setStatus] = useState<Status>(verifyUrl ? "verifying" : "waiting");
-  const [message, setMessage] = useState("");
+  // Only ever call our own API's verify endpoint
+  const badLink = !!verifyUrl && !verifyUrl.startsWith(`${API}/api/email/verify/`);
+
+  const [status, setStatus] = useState<Status>(
+    badLink ? "error" : verifyUrl ? "verifying" : "waiting",
+  );
+  const [message, setMessage] = useState(badLink ? "This verification link is not valid." : "");
   const [resendEmail, setResendEmail] = useState(email || "");
   const [resendNote, setResendNote] = useState("");
   const ran = useRef(false);
 
   useEffect(() => {
-    if (!verifyUrl || ran.current) return;
+    if (!verifyUrl || badLink || ran.current) return;
     ran.current = true;
-
-    // Only ever call our own API's verify endpoint
-    if (!verifyUrl.startsWith(`${API}/api/email/verify/`)) {
-      setStatus("error");
-      setMessage("This verification link is not valid.");
-      return;
-    }
 
     fetch(verifyUrl, { headers: { Accept: "application/json" } })
       .then(async (res) => {
@@ -50,7 +48,7 @@ function VerifyEmailContent() {
         setStatus("error");
         setMessage("Could not reach the server. Please try again.");
       });
-  }, [verifyUrl]);
+  }, [verifyUrl, badLink]);
 
   const resend = async () => {
     if (!resendEmail) return;

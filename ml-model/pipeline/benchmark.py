@@ -8,7 +8,6 @@ training time, prediction time per 1,000 rows, model size.
 import io
 import json
 import time
-from pathlib import Path
 
 import joblib
 import numpy as np
@@ -18,28 +17,7 @@ from sklearn.metrics import f1_score, log_loss
 from sklearn.naive_bayes import BernoulliNB
 from sklearn.neural_network import MLPClassifier
 
-ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "ml-model" / "data"
-REPORTS = ROOT / "ml-model" / "reports"
-SEED = 42
-
-
-def top_k(proba, y, k):
-    top = np.argsort(proba, axis=1)[:, -k:]
-    return float(np.mean([y[i] in top[i] for i in range(len(y))]))
-
-
-def ece(proba, y, bins=15):
-    conf = proba.max(axis=1)
-    correct = proba.argmax(axis=1) == y
-    edges = np.linspace(0, 1, bins + 1)
-    total = 0.0
-    for lo, hi in zip(edges[:-1], edges[1:]):
-        m = (conf > lo) & (conf <= hi)
-        if m.any():
-            total += m.mean() * abs(correct[m].mean() - conf[m].mean())
-    return float(total)
-
+from common import DATA, REPORTS, SEED, ece, top_k
 
 def size_mb(model):
     buf = io.BytesIO()
@@ -58,7 +36,7 @@ def main():
         "Random Forest": RandomForestClassifier(n_estimators=200, n_jobs=-1, random_state=SEED),
         "Neural net (MLP 256)": MLPClassifier(hidden_layer_sizes=(256,), early_stopping=True,
                                               max_iter=60, random_state=SEED),
-        "Gradient Boosting (HGB)": HistGradientBoostingClassifier(max_iter=60, learning_rate=0.15,
+        "Gradient Boosting (HGB)": HistGradientBoostingClassifier(max_iter=60, learning_rate=0.05,
                                                                    early_stopping=True, random_state=SEED),
     }
 

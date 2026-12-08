@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { useForm, SubmitHandler } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import {
   FaUser,
   FaEnvelope,
   FaLock,
-  FaCalendarAlt,
   FaEye,
   FaEyeSlash,
 } from "react-icons/fa";
@@ -82,7 +81,7 @@ const RegisterPage: React.FC = () => {
       {/* Logo and Title */}
       <div className="flex items-center mb-6 gap-4">
         <div>
-          <img src="/imges/logo.jpeg" className="w-14 h-14 object-cover" />
+          <img src="/imges/logo.jpeg" alt="AI Doctor logo" className="w-14 h-14 object-cover" />
         </div>
         <div>
           <h1 className="text-2xl font-bold">AI Doctor</h1>

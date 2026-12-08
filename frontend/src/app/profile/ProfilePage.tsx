@@ -56,7 +56,7 @@ export default function ProfilePage() {
           healthInsights: data.healthInsights || 0,
         });
       } catch (err) {
-        console.log(err);
+        console.error(err);
       }
     };
 
@@ -105,11 +105,11 @@ export default function ProfilePage() {
         method: "POST",
         headers: authHeaders(),
       });
-    } catch (err) {
-      console.log(err);
+    } catch {
+      // Token is cleared locally either way
     } finally {
       clearAuth();
-      window.location.href = "/login";
+      router.replace("/login");
     }
   };
 
@@ -141,9 +141,8 @@ export default function ProfilePage() {
 
       clearAuth();
       alert("Account deleted");
-      window.location.href = "/";
-    } catch (err) {
-      console.log(err);
+      router.replace("/");
+    } catch {
       alert("Network error. Could not delete account.");
     }
   };
