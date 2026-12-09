@@ -164,6 +164,24 @@ D and E need C's response format. Each batch: build → test → commit → shor
   End-to-end API test: 37 checks.
 - D4 (old test users in the dev database): waiting for the user's OK; a copy of the database is in
   `../extra/database-before-checks-2026-12-09.sqlite`.
+- D4 done: the 10 leftover test accounts were removed with the user's OK (copy kept in `../extra`).
+
+## Batch E1-E2 result (symptom picker + results page) — done
+- Symptom picker: all 244 symptoms from the backend, 14 body areas, search in English and Arabic (everyday
+  words and Arabic spelling variants), "describe it in your own words" with tap-to-confirm (denials like
+  "no fever" are left out), selected chips, "edit symptoms" from a result.
+- Analyzing page saves the check (`POST /api/checks`) and opens `/result?id=..`; clear messages when no
+  symptom is recognised or the service is down.
+- Results page: what to do now first (one red emergency box with the red-flag reasons; urgency; honest
+  "not a confident match" fallback), follow-up questions (Yes re-runs the check; No / Not sure asks the next
+  one; hidden for emergencies), top 5 conditions with match strength in plain words, "why", what you can do,
+  when to see a doctor, who to see, disclaimer, model version. Switching language re-runs the check in it.
+  Refinements replace the earlier check, so the history keeps one entry per check.
+- Shared helpers: `src/lib/api.ts`, `src/lib/types.ts` (LINKED to the API answers), `src/lib/symptoms.ts`
+  (search rules LINKED to `ml-api/knowledge/loader.py`), `src/components/AppHeader.tsx`.
+- Old picker pieces (hard-coded 34-symptom list) moved to `../extra/unused-frontend-2026-12-09/`.
+- Checked in the browser (EN + AR/RTL, follow-up, emergency, error, logged-out); lint 0 errors; production
+  build passes. The `/api/chat/*` endpoints are no longer used by the UI (kept until the final cleanup).
 
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.

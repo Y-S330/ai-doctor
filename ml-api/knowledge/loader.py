@@ -33,14 +33,15 @@ def load_knowledge():
 
 # Arabic letters that are often typed in different ways: unify them so "أرق" and "ارق" match.
 _ARABIC_SAME = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ة": "ه", "ـ": None})
-_ARABIC_MARKS = re.compile("[ً-ْ]")   # short-vowel marks (tashkeel)
+_ARABIC_MARKS = re.compile("[\u064B-\u0652]")   # short-vowel marks (tashkeel)
 
 
 def normalize(text):
     """Lower-case, '_' and '-' become spaces, Arabic spelling variants unified, spaces collapsed.
 
     LINKED: the ml-api symptom search and check_knowledge.py (unique search words) both use this,
-    so a word the checker accepts as unique is also unique for the search.
+    so a word the checker accepts as unique is also unique for the search. The symptom picker has a
+    JavaScript copy with the same rules: frontend/src/lib/symptoms.ts normalize().
     """
     text = _ARABIC_MARKS.sub("", text.lower().translate(_ARABIC_SAME))
     return " ".join(text.replace("_", " ").replace("-", " ").split())
