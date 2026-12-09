@@ -114,6 +114,19 @@ def test_no_answer_ever_mentions_medicine():
             assert not NO_MEDICINE.search(text), (main.CLASSES[c], lang, NO_MEDICINE.search(text).group())
 
 
+@pytest.mark.parametrize("text, is_medicine", [
+    ("use aloe vera", True),
+    ("take your insulin", True),
+    ("vitamin tablets", True),
+    ("خذ حبوب البرد", True),             # "cold pills"
+    ("ابتعد عن حبوب اللقاح", False),     # pollen
+    ("تناول حبوب كاملة", False),         # whole grains
+    ("use a cool compress", False),
+])
+def test_no_medicine_word_list(text, is_medicine):
+    assert bool(NO_MEDICINE.search(text)) == is_medicine
+
+
 def test_api_gives_the_same_ranks_as_training():
     """LINKED check: ml-api's predict_proba must equal the copy in ml-model/pipeline/train.py.
     train.py saved each textbook case's rank in reports/textbook_cases.json."""
@@ -130,6 +143,7 @@ def test_api_gives_the_same_ranks_as_training():
     ("skin_rash", ["skin rash"]),                        # old app format
     ("Headche", ["headache"]),                           # typo
     ("I have a bad headache and fever", ["headache", "fever"]),
+    ("Headache AND fevr", ["headache", "fever"]),        # capital "AND" still splits, so the typo is found
     ("صداع وحمى", ["headache", "fever"]),                 # Arabic "and" joined to the word
     ("وجع في الصدر", ["sharp chest pain"]),              # Arabic word that starts with و
     ("أَرَق", ["insomnia"]),                               # Arabic with vowel marks

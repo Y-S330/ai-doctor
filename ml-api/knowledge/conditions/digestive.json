@@ -3,8 +3,8 @@
     "name": {"en": "Acute pancreatitis", "ar": "التهاب البنكرياس الحاد"},
     "about": {"en": "Sudden inflammation of the pancreas, often from gallstones or alcohol, causing severe upper belly pain spreading to the back, with vomiting.", "ar": "التهاب مفاجئ في البنكرياس غالبًا بسبب حصى المرارة أو الكحول، يسبب ألمًا شديدًا أعلى البطن يمتد إلى الظهر مع قيء."},
     "common_symptoms": ["upper abdominal pain", "sharp abdominal pain", "vomiting", "nausea", "back pain", "fever"],
-    "advice": {"en": ["Do not eat or drink alcohol; get medical help now."],
-               "ar": ["لا تأكل ولا تشرب الكحول، واطلب المساعدة الطبية الآن."]},
+    "advice": {"en": ["Do not eat or drink anything before being checked, and avoid alcohol.", "Get medical help now."],
+               "ar": ["لا تأكل ولا تشرب شيئًا قبل الفحص، وتجنب الكحول.", "اطلب المساعدة الطبية الآن."]},
     "see_doctor_if": {"en": ["Severe upper belly pain that spreads to the back, with vomiting: go to the emergency department."],
                       "ar": ["ألم شديد أعلى البطن يمتد إلى الظهر مع قيء: توجه إلى قسم الطوارئ."]},
     "specialist": "emergency", "urgency": "emergency"

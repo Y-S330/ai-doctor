@@ -63,8 +63,8 @@
     "name": {"en": "Reaction to a medicine", "ar": "تفاعل تحسسي من دواء"},
     "about": {"en": "A rash or other reaction caused by a medicine. Most are mild, but some can be serious.", "ar": "طفح جلدي أو تفاعل آخر يسببه دواء. معظمها خفيف، لكن بعضها قد يكون خطيرًا."},
     "common_symptoms": ["skin rash", "itching of skin", "allergic reaction", "fever"],
-    "advice": {"en": ["Stop and ask a doctor before taking it again.", "Write down its name and when you took it."],
-               "ar": ["توقف واسأل الطبيب قبل تناوله مرة أخرى.", "دوّن اسمه ووقت تناوله."]},
+    "advice": {"en": ["Contact a doctor before taking it again.", "Write down its name and when you took it."],
+               "ar": ["تواصل مع الطبيب قبل تناوله مرة أخرى.", "دوّن اسمه ووقت تناوله."]},
     "see_doctor_if": {"en": ["You have swelling of the lips or face, or trouble breathing (emergency).", "The skin blisters or peels, or the mouth has sores."],
                       "ar": ["حدث تورم في الشفتين أو الوجه أو صعوبة في التنفس (حالة طارئة).", "ظهرت فقاعات أو تقشر في الجلد أو تقرحات في الفم."]},
     "specialist": "general_practitioner", "urgency": "urgent"
@@ -203,10 +203,10 @@
     "name": {"en": "Sunburn", "ar": "حروق الشمس"},
     "about": {"en": "Red, hot, sore skin after too much sun. Severe sunburn can blister.", "ar": "احمرار وسخونة وألم في الجلد بعد التعرض الزائد للشمس، وقد تظهر فقاعات في الحالات الشديدة."},
     "common_symptoms": ["skin rash", "abnormal appearing skin", "skin irritation", "skin dryness, peeling, scaliness, or roughness"],
-    "advice": {"en": ["Get out of the sun and cool the skin with a cool shower.", "Drink plenty of water and use aloe vera or a moisturiser.", "Do not pop blisters."],
-               "ar": ["ابتعد عن الشمس وبرّد الجلد بدش بارد.", "اشرب الكثير من الماء واستخدم الألوفيرا أو مرطبًا.", "لا تفقأ الفقاعات."]},
+    "advice": {"en": ["Get out of the sun and cool the skin with a cool shower.", "Drink plenty of water and use a gentle, fragrance-free moisturiser.", "Do not pop blisters."],
+               "ar": ["ابتعد عن الشمس وبرّد الجلد بدش بارد.", "اشرب الكثير من الماء واستخدم مرطبًا لطيفًا خاليًا من العطور.", "لا تفقأ الفقاعات."]},
     "see_doctor_if": {"en": ["There are large blisters, fever or chills.", "You feel dizzy, confused or very unwell (heat illness)."],
-                      "ar": ["ظهرت فقاعات كبيرة أو حمى أو قشعريرة.", "شعرت بدوخة أو تشوش أو توعك شديد (ضربة شمس)."]},
+                      "ar": ["ظهرت فقاعات كبيرة أو حمى أو قشعريرة.", "شعرت بدوخة أو تشوش أو توعك شديد (إجهاد حراري)."]},
     "specialist": "general_practitioner", "urgency": "self_care"
   },
   "viral exanthem": {

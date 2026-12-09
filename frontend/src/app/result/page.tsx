@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { Printer } from "lucide-react";
 import AppHeader, { useLang } from "@/components/AppHeader";
 import { api, ApiError, LoginNeeded } from "@/lib/api";
+import { idsFromParam, idsToParam } from "@/lib/symptoms";
 import type { Check, Lang } from "@/lib/types";
 import ConditionCard from "./ConditionCard";
 import FollowUp from "./FollowUp";
@@ -22,7 +23,7 @@ export default function ResultPage() {
 }
 
 const resultUrl = (id: number, asked: string[]) =>
-  `/result?id=${id}${asked.length ? `&asked=${encodeURIComponent(asked.join(","))}` : ""}`;
+  `/result?id=${id}${asked.length ? `&asked=${encodeURIComponent(idsToParam(asked))}` : ""}`;
 
 function ResultView() {
   const router = useRouter();
@@ -32,7 +33,7 @@ function ResultView() {
   const id = params.get("id") ?? "";
   // Follow-up symptoms already answered "no" / "not sure" (kept in the address, so a refresh keeps them).
   const askedParam = params.get("asked") ?? "";
-  const asked = useMemo(() => askedParam.split(",").filter(Boolean), [askedParam]);
+  const asked = useMemo(() => idsFromParam(askedParam), [askedParam]);
 
   // The loaded check is remembered together with its id, so an old result is never shown for a new id.
   const [loaded, setLoaded] = useState<{ id: string; check: Check | null } | null>(null);
@@ -192,7 +193,7 @@ function ResultView() {
                 {t("startNewAnalysis")}
               </button>
               <button
-                onClick={() => router.push(`/symptoms?symptoms=${encodeURIComponent(check.symptoms.join(","))}`)}
+                onClick={() => router.push(`/symptoms?symptoms=${encodeURIComponent(idsToParam(check.symptoms))}`)}
                 className="rounded-xl border border-blue-200 bg-white px-5 py-2.5 font-medium text-blue-700 hover:bg-blue-50"
               >
                 {t("editSymptoms")}

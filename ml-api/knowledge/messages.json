@@ -1,5 +1,5 @@
 {
-  "_about": "Fixed texts the API sends with every answer (Phase F safety wording). {symptom} is filled in by the API.",
+  "_about": "Fixed texts the API sends with every answer (safety wording). {symptom} is filled in by the API.",
   "disclaimer": {
     "en": "AI Doctor is an assistant, not a doctor. It can be wrong, and it never recommends any medicine. Always confirm with a healthcare professional.",
     "ar": "الطبيب الذكي مساعد وليس طبيبًا. قد يخطئ، ولا يوصي بأي علاج دوائي أبدًا. تأكد دائمًا مع أخصائي رعاية صحية."

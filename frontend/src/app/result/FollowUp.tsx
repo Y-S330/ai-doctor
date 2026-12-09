@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MessageCircleQuestion } from "lucide-react";
 import { api } from "@/lib/api";
+import { idsToParam } from "@/lib/symptoms";
 import type { Check, NextQuestion } from "@/lib/types";
 
 export default function FollowUp({
@@ -24,7 +25,7 @@ export default function FollowUp({
   const { t } = useTranslation();
   // The answer is remembered together with the question it belongs to, so a stale answer is never shown.
   const [answer, setAnswer] = useState<{ key: string; next: NextQuestion | null } | null>(null);
-  const key = `${check.id}|${asked.join(",")}`;
+  const key = `${check.id}:${idsToParam(asked)}`;
 
   useEffect(() => {
     // LINKED: backend POST /api/checks/next-question -> ml-api /next-question

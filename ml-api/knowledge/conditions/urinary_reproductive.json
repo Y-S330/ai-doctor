@@ -54,7 +54,7 @@
     "about": {"en": "Trouble getting or keeping an erection. Common, and can be linked to stress, diabetes, heart health or medicines.", "ar": "صعوبة في حدوث الانتصاب أو استمراره. شائع وقد يرتبط بالتوتر أو السكري أو صحة القلب أو الأدوية."},
     "common_symptoms": ["impotence", "loss of sex drive", "anxiety and nervousness"],
     "advice": {"en": ["Exercise, stop smoking and limit alcohol.", "Talk openly with your partner and a doctor; it is very treatable."],
-               "ar": ["مارس الرياضة وتوقف عن التدخين وقلل الكحول.", "تحدث بصراحة مع شريكتك ومع الطبيب، فهو قابل للعلاج جدًا."]},
+               "ar": ["مارس الرياضة وتوقف عن التدخين وقلل الكحول.", "تحدث بصراحة مع شريك حياتك ومع الطبيب، فهو قابل للعلاج جدًا."]},
     "see_doctor_if": {"en": ["It lasts several weeks: it can be an early sign of heart disease or diabetes."],
                       "ar": ["استمر عدة أسابيع: قد يكون علامة مبكرة لأمراض القلب أو السكري."]},
     "specialist": "urologist", "urgency": "see_doctor"

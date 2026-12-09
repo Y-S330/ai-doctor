@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { Search, X } from "lucide-react";
 import AppHeader, { useLang } from "@/components/AppHeader";
-import { loadSymptomList, searchSymptoms } from "@/lib/symptoms";
+import { idsFromParam, idsToParam, loadSymptomList, searchSymptoms } from "@/lib/symptoms";
 import type { SymptomList } from "@/lib/types";
 import CategoryChips from "./CategoryChips";
 import FreeTextBox from "./FreeTextBox";
@@ -27,11 +27,9 @@ function SymptomPicker() {
   const { t } = useTranslation();
   const lang = useLang();
 
-  // "Edit symptoms" on the result page comes back here with ?symptoms=id1,id2
+  // "Edit symptoms" on the result page comes back here with ?symptoms=id1|id2
   const startWith = useSearchParams().get("symptoms");
-  const [selected, setSelected] = useState<string[]>(() =>
-    startWith ? startWith.split(",").filter(Boolean) : [],
-  );
+  const [selected, setSelected] = useState<string[]>(() => idsFromParam(startWith));
   const [list, setList] = useState<SymptomList | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -71,7 +69,7 @@ function SymptomPicker() {
     );
   const add = (id: string) => setSelected((prev) => (prev.includes(id) ? prev : [...prev, id]));
 
-  const analyze = () => router.push(`/analyzing?symptoms=${encodeURIComponent(selected.join(","))}`);
+  const analyze = () => router.push(`/analyzing?symptoms=${encodeURIComponent(idsToParam(selected))}`);
 
   return (
     <div className="min-h-screen bg-[#f8fbff] pb-28">

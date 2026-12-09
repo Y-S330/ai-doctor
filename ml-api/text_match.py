@@ -9,9 +9,9 @@ import re
 
 from loader import normalize   # LINKED: check_knowledge.py uses the same normalize() for unique words
 
-# Pieces of a sentence: split at commas (English or Arabic), semicolons, new lines, "and", "but",
-# a lone "و" and "لكن" (but).
-SPLIT = re.compile(r"[,،;\n]+|\b(?:and|with|plus|but|و?لكن)\b|\sو\s")
+# Pieces of a sentence: split at commas (English or Arabic), semicolons, new lines, "and", "with",
+# "plus", "but" (any capitals), a lone "و" and "لكن" (but).
+SPLIT = re.compile(r"[,،;\n]+|\b(?:and|with|plus|but|و?لكن)\b|\sو\s", re.IGNORECASE)
 FOUND = "\u2063"   # an invisible character that marks where a name was taken out of the text
 FUZZY_CUTOFF = 0.85   # how similar a typo must be (0-1). Lower = more forgiving, but more wrong matches.
 # A symptom right after one of these words is denied, not reported: "no fever", "بدون حمى".

@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { useLang } from "@/components/AppHeader";
 import { api, ApiError, LoginNeeded } from "@/lib/api";
 import { getToken } from "@/lib/auth";
-import { loadSymptomList } from "@/lib/symptoms";
+import { idsFromParam, loadSymptomList } from "@/lib/symptoms";
 import type { Check } from "@/lib/types";
 
 // Module-level so React's development double-mount can't save the same check twice.
@@ -26,7 +26,7 @@ function Analyzing() {
   const { t } = useTranslation();
   const lang = useLang();
   const param = useSearchParams().get("symptoms") ?? "";
-  const symptoms = useMemo(() => param.split(",").filter(Boolean), [param]);
+  const symptoms = useMemo(() => idsFromParam(param), [param]);
 
   const [names, setNames] = useState<Record<string, string>>({});
   const [progress, setProgress] = useState(5);

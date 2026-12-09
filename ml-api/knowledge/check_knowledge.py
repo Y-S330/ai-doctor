@@ -29,13 +29,17 @@ NO_MEDICINE = re.compile(
     r"pharmac|medicine|medication|antibiotic|antifungal|antihistamine|antiviral|antacid|pain ?relief|"
     r"painkiller|ibuprofen|aspirin|paracetamol|tablet|\bpills?\b|\bdoses?\b|inhaler|adrenaline|steroid|"
     r"laxative|ointment|\bcreams?\b|\bdrops\b|spray|supplement|leaflet|vaccin|syrup|lozenge|lotion|inject|"
-    r"antiseptic|"
+    r"antiseptic|insulin|epinephrine|epi-?pen|antidepress|sedative|capsule|\bgels?\b|balm|aloe|remed|"
+    r"vitamin|herbal|"
     r"صيدل|دواء|أدوية|مسكن|مضاد حيوي|مضادات|كريم|قطرة|قطرات|أقراص|بخاخ|مرهم|جرعة|ملين|مكمل|"
-    r"(?<!حبوب ال)لقاح|تطعيم|حقنة|حقن |لوشن|مطهر",   # "حبوب اللقاح" = pollen, not a vaccine
+    r"(?<!حبوب ال)لقاح|تطعيم|حقنة|حقن |لوشن|مطهر|أنسولين|مهدئ|كبسول|فيتامين|أعشاب|عشبي|"
+    r"حبوب(?! اللقاح| كاملة)",   # "حبوب اللقاح" = pollen, "حبوب كاملة" = whole grains: not medicine
     re.IGNORECASE)
 # Names and descriptions may mention a medicine only as the CAUSE of the condition (never as a treatment).
 # These are the only conditions where that happens; any other mention is reported.
-MEDICINE_AS_CAUSE = {"drug reaction", "gastritis", "peptic ulcer", "oral thrush", "erectile dysfunction"}
+# (Diabetic ketoacidosis: its description says the body lacks insulin - the cause, not advice.)
+MEDICINE_AS_CAUSE = {"drug reaction", "gastritis", "peptic ulcer", "oral thrush", "erectile dysfunction",
+                     "diabetic ketoacidosis"}
 URGENT_LEVELS = {"emergency", "urgent"}   # levels a red-flag rule may use
 
 problems = []
@@ -104,6 +108,8 @@ def main():
             problem(f"symptom '{key}': unknown category '{s.get('cat')}'")
         if not isinstance(s.get("also"), list):
             problem(f"symptom '{key}': 'also' must be a list")
+        if "|" in key:   # LINKED: the website joins symptom ids with "|" (frontend/src/lib/symptoms.ts idsToParam)
+            problem(f"symptom '{key}': an id must not contain '|'")
 
     # One word must point to one symptom only, or free-text search cannot tell which one is meant.
     owner = {}

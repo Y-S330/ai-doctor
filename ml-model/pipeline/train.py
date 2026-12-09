@@ -92,7 +92,8 @@ def add_unrelated_symptom(X_partial, X_full, rng, chance):
 
 
 def knowledge_rows(conditions, classes, symptoms, per_class, rng):
-    """per_class rows for every condition, each with 2-4 of its real common symptoms (from the knowledge layer)."""
+    """per_class rows for every condition, each with 2-4 of its real common symptoms (from the knowledge layer).
+    LINKED: ml-api/knowledge/check_knowledge.py makes sure every condition has at least 3 common symptoms."""
     X = np.zeros((per_class * len(classes), len(symptoms)), dtype=np.uint8)
     y = np.repeat(np.arange(len(classes)), per_class)
     for row, label in enumerate(y):

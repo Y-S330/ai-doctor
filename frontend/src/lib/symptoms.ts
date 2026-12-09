@@ -32,6 +32,21 @@ export function normalize(text: string): string {
     .trim();
 }
 
+/**
+ * Symptom ids travel between pages in the address (?symptoms=... and &asked=...). Some ids contain
+ * commas ("muscle cramps, contractures, or spasms"), so the list is joined with "|", which no id has.
+ * LINKED: ml-api/knowledge/check_knowledge.py fails if a symptom id ever contains "|".
+ */
+const ID_SEPARATOR = "|";
+
+export function idsToParam(ids: string[]): string {
+  return ids.join(ID_SEPARATOR);
+}
+
+export function idsFromParam(param: string | null): string[] {
+  return (param ?? "").split(ID_SEPARATOR).filter(Boolean);
+}
+
 /** Symptoms whose English name, Arabic name or other words contain the query. */
 export function searchSymptoms(
   symptoms: SymptomInfo[],
