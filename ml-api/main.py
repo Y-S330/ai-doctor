@@ -1,128 +1,183 @@
+"""
+AI Doctor - ML API (FastAPI). Start it with:   venv\\Scripts\\python -m uvicorn main:app --port 8002
+
+  GET  /health          is the service up, and which model version it uses
+  GET  /symptoms        every symptom with English/Arabic names, body area and search words
+  POST /match           free text (English or Arabic) -> the symptoms we recognised, for the user to confirm
+  POST /predict         symptoms -> top 5 possible conditions, confidence level, urgency, red flags, "why"
+  POST /next-question   symptoms -> the one extra symptom worth asking about to make the result clearer
+
+Product rule: AI Doctor never suggests medicine - only precautions and when to see a doctor.
+LINKED: called by backend/app/Http/Controllers/ChatController.php (address in ML_API_URL).
+"""
+import sys
+from pathlib import Path
+from typing import Annotated, Literal
+
+import numpy as np
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
-from disease_info import DISEASE_INFO
-from disease_info_ar import DISEASE_INFO_AR, DISEASE_NAMES_AR, SEVERITY_AR, SYMPTOMS_AR
-from typing import Annotated, Literal
-import joblib
-import numpy as np
 
-# Create app
-app = FastAPI()
+# LINKED: the knowledge files (names, advice, red flags) live in ./knowledge, shared with the checker.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "knowledge"))
+from loader import load_knowledge, matching_red_flags  # noqa: E402
+from symptom_model import band, best_next_question, load_model, predict_proba, supporting_symptoms  # noqa: E402
+from text_match import build_index, match_text  # noqa: E402
 
-# Load model files
-model = joblib.load("rf_model.pkl")
-symptom_index = joblib.load("symptom_index.pkl")
-label_encoder = joblib.load("label_encoder.pkl")
+TOP_N = 5   # how many possible conditions to return
 
-# Input format
-class SymptomsInput(BaseModel):
-    # Bounded input: at most 50 symptoms of up to 100 characters each
-    symptoms: list[Annotated[str, Field(max_length=100)]] = Field(max_length=50)
-    lang: Literal["en", "ar"] = "en"
+# Everything is loaded once at start-up (under 1 MB, well under a second).
+MODEL, INFO = load_model()
+KNOW = load_knowledge()
+MESSAGES = KNOW["messages"]
+CLASSES, SYMPTOMS = INFO["classes"], INFO["symptoms"]
+COLUMN = {name: i for i, name in enumerate(SYMPTOMS)}   # symptom name -> column in the model
+SEARCH = build_index(KNOW["symptoms"])
 
-# Home route
+app = FastAPI(title="AI Doctor ML API", version=INFO["version"])
+
+# Input limits keep requests small: at most 50 items of up to 100 characters each.
+Item = Annotated[str, Field(max_length=100)]
+Lang = Literal["en", "ar"]
+
+
+class SymptomsIn(BaseModel):
+    symptoms: list[Item] = Field(min_length=1, max_length=50)   # model names, display names or free words
+    lang: Lang = "en"
+
+
+class NextQuestionIn(SymptomsIn):
+    asked: list[Item] = Field(default=[], max_length=250)   # symptom ids already asked (answered "no" or skipped)
+
+
+class TextIn(BaseModel):
+    text: str = Field(min_length=1, max_length=1000)
+    lang: Lang = "en"
+
+
+# Helpers -----------------------------------------------------------------------------------------------
+def symptom_name(symptom_id, lang):
+    return KNOW["symptoms"][symptom_id][lang]
+
+
+def with_names(matched, lang):
+    return [{**m, "name": symptom_name(m["id"], lang)} for m in matched]
+
+
+def recognise(items, lang):
+    """Match the user's words to model symptoms. 400 error if none is recognised."""
+    matched, unknown = match_text(items, SEARCH)
+    if not matched:
+        raise HTTPException(400, detail={"message": MESSAGES["no_symptoms"][lang], "invalid_symptoms": unknown})
+    return matched, unknown
+
+
+def as_row(symptom_ids):
+    """0/1 row for the model: 1 in the column of every symptom the user has."""
+    x = np.zeros((1, len(SYMPTOMS)))
+    x[0, [COLUMN[s] for s in symptom_ids]] = 1
+    return x
+
+
+def describe(c, probability, columns, lang):
+    """One possible condition, in the user's language.
+
+    LINKED: the current result page (frontend/src/app/result/page.tsx) reads disease, confidence,
+    description, precautions, doctor and severity - keep those names until the new page (Batch E).
+    """
+    key = CLASSES[c]
+    k = KNOW["conditions"][key]
+    urgency = KNOW["urgency"][k["urgency"]]
+    return {
+        "id": key,
+        "disease": k["name"][lang],
+        "probability": round(float(probability), 4),
+        "confidence": round(float(probability) * 100, 1),   # the same as a percentage
+        "description": k["about"][lang],
+        "why": [symptom_name(SYMPTOMS[j], lang) for j in supporting_symptoms(MODEL, c, columns)],
+        "precautions": k["advice"][lang],
+        "see_doctor_if": k["see_doctor_if"][lang],
+        "specialist": k["specialist"],
+        "doctor": KNOW["specialists"][k["specialist"]][lang],
+        "urgency": k["urgency"],
+        "severity": urgency["label"][lang],
+    }
+
+
+# Endpoints ---------------------------------------------------------------------------------------------
 @app.get("/")
 def home():
-    return {
-        "message": "Medical AI API is running"
-    }
+    return {"message": "AI Doctor ML API is running", "docs": "/docs"}
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "model_version": INFO["version"],
+            "conditions": len(CLASSES), "symptoms": len(SYMPTOMS)}
+
+
 @app.get("/symptoms")
-def get_symptoms():
-    return sorted(list(symptom_index.keys()))
+def symptoms():
+    """For the symptom picker: body areas and every symptom, in both languages."""
+    return {
+        "categories": [{"id": key, "en": c["en"], "ar": c["ar"]} for key, c in KNOW["categories"].items()],
+        "symptoms": [{"id": key, "en": s["en"], "ar": s["ar"], "category": s["cat"], "also": s["also"]}
+                     for key, s in sorted(KNOW["symptoms"].items(), key=lambda item: item[1]["en"])],
+    }
 
-@app.get("/diseases")
-def get_diseases():
-    return list(label_encoder.classes_)
 
-# Prediction route
+@app.post("/match")
+def match(data: TextIn):
+    """Free text -> recognised symptoms. Never an error: the user sees what was (not) understood."""
+    matched, unknown = match_text([data.text], SEARCH)
+    return {"matched": with_names(matched, data.lang), "unknown": unknown,
+            "message": None if matched else MESSAGES["no_symptoms"][data.lang]}
+
+
 @app.post("/predict")
-def predict(data: SymptomsInput):
+def predict(data: SymptomsIn):
+    lang = data.lang
+    matched, unknown = recognise(data.symptoms, lang)
+    ids = [m["id"] for m in matched]
+    columns = [COLUMN[s] for s in ids]
 
-    # Check if list is empty
-    if not data.symptoms:
-        raise HTTPException(
-            status_code=400,
-            detail="Please provide at least one symptom."
-        )
+    p = predict_proba(MODEL, as_row(ids))[0]
+    top = np.argsort(-p)[:TOP_N]
+    level = band(p[top[0]], INFO["thresholds"]["low"], INFO["thresholds"]["high"])
+    flags = matching_red_flags(ids, KNOW["red_flags"])
 
-    input_vector = np.zeros(len(symptom_index))
-
-    valid_symptoms = []
-    invalid_symptoms = []
-
-    for symptom in data.symptoms:
-
-        # Accept "Skin Rash" as well as "skin_rash"
-        symptom = "_".join(symptom.lower().split())
-
-        if symptom in symptom_index:
-           input_vector[symptom_index[symptom]] = 1
-           valid_symptoms.append(symptom)
-        else:
-         invalid_symptoms.append(symptom)
-
-    # Check if no valid symptoms were found
-
-    if len(valid_symptoms) == 0:
-        raise HTTPException(
-           status_code=400,
-           detail={
-              "message": "No valid symptoms were provided.",
-              "invalid_symptoms": invalid_symptoms
-            }
-        )
-
-    probabilities = model.predict_proba([input_vector])[0]
-
-    top_indices = np.argsort(probabilities)[-3:][::-1]
-
-    predictions = []
-
-    for idx in top_indices:
-
-        disease = label_encoder.inverse_transform([idx])[0]
-
-        confidence = round(float(probabilities[idx]) * 100, 2)
-
-        info = DISEASE_INFO.get(
-            disease.lower(),
-            {
-                "description": "Information not available.",
-                "causes": [],
-                "precautions": ["Consult a healthcare professional."],
-                "doctor": "General Physician",
-                "severity": "Unknown"
-            }
-        )
-
-        item = {
-            "disease_key": disease,
-            "disease": disease,
-            "confidence": confidence,
-            "description": info["description"],
-            "causes": info["causes"],
-            "precautions": info["precautions"],
-            "doctor": info["doctor"],
-            "severity": info["severity"]
-        }
-
-        if data.lang == "ar":
-            ar = DISEASE_INFO_AR.get(disease.lower(), {})
-            item.update(ar)
-            item["disease"] = DISEASE_NAMES_AR.get(disease.lower(), disease)
-            item["severity"] = SEVERITY_AR.get(info["severity"], info["severity"])
-
-        predictions.append(item)
-
-    # Readable names for display ("skin_rash" -> "skin rash" / "طفح جلدي")
-    if data.lang == "ar":
-        valid_symptoms = [SYMPTOMS_AR.get(s, s) for s in valid_symptoms]
-    else:
-        valid_symptoms = [" ".join(p for p in s.split("_") if p) for s in valid_symptoms]
+    # Overall urgency = the most serious of: the red flags, the best guess, and - when we are not
+    # confident - "see a doctor", because then we cannot say what it is.
+    levels = [r["level"] for r in flags] + [KNOW["conditions"][CLASSES[top[0]]]["urgency"]]
+    if level == "low":
+        levels.append("see_doctor")
+    overall = max(levels, key=lambda name: KNOW["urgency"][name]["order"])
 
     return {
-        "valid_symptoms": valid_symptoms,
-        "invalid_symptoms": invalid_symptoms,
-        "predictions": predictions
+        "model_version": INFO["version"],
+        "lang": lang,
+        "matched": with_names(matched, lang),
+        "valid_symptoms": [symptom_name(s, lang) for s in ids],
+        "invalid_symptoms": unknown,
+        "confidence_level": level,
+        "low_confidence_message": MESSAGES["low_confidence"][lang] if level == "low" else None,
+        "urgency": {"level": overall, "label": KNOW["urgency"][overall]["label"][lang],
+                    "text": KNOW["urgency"][overall][lang]},
+        "red_flags": [{"id": r["id"], "level": r["level"], "message": r["message"][lang]} for r in flags],
+        "emergency_message": MESSAGES["emergency"][lang] if overall == "emergency" else None,
+        "predictions": [describe(c, p[c], columns, lang) for c in top],
+        "disclaimer": MESSAGES["disclaimer"][lang],
     }
-    
+
+
+@app.post("/next-question")
+def next_question(data: NextQuestionIn):
+    matched, _ = recognise(data.symptoms, data.lang)
+    ids = [m["id"] for m in matched]
+    skip = {COLUMN[s] for s in ids} | {COLUMN[s] for s in data.asked if s in COLUMN}
+    best = best_next_question(MODEL, as_row(ids)[0], skip)
+    if best is None:
+        return {"symptom": None, "question": None}
+    name = symptom_name(SYMPTOMS[best], data.lang)
+    return {"symptom": {"id": SYMPTOMS[best], "name": name},
+            "question": MESSAGES["next_question"][data.lang].format(symptom=name)}

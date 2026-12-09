@@ -135,6 +135,20 @@ D and E need C's response format. Each batch: build → test → commit → shor
 - Honest caveat: the textbook cases and the knowledge lists were written by the same author, so part of the gain
   is agreement with the knowledge layer, not independent accuracy. Stated in the model card.
 
+## Batch C result (new ML API) — done
+- `ml-api/main.py` rewritten on the new model: `/predict` (top 5 with chance, confidence level, overall urgency,
+  red flags, "why" symptoms, precautions, when to see a doctor, specialist, disclaimer, model version),
+  `/next-question` (the symptom whose answer clears up the result most), `/symptoms`, `/match`, `/health`.
+- `symptom_model.py`: numpy-only model (no pickle, no scikit-learn), `text_match.py`: English/Arabic search with
+  synonyms, Arabic spelling variants, typos, whole sentences, and denials ("no fever", "بدون حمى").
+- Field names the current result page reads are kept, so the app keeps working until the new UI (Batch E).
+- Safety: low confidence → "see a general practitioner"; any red flag or emergency guess → emergency message;
+  the checker now also scans condition names/descriptions for medicine (2 treatment mentions rewritten).
+- Tests: `pytest` 31 checks (incl. both `predict_proba` copies agree on every textbook case); API test 30/30.
+- Old Random Forest API moved to `../extra/old-ml-api-2026-12-09/` (not deleted).
+- Known limit: a few everyday words have no model symptom (weight loss, thirst, confusion), so they are
+  reported as "not recognised" instead of guessed.
+
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.
 - **Medical text quality**: plain, conservative wording from public NIH sources; nothing prescribes medication.

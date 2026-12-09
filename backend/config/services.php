@@ -28,7 +28,7 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
-    // FastAPI Random Forest service (ml-api). Base URL, without /predict.
+    // FastAPI model service (ml-api/main.py, Naive Bayes). Base URL, without /predict.
     'ml_api' => [
         'url' => env('ML_API_URL', 'http://127.0.0.1:8002'),
     ],

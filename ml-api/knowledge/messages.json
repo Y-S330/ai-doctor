@@ -1,0 +1,23 @@
+{
+  "_about": "Fixed texts the API sends with every answer (Phase F safety wording). {symptom} is filled in by the API.",
+  "disclaimer": {
+    "en": "AI Doctor is an assistant, not a doctor. It can be wrong, and it never recommends any medicine. Always confirm with a healthcare professional.",
+    "ar": "الطبيب الذكي مساعد وليس طبيبًا. قد يخطئ، ولا يوصي بأي علاج دوائي أبدًا. تأكد دائمًا مع أخصائي رعاية صحية."
+  },
+  "low_confidence": {
+    "en": "We couldn't match your symptoms confidently. Please see a general practitioner.",
+    "ar": "لم نتمكن من مطابقة أعراضك بثقة كافية. يُرجى مراجعة طبيب عام."
+  },
+  "emergency": {
+    "en": "If symptoms are severe or getting worse, call your local emergency number now.",
+    "ar": "إذا كانت الأعراض شديدة أو تزداد سوءًا، اتصل برقم الطوارئ المحلي الآن."
+  },
+  "next_question": {
+    "en": "Do you also have: {symptom}?",
+    "ar": "هل لديك أيضًا: {symptom}؟"
+  },
+  "no_symptoms": {
+    "en": "We couldn't recognize any of these symptoms. Try other words or pick them from the list.",
+    "ar": "لم نتعرف على أي من هذه الأعراض. جرّب كلمات أخرى أو اخترها من القائمة."
+  }
+}

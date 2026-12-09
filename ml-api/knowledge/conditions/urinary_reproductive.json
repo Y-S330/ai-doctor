@@ -111,7 +111,7 @@
   },
   "pelvic inflammatory disease": {
     "name": {"en": "Pelvic inflammatory disease (PID)", "ar": "مرض التهاب الحوض"},
-    "about": {"en": "An infection of the womb, tubes or ovaries, often from a sexually transmitted infection. Needs prompt antibiotics to protect fertility.", "ar": "عدوى في الرحم أو قناتي فالوب أو المبيضين، غالبًا بسبب عدوى منقولة جنسيًا. تحتاج مضادات حيوية سريعة لحماية الخصوبة."},
+    "about": {"en": "An infection of the womb, tubes or ovaries, often from a sexually transmitted infection. Needs prompt medical care to protect fertility.", "ar": "عدوى في الرحم أو قناتي فالوب أو المبيضين، غالبًا بسبب عدوى منقولة جنسيًا. تحتاج رعاية طبية سريعة لحماية الخصوبة."},
     "common_symptoms": ["pelvic pain", "lower abdominal pain", "vaginal discharge", "fever", "pain during intercourse", "intermenstrual bleeding"],
     "advice": {"en": ["Avoid sex until you and your partner are treated."],
                "ar": ["تجنبي الجماع حتى يتم علاجك وعلاج الشريك."]},

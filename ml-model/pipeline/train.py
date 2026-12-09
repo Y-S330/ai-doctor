@@ -58,7 +58,7 @@ LOW_TARGET = 0.95    # "low" line: above it, the right answer is in the top 3 at
 # Why not save the scikit-learn object with joblib/pickle? A pickle only loads with the exact same
 # scikit-learn version and can run code when loaded; plain number tables load anywhere, safely,
 # and the ML API then needs only numpy. Step 7 checks this gives the same answer as scikit-learn.
-# LINKED: ml-api has its own copy of this function (Batch C) - keep both the same.
+# LINKED: ml-api/symptom_model.py has an identical copy of predict_proba - keep both the same.
 # ---------------------------------------------------------------------------------------------
 def predict_proba(model, X):
     """Probability of each condition for each row of X (rows = 0/1 symptom vectors)."""
@@ -117,7 +117,7 @@ def lowest_threshold(confidence, hit, target):
 
 
 def band(confidence, low, high):
-    # LINKED: same rule as ml-api (Batch C), which shows the band to the user.
+    # LINKED: same rule as band() in ml-api/symptom_model.py, which shows the level to the user.
     if confidence >= high:
         return "high"
     if confidence >= low:
@@ -248,7 +248,7 @@ def main():
 
     version = f"nb-{date.today().isoformat()}"
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    # LINKED: ml-api loads these two files (Batch C). Renaming a key here breaks the API.
+    # LINKED: ml-api/symptom_model.py loads these two files. Renaming a key here breaks the API.
     np.savez(MODEL_DIR / "symptom_model.npz", **model)
     info = {
         "version": version,

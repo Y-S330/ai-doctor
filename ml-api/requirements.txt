@@ -1,6 +1,10 @@
-fastapi
-uvicorn[standard]
-numpy
-joblib
-# The .pkl model files were saved with this exact version; keep it pinned.
-scikit-learn==1.8.0
+# ML API. Install:  python -m venv venv  then  venv\Scripts\python -m pip install -r requirements.txt
+# The model is plain numpy tables (no pickle), so scikit-learn is not needed here.
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+numpy==2.5.5
+pydantic==2.14.4
+
+# Tests only (venv\Scripts\python -m pytest)
+pytest==9.2.0
+httpx2==2.18.1

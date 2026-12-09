@@ -5,6 +5,7 @@ LINKED: used by check_knowledge.py (tests), ml-model/pipeline/train.py (common s
 and ml-api/main.py (Batch C) - one copy of the rule logic.
 """
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -26,7 +27,23 @@ def load_knowledge():
         "symptoms": {k: v for k, v in _read("symptoms.json").items() if not k.startswith("_")},
         "conditions": conditions,
         "red_flags": _read("red_flags.json")["rules"],
+        "messages": {k: v for k, v in _read("messages.json").items() if not k.startswith("_")},
     }
+
+
+# Arabic letters that are often typed in different ways: unify them so "أرق" and "ارق" match.
+_ARABIC_SAME = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ة": "ه", "ـ": None})
+_ARABIC_MARKS = re.compile("[ً-ْ]")   # short-vowel marks (tashkeel)
+
+
+def normalize(text):
+    """Lower-case, '_' and '-' become spaces, Arabic spelling variants unified, spaces collapsed.
+
+    LINKED: the ml-api symptom search and check_knowledge.py (unique search words) both use this,
+    so a word the checker accepts as unique is also unique for the search.
+    """
+    text = _ARABIC_MARKS.sub("", text.lower().translate(_ARABIC_SAME))
+    return " ".join(text.replace("_", " ").replace("-", " ").split())
 
 
 def matching_red_flags(user_symptoms, rules):

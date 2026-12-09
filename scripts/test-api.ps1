@@ -86,9 +86,10 @@ $chat = Call POST '/api/chat/create' $null $ta
 Check 'create chat (owned by A)' ($chat.code -eq 200 -and $chat.json.chat.user_id -eq $la.json.user.id) "user_id=$($chat.json.chat.user_id)"
 $cid = $chat.json.chat.id
 
-$en = Call POST '/api/chat/send' @{ chat_id = $cid; message = 'itching, skin_rash, nodal_skin_eruptions'; lang = 'en' } $ta
-$top = $en.json.prediction.predictions[0]
-Check 'predict EN: fungal infection' ($en.code -eq 200 -and $top.disease -eq 'fungal infection') "$($top.disease) $($top.confidence)"
+# LINKED: answer format of ml-api/main.py /predict (top 5, confidence level, urgency, disclaimer).
+$en = Call POST '/api/chat/send' @{ chat_id = $cid; message = 'burning when peeing, peeing often, bladder pain'; lang = 'en' } $ta
+$p = $en.json.prediction
+Check 'predict EN: UTI + level + disclaimer' ($en.code -eq 200 -and $p.predictions[0].id -eq 'urinary tract infection' -and $p.predictions.Count -eq 5 -and $p.confidence_level -and $p.disclaimer) "$($p.predictions[0].id) $($p.predictions[0].confidence)% $($p.confidence_level)"
 
 $ar = Call POST '/api/chat/send' @{ chat_id = $cid; message = 'itching, skin_rash'; lang = 'ar' } $ta
 $topAr = $ar.json.prediction.predictions[0]

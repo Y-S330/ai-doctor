@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-from loader import matching_red_flags
+from loader import matching_red_flags, normalize
 
 HERE = Path(__file__).resolve().parent
 # LINKED: the model's own list of conditions and symptoms, written by ml-model/pipeline/train.py.
@@ -31,6 +31,9 @@ NO_MEDICINE = re.compile(
     r"laxative|ointment|creams?|drops|spray|supplement|leaflet|"
     r"صيدل|دواء|أدوية|مسكن|مضاد حيوي|مضادات|كريم|قطرة|قطرات|أقراص|بخاخ|مرهم|جرعة|ملين|مكمل",
     re.IGNORECASE)
+# Names and descriptions may mention a medicine only as the CAUSE of the condition (never as a treatment).
+# These are the only conditions where that happens; any other mention is reported.
+MEDICINE_AS_CAUSE = {"drug reaction", "gastritis", "peptic ulcer", "oral thrush", "erectile dysfunction"}
 URGENT_LEVELS = {"emergency", "urgent"}   # levels a red-flag rule may use
 
 problems = []
@@ -84,6 +87,7 @@ def main():
         check_text(f"categories/specialists '{key}'", pair)
     for key, level in urgency.items():
         check_text(f"urgency '{key}'", {"en": level["en"], "ar": level["ar"]})
+        check_text(f"urgency '{key}' label", level.get("label"))
         check_no_medicine(f"urgency '{key}'", level)
 
     # Symptoms -----------------------------------------------------------------------------------
@@ -102,7 +106,7 @@ def main():
     # One word must point to one symptom only, or free-text search cannot tell which one is meant.
     owner = {}
     for key, s in symptoms.items():
-        for word in [key, s["en"].lower()] + [w.lower() for w in s.get("also", [])]:
+        for word in map(normalize, [key, s["en"], s["ar"]] + s.get("also", [])):
             if owner.setdefault(word, key) != key:
                 problem(f"symptoms.json: '{word}' is used by both '{owner[word]}' and '{key}'")
 
@@ -119,6 +123,9 @@ def main():
                 problem(f"{where}: not a model condition (spelling?)")
             check_text(f"{where} name", c.get("name"))
             check_text(f"{where} about", c.get("about"))
+            if key not in MEDICINE_AS_CAUSE:
+                check_no_medicine(f"{where} name", c.get("name", {}))
+                check_no_medicine(f"{where} about", c.get("about", {}))
             check_list_pair(f"{where} advice", c.get("advice"))
             check_list_pair(f"{where} see_doctor_if", c.get("see_doctor_if"))
             common = c.get("common_symptoms", [])
@@ -158,6 +165,13 @@ def main():
             problem(f"red flags: textbook '{case['expected']}' raised no emergency alarm")
         if all_conditions.get(case["expected"], {}).get("urgency") == "self_care" and fired:
             problem(f"red flags: false alarm {fired} on mild textbook case '{case['expected']}'")
+
+    # Fixed messages (disclaimer etc.) -------------------------------------------------------------------
+    for key, pair in load("messages.json").items():
+        if not key.startswith("_"):
+            check_text(f"messages '{key}'", pair)
+            if key != "disclaimer":   # the disclaimer itself states the no-medicine rule
+                check_no_medicine(f"messages '{key}'", pair)
 
     print(f"checked {len(symptoms)} symptoms, {len(seen)} conditions, {len(rules)} red-flag rules")
     for p in problems:

@@ -1,10 +1,14 @@
 {
-  "self_care":  {"order": 1, "en": "Usually manageable at home. See a doctor if it gets worse or does not improve.",
+  "self_care":  {"order": 1, "label": {"en": "Self-care", "ar": "رعاية ذاتية"},
+                 "en": "Usually manageable at home. See a doctor if it gets worse or does not improve.",
                  "ar": "يمكن التعامل معه غالبًا في المنزل. راجع الطبيب إذا ساءت الحالة أو لم تتحسن."},
-  "see_doctor": {"order": 2, "en": "Book a visit with a doctor in the next few days.",
+  "see_doctor": {"order": 2, "label": {"en": "See a doctor", "ar": "راجع الطبيب"},
+                 "en": "Book a visit with a doctor in the next few days.",
                  "ar": "احجز موعدًا مع الطبيب خلال الأيام القليلة القادمة."},
-  "urgent":     {"order": 3, "en": "See a doctor today or within 24 hours.",
+  "urgent":     {"order": 3, "label": {"en": "Urgent", "ar": "عاجل"},
+                 "en": "See a doctor today or within 24 hours.",
                  "ar": "راجع الطبيب اليوم أو خلال 24 ساعة."},
-  "emergency":  {"order": 4, "en": "This can be an emergency. Call your local emergency number or go to the nearest emergency department now.",
+  "emergency":  {"order": 4, "label": {"en": "Emergency", "ar": "طوارئ"},
+                 "en": "This can be an emergency. Call your local emergency number or go to the nearest emergency department now.",
                  "ar": "قد تكون هذه حالة طارئة. اتصل برقم الطوارئ المحلي أو توجّه إلى أقرب قسم طوارئ الآن."}
 }

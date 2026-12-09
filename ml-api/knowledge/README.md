@@ -6,10 +6,12 @@ Plain data files the ML API reads to explain a prediction. No code runs here exc
 |---|---|
 | `categories.json` | Body areas used to group symptoms in the symptom picker. |
 | `specialists.json` | Which kind of doctor to see, in English and Arabic. |
-| `urgency.json` | The 4 urgency levels and what each one tells the user. |
+| `urgency.json` | The 4 urgency levels: short label and what each one tells the user. |
+| `messages.json` | Fixed texts sent with every answer: disclaimer, low-confidence fallback, emergency line, follow-up question. |
 | `symptoms.json` | Every symptom the model knows: display name EN/AR, body area, other words people use. |
 | `conditions/*.json` | Every condition, one file per body area: name, short description, common symptoms, what you can do, when to see a doctor, specialist, urgency. |
 | `red_flags.json` | Emergency rules: symptom combinations that mean "get help now", whatever the model says. |
+| `loader.py` | Reads all of the above; red-flag rule logic; `normalize()` for search words (shared with the API). |
 | `check_knowledge.py` | Automatic check that everything above is complete and consistent. Run it after any edit. |
 
 ## Rules for editing
@@ -24,7 +26,7 @@ Plain data files the ML API reads to explain a prediction. No code runs here exc
   the NHS. It is not medical advice and was not reviewed by a doctor (stated in the app).
 
 ## Who reads these files
-- `ml-api` (Batch C) — shows names, advice, urgency and red flags to the user.
+- `ml-api/main.py` — shows names, advice, urgency and red flags to the user; `symptoms.json` also powers the search.
 - `ml-model/pipeline/train.py` (step A5) — uses each condition's `common_symptoms` to fill gaps in the dataset.
 
 ```

@@ -121,7 +121,7 @@
   },
   "otitis media (middle ear infection)": {
     "name": {"en": "Middle ear infection (otitis media)", "ar": "التهاب الأذن الوسطى"},
-    "about": {"en": "Infection behind the eardrum, very common in children after a cold. Often gets better in 3 days without antibiotics.", "ar": "عدوى خلف طبلة الأذن، شائعة جدًا عند الأطفال بعد نزلة البرد. تتحسن غالبًا خلال 3 أيام دون مضادات حيوية."},
+    "about": {"en": "Infection behind the eardrum, very common in children after a cold. Often gets better by itself within about 3 days.", "ar": "عدوى خلف طبلة الأذن، شائعة جدًا عند الأطفال بعد نزلة البرد. تتحسن غالبًا من تلقاء نفسها خلال 3 أيام تقريبًا."},
     "common_symptoms": ["ear pain", "fever", "pulling at ears", "diminished hearing", "irritable infant"],
     "advice": {"en": ["Rest and drink plenty of fluids.", "A warm cloth over the ear may ease pain."],
                "ar": ["استرح واشرب الكثير من السوائل.", "قطعة قماش دافئة على الأذن قد تخفف الألم."]},
