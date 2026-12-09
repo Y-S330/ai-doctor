@@ -37,4 +37,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(Chat::class);
     }
+
+    public function checks()
+    {
+        return $this->hasMany(Check::class);
+    }
 }

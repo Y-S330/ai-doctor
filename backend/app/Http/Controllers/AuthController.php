@@ -66,7 +66,7 @@ class AuthController extends Controller
         $user = $request->user();
 
         return response()->json(array_merge($user->toArray(), [
-            'analysesCompleted' => $user->chats()->count(),
+            'analysesCompleted' => $user->checks()->count(),
             'daysActive' => (int) $user->created_at->diffInDays(now()) + 1,
         ]));
     }

@@ -99,9 +99,21 @@ Check 'B cannot read A''s chat (404)' ((Call GET "/api/chat/$cid/messages" $null
 Check 'B cannot post into A''s chat (404)' ((Call POST '/api/chat/send' @{ chat_id = $cid; message = 'itching' } $tb).code -eq 404)
 Check 'A reads own chat (4 messages)' ((Call GET "/api/chat/$cid/messages" $null $ta).json.messages.Count -eq 4)
 
+# --- Checks + history (LINKED: backend CheckController, ml-api /predict) ---
+$ck = Call POST '/api/checks' @{ symptoms = @('burning when peeing', 'peeing often'); lang = 'en' } $ta
+Check 'new check saved (201, UTI)' ($ck.code -eq 201 -and $ck.json.data.result.predictions[0].id -eq 'urinary tract infection') "code=$($ck.code)"
+Check 'unrecognised symptom -> 422' ((Call POST '/api/checks' @{ symptoms = @('blorp') } $ta).code -eq 422)
+$hist = Call GET '/api/checks' $null $ta
+Check 'history: 3 checks, newest first' ($hist.code -eq 200 -and $hist.json.meta.total -eq 3 -and $hist.json.data[0].id -eq $ck.json.data.id) "total=$($hist.json.meta.total)"
+Check 'B cannot read A''s check (404)' ((Call GET "/api/checks/$($ck.json.data.id)" $null $tb).code -eq 404)
+$nq = Call POST '/api/checks/next-question' @{ symptoms = @('cough', 'fever') } $ta
+Check 'next question suggested' ($nq.code -eq 200 -and $nq.json.symptom.id) "$($nq.json.question)"
+Check 'symptom list (244)' ((Call GET '/api/symptoms').json.symptoms.Count -eq 244)
+Check 'delete one check (200)' ((Call DELETE "/api/checks/$($ck.json.data.id)" $null $ta).code -eq 200)
+
 # --- Profile ---
 $me = Call GET '/api/user' $null $ta
-Check 'GET /api/user (analysesCompleted=1)' ($me.code -eq 200 -and $me.json.analysesCompleted -eq 1) "analyses=$($me.json.analysesCompleted)"
+Check 'GET /api/user (analysesCompleted=2)' ($me.code -eq 200 -and $me.json.analysesCompleted -eq 2) "analyses=$($me.json.analysesCompleted)"
 $up = Call PUT '/api/profile' @{ name = 'User A2'; email = $a } $ta
 $me2 = (Call GET '/api/user' $null $ta).json
 Check 'saving profile with same email keeps it verified' ($up.code -eq 200 -and $me2.email_verified_at -and $me2.name -eq 'User A2')
@@ -128,13 +140,13 @@ Check 'delete with password (200)' ((Call DELETE '/api/user' @{ password = $pw }
 Check 'logout (200)' ((Call POST '/api/logout' $null $ta).code -eq 200)
 Check 'token dead after logout (401)' ((Call GET '/api/user' $null $ta).code -eq 401)
 
-# --- Deleting A also removes A's chats and messages (cascade), and cleans up test users ---
+# --- Deleting A also removes A's chats, messages and checks (cascade), and cleans up test users ---
 $ta = (Call POST '/api/login' @{ email = $a; password = 'NewPass123!' }).json.token
 Check 'delete A with password (200)' ((Call DELETE '/api/user' @{ password = 'NewPass123!' } $ta).code -eq 200)
 $db = Join-Path $PSScriptRoot '..\backend\database\database.sqlite'
 $py = Join-Path $PSScriptRoot '..\ml-api\venv\Scripts\python.exe'
-$left = & $py -c "import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); print(c.execute('select (select count(*) from chats where id=?)+(select count(*) from messages where chat_id=?)',(int(sys.argv[2]),)*2).fetchone()[0])" $db $cid
-Check 'A''s chat + messages removed with account' ($left -eq '0') "rows left=$left"
+$left = & $py -c "import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); a,b=int(sys.argv[2]),int(sys.argv[3]); print(c.execute('select (select count(*) from chats where id=?)+(select count(*) from messages where chat_id=?)+(select count(*) from checks where user_id=?)',(a,a,b)).fetchone()[0])" $db $cid $la.json.user.id
+Check 'A''s chat, messages + checks removed with account' ($left -eq '0') "rows left=$left"
 
 Write-Host ''
 if ($script:fail -eq 0) { Write-Host 'ALL PASSED' -ForegroundColor Green } else { Write-Host "$script:fail FAILED" -ForegroundColor Red; exit 1 }

@@ -2,16 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Chat;
-use App\Models\Message;
+use App\Models\Check;
+use App\Services\MlApi;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\DB;
 
+/**
+ * The chat endpoints the current analyzing page uses. Each message is also saved as a Check,
+ * so it shows up in the history. LINKED: frontend/src/app/analyzing/page.tsx.
+ * The new symptom checker (Batch E) uses /api/checks directly.
+ */
 class ChatController extends Controller
 {
-    private function aiUrl(): string
+    public function __construct(private MlApi $mlApi)
     {
-        return rtrim(config('services.ml_api.url'), '/') . '/predict';
     }
 
     public function createChat(Request $request)
@@ -33,34 +37,28 @@ class ChatController extends Controller
         ]);
 
         $chat = $request->user()->chats()->findOrFail($request->chat_id);
+        $lang = $request->lang ?? 'en';
 
-        try {
-            $userMessage = $chat->messages()->create([
-                'sender' => 'user',
-                'message' => $request->message,
-            ]);
+        // "fever, headache" -> ["fever", "headache"]. Errors from the ML API become a clear JSON
+        // answer by themselves (App\Exceptions\MlApiException), before anything is saved.
+        $symptoms = array_values(array_filter(array_map('trim', explode(',', $request->message))));
+        $result = $this->mlApi->predict($symptoms, $lang);
 
-            $aiResult = $this->botReply($request->message, $request->lang ?? 'en');
+        [$userMessage, $botMessage] = DB::transaction(function () use ($request, $chat, $result, $lang) {
+            $request->user()->checks()->create(Check::columnsFrom($result, $lang));
 
-            $botMessage = $chat->messages()->create([
-                'sender' => 'bot',
-                'message' => json_encode($aiResult, JSON_UNESCAPED_UNICODE),
-            ]);
+            return [
+                $chat->messages()->create(['sender' => 'user', 'message' => $request->message]),
+                $chat->messages()->create(['sender' => 'bot', 'message' => json_encode($result, JSON_UNESCAPED_UNICODE)]),
+            ];
+        });
 
-            return response()->json([
-                'status' => true,
-                'user_message' => $userMessage,
-                'prediction' => $aiResult,
-                'bot_message' => $botMessage,
-            ]);
-        } catch (\Throwable $e) {
-            report($e);
-
-            return response()->json([
-                'status' => false,
-                'error' => 'The prediction service is unavailable. Please try again.',
-            ], 502);
-        }
+        return response()->json([
+            'status' => true,
+            'user_message' => $userMessage,
+            'prediction' => $result,
+            'bot_message' => $botMessage,
+        ]);
     }
 
     public function getMessages(Request $request, int $id)
@@ -73,36 +71,11 @@ class ChatController extends Controller
         ]);
     }
 
+    /** GET /api/test-ai - is the ML API reachable? */
     public function testAiConnection()
     {
-        try {
-            $response = Http::timeout(20)->post($this->aiUrl(), [
-                'symptoms' => ['headache', 'high_fever'],
-            ]);
+        $health = $this->mlApi->health();   // 503 JSON answer if it is not
 
-            return response()->json([
-                'status' => $response->status(),
-                'success' => $response->successful(),
-            ]);
-        } catch (\Throwable $e) {
-            return response()->json(['status' => false, 'success' => false], 502);
-        }
-    }
-
-    private function botReply(string $message, string $lang = 'en'): array
-    {
-        $symptoms = array_values(array_filter(array_map('trim', explode(',', $message))));
-
-        // ml-api returns Arabic text itself when lang=ar (no online translation needed)
-        $response = Http::timeout(20)->post($this->aiUrl(), [
-            'symptoms' => $symptoms,
-            'lang' => $lang,
-        ]);
-
-        if (!$response->successful()) {
-            throw new \RuntimeException('AI Error: ' . $response->status() . ' - ' . $response->body());
-        }
-
-        return $response->json();
+        return response()->json(['success' => true, 'model_version' => $health['model_version']]);
     }
 }

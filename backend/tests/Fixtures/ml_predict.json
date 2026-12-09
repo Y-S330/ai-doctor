@@ -1,0 +1,154 @@
+{
+ "model_version": "nb-2026-12-09",
+ "lang": "en",
+ "matched": [
+  {
+   "input": "burning when peeing",
+   "id": "painful urination",
+   "name": "Pain or burning when peeing"
+  },
+  {
+   "input": "peeing often",
+   "id": "frequent urination",
+   "name": "Peeing often"
+  },
+  {
+   "input": "bladder pain",
+   "id": "suprapubic pain",
+   "name": "Pain low in the belly, above the pubic bone"
+  }
+ ],
+ "valid_symptoms": [
+  "Pain or burning when peeing",
+  "Peeing often",
+  "Pain low in the belly, above the pubic bone"
+ ],
+ "invalid_symptoms": [],
+ "confidence_level": "medium",
+ "low_confidence_message": null,
+ "urgency": {
+  "level": "see_doctor",
+  "label": "See a doctor",
+  "text": "Book a visit with a doctor in the next few days."
+ },
+ "red_flags": [],
+ "emergency_message": null,
+ "predictions": [
+  {
+   "id": "urinary tract infection",
+   "disease": "Urinary tract infection (UTI)",
+   "probability": 0.49,
+   "confidence": 49.0,
+   "description": "A bladder infection causing burning when peeing, needing to pee often and lower belly pain. Common, especially in women.",
+   "why": [
+    "Pain low in the belly, above the pubic bone",
+    "Peeing often",
+    "Pain or burning when peeing"
+   ],
+   "precautions": [
+    "Drink plenty of water.",
+    "Do not hold in urine; empty your bladder fully."
+   ],
+   "see_doctor_if": [
+    "Symptoms do not improve in 2 days, you are a man, pregnant, or it keeps returning.",
+    "Fever, back or side pain, or vomiting (urgent: possible kidney infection)."
+   ],
+   "specialist": "general_practitioner",
+   "doctor": "General practitioner (family doctor)",
+   "urgency": "see_doctor",
+   "severity": "See a doctor"
+  },
+  {
+   "id": "urethritis",
+   "disease": "Urethritis (inflamed urine tube)",
+   "probability": 0.2167,
+   "confidence": 21.7,
+   "description": "Inflammation of the tube that carries urine out, often from a sexually transmitted infection, causing burning and discharge.",
+   "why": [
+    "Peeing often",
+    "Pain or burning when peeing",
+    "Pain low in the belly, above the pubic bone"
+   ],
+   "precautions": [
+    "Avoid sex until tested and treated."
+   ],
+   "see_doctor_if": [
+    "Burning when peeing with discharge: get tested; partners may need treatment too."
+   ],
+   "specialist": "urologist",
+   "doctor": "Urologist",
+   "urgency": "see_doctor",
+   "severity": "See a doctor"
+  },
+  {
+   "id": "pyelonephritis",
+   "disease": "Kidney infection (pyelonephritis)",
+   "probability": 0.152,
+   "confidence": 15.2,
+   "description": "A bladder infection that has spread to a kidney, causing fever, side or back pain and feeling very unwell. Needs prompt treatment.",
+   "why": [
+    "Peeing often",
+    "Pain or burning when peeing",
+    "Pain low in the belly, above the pubic bone"
+   ],
+   "precautions": [
+    "Drink plenty of fluids and rest.",
+    "See a doctor today."
+   ],
+   "see_doctor_if": [
+    "Fever with side pain and urinary symptoms (today).",
+    "Vomiting so much you cannot keep fluids down, or confusion (emergency)."
+   ],
+   "specialist": "general_practitioner",
+   "doctor": "General practitioner (family doctor)",
+   "urgency": "urgent",
+   "severity": "Urgent"
+  },
+  {
+   "id": "kidney stone",
+   "disease": "Kidney stone",
+   "probability": 0.1384,
+   "confidence": 13.8,
+   "description": "A hard stone in the urinary tract causing severe pain in the side or back that comes in waves, often with blood in the urine and nausea.",
+   "why": [
+    "Peeing often",
+    "Pain or burning when peeing",
+    "Pain low in the belly, above the pubic bone"
+   ],
+   "precautions": [
+    "Drink plenty of water."
+   ],
+   "see_doctor_if": [
+    "Severe side pain: see a doctor today.",
+    "Pain with fever or chills, or you cannot pee (emergency)."
+   ],
+   "specialist": "urologist",
+   "doctor": "Urologist",
+   "urgency": "urgent",
+   "severity": "Urgent"
+  },
+  {
+   "id": "balanitis",
+   "disease": "Balanitis (inflamed head of the penis)",
+   "probability": 0.0007,
+   "confidence": 0.1,
+   "description": "The head of the penis becomes red, sore and itchy, often from infection or irritation. Common and treatable.",
+   "why": [
+    "Pain low in the belly, above the pubic bone",
+    "Pain or burning when peeing"
+   ],
+   "precautions": [
+    "Wash gently with warm water daily and dry well.",
+    "Avoid perfumed soaps."
+   ],
+   "see_doctor_if": [
+    "It does not improve in a few days, or there is discharge or pain when peeing."
+   ],
+   "specialist": "urologist",
+   "doctor": "Urologist",
+   "urgency": "see_doctor",
+   "severity": "See a doctor"
+  }
+ ],
+ "disclaimer": "AI Doctor is an assistant, not a doctor. It can be wrong, and it never recommends any medicine. Always confirm with a healthcare professional."
+}

@@ -1,0 +1,82 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Laravel\Sanctum\Sanctum;
+use Tests\TestCase;
+
+/** Accounts: register, login rules, logout, profile and account deletion. Mail goes nowhere (MAIL_MAILER=array). */
+class AuthTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_register_creates_an_unverified_user(): void
+    {
+        $this->postJson('/api/register', [
+            'name' => 'Test', 'email' => 'new@example.test',
+            'password' => 'secret123', 'password_confirmation' => 'secret123',
+        ])->assertStatus(201)->assertJsonPath('mail_sent', true);
+
+        $user = User::where('email', 'new@example.test')->first();
+        $this->assertNull($user->email_verified_at);
+        $this->assertTrue(Hash::check('secret123', $user->password));   // stored hashed, not as typed
+    }
+
+    public function test_register_is_validated(): void
+    {
+        $this->postJson('/api/register', ['name' => 'T', 'email' => 'bad', 'password' => 'short'])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['email', 'password']);
+    }
+
+    public function test_login_rules(): void
+    {
+        User::factory()->create(['email' => 'ok@example.test']);
+        User::factory()->unverified()->create(['email' => 'new@example.test']);
+
+        $this->postJson('/api/login', ['email' => 'ok@example.test', 'password' => 'wrong'])->assertStatus(401);
+        $this->postJson('/api/login', ['email' => 'nobody@example.test', 'password' => 'password'])->assertStatus(401);
+        $this->postJson('/api/login', ['email' => 'new@example.test', 'password' => 'password'])->assertStatus(403);
+        $this->postJson('/api/login', ['email' => 'ok@example.test', 'password' => 'password'])
+            ->assertOk()->assertJsonStructure(['token', 'user' => ['id', 'email']])
+            ->assertJsonMissingPath('user.password');
+    }
+
+    public function test_token_works_until_logout(): void
+    {
+        User::factory()->create(['email' => 'ok@example.test']);
+        $token = $this->postJson('/api/login', ['email' => 'ok@example.test', 'password' => 'password'])->json('token');
+
+        $this->withToken($token)->getJson('/api/user')->assertOk()->assertJsonPath('email', 'ok@example.test');
+        $this->withToken($token)->postJson('/api/logout')->assertOk();
+
+        $this->app['auth']->forgetGuards();   // forget the user remembered from the previous request
+        $this->withToken($token)->getJson('/api/user')->assertStatus(401);
+    }
+
+    public function test_changing_email_needs_verification_again(): void
+    {
+        $user = User::factory()->create(['email' => 'old@example.test']);
+        Sanctum::actingAs($user);
+
+        $this->putJson('/api/profile', ['email' => 'old@example.test'])->assertOk();
+        $this->assertNotNull($user->fresh()->email_verified_at);
+
+        $this->putJson('/api/profile', ['email' => 'changed@example.test'])->assertOk();
+        $this->assertNull($user->fresh()->email_verified_at);
+    }
+
+    public function test_deleting_the_account_needs_the_password(): void
+    {
+        $user = User::factory()->create();
+        Sanctum::actingAs($user);
+
+        $this->deleteJson('/api/user')->assertStatus(422);
+        $this->deleteJson('/api/user', ['password' => 'wrong'])->assertStatus(403);
+        $this->deleteJson('/api/user', ['password' => 'password'])->assertOk();
+        $this->assertModelMissing($user);
+    }
+}

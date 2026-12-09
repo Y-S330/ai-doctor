@@ -149,6 +149,22 @@ D and E need C's response format. Each batch: build → test → commit → shor
 - Known limit: a few everyday words have no model symptom (weight loss, thirst, confusion), so they are
   reported as "not recognised" instead of guessed.
 
+## Batch D result (backend history + tests) — done
+- New `checks` table: one row per symptom check (symptoms, language, model version, best guess, confidence,
+  urgency, and the full ML API answer so a past result can be shown again exactly).
+- Endpoints (logged in, own data only): `POST /api/checks`, `GET /api/checks` (newest first, 20 per page),
+  `GET /api/checks/{id}`, `DELETE /api/checks/{id}`, `DELETE /api/checks`, `POST /api/checks/next-question`,
+  `POST /api/symptoms/match`; public `GET /api/symptoms` (cached 1 hour). The ML API is reached only through
+  the backend (`App\Services\MlApi`), so it can stay private when deployed.
+- The current chat endpoint also saves each answer as a check, so history works with today's UI.
+  Profile "analyses completed" now counts checks.
+- Clear errors: unrecognised symptoms → 422 with the ML API's message; ML API down → 503; nothing is saved then.
+  Form requests for the new endpoints; API resources for the history list and a single check.
+- PHPUnit: 26 tests (auth, checks, history, ownership, errors, cascade delete) with a real saved ML API answer.
+  End-to-end API test: 37 checks.
+- D4 (old test users in the dev database): waiting for the user's OK; a copy of the database is in
+  `../extra/database-before-checks-2026-12-09.sqlite`.
+
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.
 - **Medical text quality**: plain, conservative wording from public NIH sources; nothing prescribes medication.

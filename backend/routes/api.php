@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChatController;
+use App\Http\Controllers\CheckController;
+use App\Http\Controllers\SymptomController;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Public: accounts ----------
@@ -18,6 +20,9 @@ Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verifyEmail'])
     ->middleware(['signed', 'throttle:auth'])
     ->name('verification.verify');
 
+// ---------- Public: symptom list for the picker (cached) ----------
+Route::get('/symptoms', [SymptomController::class, 'index'])->middleware('throttle:public');
+
 // ---------- Logged-in user ----------
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [AuthController::class, 'me']);
@@ -25,7 +30,18 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/profile', [AuthController::class, 'updateProfile']);
     Route::delete('/user', [AuthController::class, 'deleteAccount']);
 
-    // Chats belong to the logged-in user
+    // Symptom checks + history (each user sees only their own)
+    Route::middleware('throttle:predict')->group(function () {
+        Route::post('/checks', [CheckController::class, 'store']);
+        Route::post('/checks/next-question', [CheckController::class, 'nextQuestion']);
+        Route::post('/symptoms/match', [SymptomController::class, 'match']);
+    });
+    Route::get('/checks', [CheckController::class, 'index']);
+    Route::get('/checks/{id}', [CheckController::class, 'show'])->whereNumber('id');
+    Route::delete('/checks/{id}', [CheckController::class, 'destroy'])->whereNumber('id');
+    Route::delete('/checks', [CheckController::class, 'destroyAll']);
+
+    // Chats (used by the current analyzing page; each message is also saved as a check)
     Route::post('/chat/create', [ChatController::class, 'createChat']);
     Route::post('/chat/send', [ChatController::class, 'sendMessage'])->middleware('throttle:predict');
     Route::get('/chat/{id}/messages', [ChatController::class, 'getMessages']);

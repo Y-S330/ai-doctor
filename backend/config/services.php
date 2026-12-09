@@ -31,6 +31,7 @@ return [
     // FastAPI model service (ml-api/main.py, Naive Bayes). Base URL, without /predict.
     'ml_api' => [
         'url' => env('ML_API_URL', 'http://127.0.0.1:8002'),
+        'timeout' => (int) env('ML_API_TIMEOUT', 20),   // seconds to wait for an answer
     ],
 
     'slack' => [
