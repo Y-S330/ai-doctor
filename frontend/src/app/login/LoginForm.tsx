@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import { Lock, Mail } from "lucide-react";
 import AuthLayout, { Field, Notice, SubmitButton, commonErrorKey } from "@/components/AuthLayout";
 import { api, LoginNeeded } from "@/lib/api";
-import { extractToken, setToken } from "@/lib/auth";
+import { setToken } from "@/lib/auth";
 
 export default function Login() {
   const router = useRouter();
@@ -24,9 +24,8 @@ export default function Login() {
     setBusy(true);
     setError("");
     try {
-      // LINKED: backend AuthController@login (401 wrong details, 403 email not verified)
-      const data = await api("/api/login", { method: "POST", body: { email, password } });
-      const token = extractToken(data);
+      // LINKED: backend AuthController@login (answers {token, user}; 401 wrong details, 403 email not verified)
+      const { token } = await api<{ token?: string }>("/api/login", { method: "POST", body: { email, password } });
       if (!token) return setError("somethingWentWrong");
       setToken(token);
       router.push("/symptoms");

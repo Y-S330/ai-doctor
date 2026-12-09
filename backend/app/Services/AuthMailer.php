@@ -20,7 +20,8 @@ class AuthMailer
 
     /**
      * Signed, expiring link (Laravel signed URLs) instead of a guessable token.
-     * LINKED: "expires in 60 minutes" in resources/views/emails/verify.blade.php.
+     * LINKED: "expires in 60 minutes" in resources/views/emails/verify.blade.php, and the website's
+     * "The link works for 60 minutes" (verifySentAfter in frontend/src/app/i18n/en.json and ar.json).
      */
     public function sendVerification(User $user): bool
     {

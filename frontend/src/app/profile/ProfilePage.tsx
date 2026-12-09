@@ -10,6 +10,7 @@ import AppHeader, { useLang } from "@/components/AppHeader";
 import { Field, Notice, commonErrorKey } from "@/components/AuthLayout";
 import { api, LoginNeeded } from "@/lib/api";
 import { clearAuth } from "@/lib/auth";
+import { EMAIL } from "../register/RegisterForm";
 
 // LINKED: backend AuthController@me
 interface Me {
@@ -56,10 +57,11 @@ export default function ProfilePage() {
   const save = async () => {
     if (!me) return;
     if (!draft.name.trim()) return setMessage({ kind: "error", key: "nameRequired" });
+    if (!EMAIL.test(draft.email.trim())) return setMessage({ kind: "error", key: "emailInvalid" });
     if (emailChanged && !draft.password) return setMessage({ kind: "error", key: "currentPasswordNeeded" });
     try {
       // A new email must also be verified again; the backend sends the link.
-      await api("/api/profile", {
+      const { user } = await api<{ user: Pick<Me, "name" | "email"> }>("/api/profile", {
         method: "PUT",
         body: {
           name: draft.name.trim(),
@@ -67,7 +69,7 @@ export default function ProfilePage() {
           ...(emailChanged ? { current_password: draft.password } : {}),
         },
       });
-      setMe({ ...me, name: draft.name.trim(), email: draft.email.trim() });
+      setMe({ ...me, name: user.name, email: user.email }); // as saved (emails are kept in lower case)
       setEditing(false);
       setMessage({ kind: "success", key: emailChanged ? "verifyNewEmail" : "profileSaved" });
     } catch (err) {
@@ -80,6 +82,7 @@ export default function ProfilePage() {
   const errorKey = (err: unknown) => {
     const status = (err as { status?: number }).status;
     if (status === 403) return "wrongPassword";
+    // The address was checked above, so a 422 here means another account already uses it.
     if (status === 422) return emailChanged && !draft.password ? "currentPasswordNeeded" : "emailTaken";
     return commonErrorKey(err);
   };

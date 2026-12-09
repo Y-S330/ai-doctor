@@ -67,7 +67,8 @@ function SymptomPicker() {
           ? [...prev, id]
           : prev,
     );
-  const add = (id: string) => setSelected((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  const add = (id: string) =>
+    setSelected((prev) => (prev.includes(id) || prev.length >= MAX_SYMPTOMS ? prev : [...prev, id]));
 
   const analyze = () => router.push(`/analyzing?symptoms=${encodeURIComponent(idsToParam(selected))}`);
 
@@ -113,14 +114,14 @@ function SymptomPicker() {
         {/* Browse: search + body areas + list */}
         <section className="mt-6">
           <div className="relative mb-3">
-            <Search className="absolute top-1/2 size-4 -translate-y-1/2 text-gray-400 ltr:left-4 rtl:right-4" />
+            <Search className="absolute start-4 top-1/2 size-4 -translate-y-1/2 text-gray-400" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("searchSymptoms")}
               aria-label={t("searchSymptoms")}
-              className="h-12 w-full rounded-2xl border border-gray-200 bg-white text-sm shadow-sm focus:outline-none focus:ring-4 focus:ring-blue-100 ltr:pl-11 ltr:pr-4 rtl:pl-4 rtl:pr-11"
+              className="h-12 w-full rounded-2xl border border-gray-200 bg-white text-sm shadow-sm focus:outline-none focus:ring-4 focus:ring-blue-100 ps-11 pe-4"
             />
           </div>
 
@@ -141,7 +142,7 @@ function SymptomPicker() {
           {list && (
             <>
               <p className="mt-4 mb-2 text-xs text-gray-500">
-                {shown.length} {t("symptomsCount")}
+                {t("symptomsCount")} {shown.length}
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3">
                 {shown.map((s) => {

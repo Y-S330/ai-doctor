@@ -11,7 +11,7 @@ import AuthLayout, { Field, Notice, SubmitButton, commonErrorKey } from "@/compo
 import { api } from "@/lib/api";
 
 export const MIN_PASSWORD = 8; // LINKED: 'min:8' password rule in backend AuthController
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // a quick check; the backend checks properly
 
 type Form = { name: string; email: string; password: string; confirm: string; understood: boolean };
 

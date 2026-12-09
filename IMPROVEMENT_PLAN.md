@@ -265,7 +265,7 @@ Done in a separate copy of the project (`.claude/worktrees/mediguide-full-review
 | 1 | Old fixes from the previous session tested and committed (matcher, no-medicine check, model card) | done, `73510e7` (in main) |
 | 2 | ML API and every medical text (EN/AR): symptom ids with commas broke the picker -> ids joined with "\|"; wider no-medicine list; "AND" in capitals | done, `2c07f26` |
 | 3 | Backend, every file: TRUSTED_PROXIES was never read; emails in lower case; reset-email limit; tests can no longer touch a real database or send mail; EN/AR emails; seeder safe; "/" answers JSON; starter files moved to ../extra. Backend tests 31 -> 36, end-to-end 37 -> 39 | done, `734c385` |
-| 4 | Website, every file (texts EN/AR, RTL, errors, unused packages: report only), picker fix tried by hand | next |
+| 4 | Website, every file: profile said "already registered" for an invalid email; profile shows the email as saved; free-text adds respect the 50-symptom limit; login reads the one real token field; clearer texts ("Details and what to do", Arabic symptom count, app name in Arabic); search box uses start/end sides. EN/AR: 226 keys in both, 40 unused (cleanup list). Unused packages (cleanup list, nothing moved): @radix-ui/react-progress, axios, clsx, google-translate-api-x, nodemailer, react-hook-form, react-icons, react-router-dom, tailwind-merge, @types/react-i18next. Browser: comma symptoms -> result, follow-up "No", edit symptoms, Arabic, profile; no console errors | done |
 | 5 | README, project report, sub-READMEs: every number checked against ml-model/reports | to do |
 | 6 | Cross-checks: every LINKED: has its partner, EN/AR complete, no medicine anywhere | to do |
 | 7 | Final full test run + production build, report, then ask about H2 | to do |
