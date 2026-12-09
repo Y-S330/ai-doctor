@@ -256,6 +256,20 @@ D and E need C's response format. Each batch: build → test → commit → shor
   SMTP, private ML API).
 - Next (H2): free host, deploy, then check HTTPS (post-quantum key exchange, certificate chain).
 
+## Full review before H2 (asked for by the user: "do not skip anything, do not take shortcuts")
+Done in a separate copy of the project (`.claude/worktrees/mediguide-full-review-633e62`, branch
+`claude/mediguide-full-review-633e62`); merged into `main` only with the user's OK.
+
+| Part | What | Status |
+|---|---|---|
+| 1 | Old fixes from the previous session tested and committed (matcher, no-medicine check, model card) | done, `73510e7` (in main) |
+| 2 | ML API and every medical text (EN/AR): symptom ids with commas broke the picker -> ids joined with "\|"; wider no-medicine list; "AND" in capitals | done, `2c07f26` |
+| 3 | Backend, every file: TRUSTED_PROXIES was never read; emails in lower case; reset-email limit; tests can no longer touch a real database or send mail; EN/AR emails; seeder safe; "/" answers JSON; starter files moved to ../extra. Backend tests 31 -> 36, end-to-end 37 -> 39 | done, `734c385` |
+| 4 | Website, every file (texts EN/AR, RTL, errors, unused packages: report only), picker fix tried by hand | next |
+| 5 | README, project report, sub-READMEs: every number checked against ml-model/reports | to do |
+| 6 | Cross-checks: every LINKED: has its partner, EN/AR complete, no medicine anywhere | to do |
+| 7 | Final full test run + production build, report, then ask about H2 | to do |
+
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.
 - **Medical text quality**: plain, conservative wording from public NIH sources; nothing prescribes medication.
