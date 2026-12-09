@@ -46,15 +46,22 @@ export default function FreeTextBox({
       <label htmlFor="free-text" className="mb-2 block text-sm font-semibold text-gray-800">
         {t("describeOwnWords")}
       </label>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <input
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
+        {/* Two lines tall, so the example sentence fits on a phone. Enter searches; Shift+Enter is a new line. */}
+        <textarea
           id="free-text"
+          rows={2}
           value={text}
           maxLength={1000}
+          enterKeyHint="search"
           onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && text.trim() && find()}
+          onKeyDown={(e) => {
+            if (e.key !== "Enter" || e.shiftKey) return;
+            e.preventDefault();
+            if (text.trim() && !busy) find();
+          }}
           placeholder={t("describePlaceholder")}
-          className="h-11 flex-1 rounded-xl border border-gray-200 px-4 text-sm focus:outline-none focus:ring-4 focus:ring-blue-100"
+          className="flex-1 resize-none rounded-xl border border-gray-200 px-4 py-2.5 text-sm leading-6 focus:outline-none focus:ring-4 focus:ring-blue-100"
         />
         <button
           onClick={find}

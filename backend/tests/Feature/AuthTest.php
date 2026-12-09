@@ -65,7 +65,13 @@ class AuthTest extends TestCase
         $this->putJson('/api/profile', ['email' => 'old@example.test'])->assertOk();
         $this->assertNotNull($user->fresh()->email_verified_at);
 
-        $this->putJson('/api/profile', ['email' => 'changed@example.test'])->assertOk();
+        // A new email needs the current password (missing: 422, wrong: 403, right: saved).
+        $this->putJson('/api/profile', ['email' => 'changed@example.test'])->assertStatus(422);
+        $this->putJson('/api/profile', ['email' => 'changed@example.test', 'current_password' => 'wrong'])->assertStatus(403);
+        $this->assertSame('old@example.test', $user->fresh()->email);
+
+        $this->putJson('/api/profile', ['email' => 'changed@example.test', 'current_password' => 'password'])->assertOk();
+        $this->assertSame('changed@example.test', $user->fresh()->email);
         $this->assertNull($user->fresh()->email_verified_at);
     }
 

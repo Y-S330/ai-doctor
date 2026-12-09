@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { Lock } from "lucide-react";
 import AuthLayout, { Field, Notice, SubmitButton, commonErrorKey } from "@/components/AuthLayout";
-import { MIN_PASSWORD } from "../../../components/forms/RegisterForm";
+import { MIN_PASSWORD } from "../register/RegisterForm";
 import { api } from "@/lib/api";
 
 export default function ResetPasswordPage() {

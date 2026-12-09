@@ -63,12 +63,19 @@ class MlApi
             throw MlApiException::unavailable();
         }
 
-        return $response->json();
+        $data = $response->json();
+        if (!is_array($data)) {   // not JSON at all: treat it like any other ML API failure
+            report(new \RuntimeException("ML API {$path} did not answer with JSON"));
+            throw MlApiException::unavailable();
+        }
+
+        return $data;
     }
 
     private function notRecognised(Response $response): MlApiException
     {
-        $detail = $response->json('detail') ?? [];
+        $detail = $response->json('detail');
+        $detail = is_array($detail) ? $detail : [];   // FastAPI can also send a plain text detail
 
         return new MlApiException(
             $detail['message'] ?? 'None of these symptoms was recognised.',

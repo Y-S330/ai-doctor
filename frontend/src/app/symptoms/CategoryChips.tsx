@@ -60,7 +60,7 @@ export default function CategoryChips({
         key={id}
         onClick={() => onChange(on ? "all" : id)}
         aria-pressed={on}
-        className={`flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition ${
+        className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-2 text-sm font-medium transition ${
           on
             ? "border-blue-500 bg-blue-500 text-white shadow-sm"
             : "border-gray-200 bg-white text-gray-700 hover:border-blue-300 hover:bg-blue-50"
@@ -73,7 +73,9 @@ export default function CategoryChips({
   };
 
   return (
-    <div className="flex flex-wrap gap-2">
+    // Phones: one row you swipe sideways, so the areas never push the symptom list off the screen.
+    // Wider screens: the areas wrap onto a few lines.
+    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
       {chip("all", t("allAreas"), null)}
       {categories.map((c) => chip(c.id, c[lang], ICONS[c.id] ?? Circle))}
     </div>

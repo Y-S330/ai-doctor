@@ -202,5 +202,7 @@
   "deleteAccount": "Delete account",
   "deleteAccountText": "This deletes your account and all your saved checks. It cannot be undone. Enter your password to confirm.",
   "deleteForever": "Delete my account",
-  "wrongPassword": "The password is not correct."
+  "wrongPassword": "The password is not correct.",
+  "currentPassword": "Current password",
+  "currentPasswordNeeded": "Enter your current password to change your email."
 }

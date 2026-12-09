@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ReactNode } from "react";
-import AnimatedPage from "../../components/animation/AnimatedPage";
+import AnimatedPage from "@/components/AnimatedPage";
 import Providers from "./providers";
 // Fonts
 const geistSans = Geist({

@@ -80,6 +80,8 @@ Five models were compared on the validation split (`reports/benchmark.md`):
 | Random Forest | 86.8% | 97.7% | 0.475 | 0.032 | 175 MB |
 | Gradient Boosting | 85.6% | 96.5% | 0.870 | 0.170 | 2.2 MB |
 
+![Five models compared: accuracy and calibration error](../ml-model/reports/charts/model_comparison.png)
+
 Real users type 1–3 symptoms, not the ~6 a dataset row has, so the two best models were compared again
 with only *k* symptoms kept (`reports/selection.md`). Naive Bayes stayed as accurate as logistic
 regression and was much better calibrated at every *k* (e.g. 2 symptoms: error 0.034 vs 0.150). Honest
@@ -97,6 +99,9 @@ whether the app names a condition at all. Naive Bayes is also tiny and fast, and
    *low* < 35% (below this line the right answer is no longer reliably in the top 3), *medium* between.
 5. **One final score** on the untouched test split.
 
+The charts in this report are made from the saved results by `ml-model/pipeline/charts.py`
+(run it again after retraining).
+
 The trained model is saved as plain numeric tables (`model/symptom_model.npz` + `model_info.json`), so the
 service needs only NumPy to run it.
 
@@ -109,6 +114,8 @@ service needs only NumPy to run it.
 | 3 symptoms | 69.8% | 92.8% | 97.4% | 0.022 |
 | **Typical user** (1–4 symptoms, sometimes one unrelated) | **53.6%** | **77.4%** | **86.1%** | **0.020** |
 
+![Accuracy by number of symptoms entered](../ml-model/reports/charts/accuracy_by_symptoms.png)
+
 By confidence level (typical-user input):
 
 | Level | Share of cases | Top-1 | Top-3 |
@@ -116,6 +123,8 @@ By confidence level (typical-user input):
 | high | 41% | 92% | 97% |
 | medium | 21% | 45% | 95% |
 | low | 38% | 18% | 47% |
+
+![How often each confidence level is right](../ml-model/reports/charts/confidence_levels.png)
 
 The *low* row is why the app does not name a condition when confidence is low.
 

@@ -14,6 +14,20 @@ const API = process.env.NEXT_PUBLIC_API_URL as string;
 
 type Status = "waiting" | "verifying" | "success" | "error";
 
+/**
+ * Only ever call our own API's verify endpoint, exactly: same server, and the path must be
+ * /api/email/verify/<number>/<hash>, so a crafted link (e.g. with "../") cannot point anywhere else.
+ * LINKED: the verify route in backend routes/api.php
+ */
+function isOurVerifyLink(link: string): boolean {
+  try {
+    const url = new URL(link);
+    return url.origin === new URL(API).origin && /^\/api\/email\/verify\/\d+\/[0-9a-f]+$/.test(url.pathname);
+  } catch {
+    return false; // not a valid address at all
+  }
+}
+
 export default function VerifyEmailPage() {
   return (
     <Suspense>
@@ -28,8 +42,7 @@ function VerifyEmailContent() {
   const email = params.get("email") ?? "";
   // Signed link from the email: <API>/api/email/verify/{id}/{hash}?expires=..&signature=..
   const verifyUrl = params.get("verify");
-  // Only ever call our own API's verify endpoint. LINKED: verify route in backend routes/api.php
-  const badLink = !!verifyUrl && !verifyUrl.startsWith(`${API}/api/email/verify/`);
+  const badLink = !!verifyUrl && !isOurVerifyLink(verifyUrl);
 
   const [status, setStatus] = useState<Status>(badLink ? "error" : verifyUrl ? "verifying" : "waiting");
   const [problem, setProblem] = useState(badLink ? "verifyLinkInvalid" : ""); // translation key

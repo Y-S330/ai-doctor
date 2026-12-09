@@ -25,7 +25,7 @@ export default function ProfilePage() {
   const { t } = useTranslation();
   const lang = useLang();
   const [me, setMe] = useState<Me | null>(null);
-  const [draft, setDraft] = useState({ name: "", email: "" }); // the edit form
+  const [draft, setDraft] = useState({ name: "", email: "", password: "" }); // the edit form
   const [editing, setEditing] = useState(false);
   const [message, setMessage] = useState<{ kind: "error" | "success"; key: string } | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -45,26 +45,43 @@ export default function ProfilePage() {
 
   const startEdit = () => {
     if (!me) return;
-    setDraft({ name: me.name, email: me.email });
+    setDraft({ name: me.name, email: me.email, password: "" });
     setMessage(null);
     setEditing(true);
   };
 
+  // A new email needs the current password (LINKED: backend AuthController@updateProfile).
+  const emailChanged = me !== null && draft.email.trim().toLowerCase() !== me.email.toLowerCase();
+
   const save = async () => {
     if (!me) return;
     if (!draft.name.trim()) return setMessage({ kind: "error", key: "nameRequired" });
+    if (emailChanged && !draft.password) return setMessage({ kind: "error", key: "currentPasswordNeeded" });
     try {
-      // LINKED: backend AuthController@updateProfile (a new email must be verified again)
-      await api("/api/profile", { method: "PUT", body: { name: draft.name.trim(), email: draft.email } });
-      const emailChanged = draft.email.toLowerCase() !== me.email.toLowerCase();
-      setMe({ ...me, name: draft.name.trim(), email: draft.email });
+      // A new email must also be verified again; the backend sends the link.
+      await api("/api/profile", {
+        method: "PUT",
+        body: {
+          name: draft.name.trim(),
+          email: draft.email.trim(),
+          ...(emailChanged ? { current_password: draft.password } : {}),
+        },
+      });
+      setMe({ ...me, name: draft.name.trim(), email: draft.email.trim() });
       setEditing(false);
       setMessage({ kind: "success", key: emailChanged ? "verifyNewEmail" : "profileSaved" });
     } catch (err) {
       onError(err, () =>
-        setMessage({ kind: "error", key: (err as { status?: number }).status === 422 ? "emailTaken" : commonErrorKey(err) }),
+        setMessage({ kind: "error", key: errorKey(err) }),
       );
     }
+  };
+
+  const errorKey = (err: unknown) => {
+    const status = (err as { status?: number }).status;
+    if (status === 403) return "wrongPassword";
+    if (status === 422) return emailChanged && !draft.password ? "currentPasswordNeeded" : "emailTaken";
+    return commonErrorKey(err);
   };
 
   const signOut = async () => {
@@ -165,6 +182,16 @@ export default function ProfilePage() {
                     value={draft.email}
                     onChange={(e) => setDraft({ ...draft, email: e.target.value })}
                   />
+                  {emailChanged && (
+                    <Field
+                      label={t("currentPassword")}
+                      icon={Lock}
+                      type="password"
+                      autoComplete="current-password"
+                      value={draft.password}
+                      onChange={(e) => setDraft({ ...draft, password: e.target.value })}
+                    />
+                  )}
                   <div className="flex gap-3">
                     <button onClick={save} className="rounded-xl bg-blue-600 px-5 py-2 font-medium text-white hover:bg-blue-700">
                       {t("save")}

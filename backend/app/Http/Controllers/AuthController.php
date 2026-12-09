@@ -86,21 +86,28 @@ class AuthController extends Controller
             'name' => 'sometimes|string|max:255',
             'email' => 'sometimes|email|max:255|unique:users,email,' . $user->id,
             'password' => 'sometimes|min:8|confirmed',
-            'current_password' => 'required_with:password|string',
+            'current_password' => 'nullable|string',
         ]);
 
-        // A new password needs the current one, so a stolen or forgotten-open session
-        // cannot lock the owner out. Checked before anything is changed.
-        if (isset($data['password']) && !Hash::check($data['current_password'], $user->password)) {
-            return response()->json(['error' => 'Wrong password', 'message' => 'Wrong password'], 403);
+        // Only a real change of address needs re-verification (and the password, below).
+        $emailChanged = isset($data['email']) && strcasecmp($data['email'], $user->email) !== 0;
+
+        // A new password or a new email needs the current password, so someone using a phone left
+        // signed in cannot take the account over (new email + "forgot password" would be enough).
+        // Checked before anything is changed. LINKED: frontend src/app/profile/ProfilePage.tsx
+        if (isset($data['password']) || $emailChanged) {
+            if (empty($data['current_password'])) {
+                throw ValidationException::withMessages(['current_password' => ['Enter your current password to make this change.']]);
+            }
+            if (!Hash::check($data['current_password'], $user->password)) {
+                return response()->json(['error' => 'Wrong password', 'message' => 'Wrong password'], 403);
+            }
         }
 
         if (isset($data['name'])) {
             $user->name = $data['name'];
         }
 
-        // Only a real change of address needs re-verification.
-        $emailChanged = isset($data['email']) && strcasecmp($data['email'], $user->email) !== 0;
         if ($emailChanged) {
             $user->email = $data['email'];
             $user->email_verified_at = null;

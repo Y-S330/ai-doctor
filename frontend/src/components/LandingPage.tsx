@@ -9,7 +9,7 @@ import { BellRing, Languages, ListChecks, MessageSquareText, ShieldCheck, Sparkl
 import { LanguageSwitch } from "@/components/AppHeader";
 import { getToken } from "@/lib/auth";
 
-export default function Hero() {
+export default function LandingPage() {
   const { t } = useTranslation();
   const loggedIn = Boolean(getToken()); // the page renders in the browser only (see providers.tsx)
 
@@ -30,7 +30,7 @@ export default function Hero() {
       <nav className="sticky top-0 z-50 border-b border-gray-100 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/imges/logo.jpeg" alt="" width={40} height={40} className="rounded-xl object-cover" />
+            <Image src="/images/logo.jpeg" alt="" width={40} height={40} className="rounded-xl object-cover" />
             <div className="leading-tight">
               <p className="text-lg font-bold text-slate-900">{t("appName")}</p>
               <p className="text-xs text-slate-400">{t("tagline")}</p>
@@ -105,7 +105,7 @@ export default function Hero() {
         </div>
 
         <div className="relative h-72 overflow-hidden rounded-3xl shadow-lg sm:h-96 md:h-[520px]">
-          <Image src="/imges/hero.jpg" alt="" fill className="object-cover" priority />
+          <Image src="/images/hero.jpg" alt="" fill className="object-cover" priority />
           <div className="absolute start-4 top-4 rounded-xl bg-white/95 px-4 py-2 shadow">
             <p className="text-xs text-gray-500">{t("heroCard1Label")}</p>
             <p className="text-sm font-bold text-gray-800">{t("heroCard1Value")}</p>

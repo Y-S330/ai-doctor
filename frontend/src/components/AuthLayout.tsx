@@ -23,7 +23,7 @@ export default function AuthLayout({
     <div className="flex min-h-screen flex-col bg-gradient-to-b from-blue-50 to-white">
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
         <Link href="/" className="flex items-center gap-3">
-          <Image src="/imges/logo.jpeg" alt="" width={44} height={44} className="rounded-xl object-cover" />
+          <Image src="/images/logo.jpeg" alt="" width={44} height={44} className="rounded-xl object-cover" />
           <div className="leading-tight">
             <p className="text-lg font-bold text-slate-900">{t("appName")}</p>
             <p className="text-xs text-slate-400">{t("tagline")}</p>

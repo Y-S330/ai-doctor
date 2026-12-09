@@ -84,6 +84,19 @@ Not "smarter AI", but a better **tool** for this one job:
 - Production `.env`: `APP_DEBUG=false`, real `APP_URL`/`FRONTEND_URL`, HTTPS, trusted proxies set for the host.
 - A real database (MySQL/Postgres) instead of SQLite if the host needs it; mail through the host's SMTP.
 - Large tracked media (the 27 MB video) → Git LFS or left out of the repo before pushing to GitHub.
+- HTTPS must use hybrid post-quantum key exchange (X25519MLKEM768) and a certificate chain that does not rely on
+  P-256 CA keys (Chrome/Edge stop trusting those from 15 March 2027). Checked on the live site after deploy.
+- Passwords hashed with Argon2id (OWASP's first choice; old bcrypt hashes upgrade on next sign-in).
+- "Continue with Google" (only name + email; no Google review needed for these) and a privacy policy page
+  (Google requires it, and a health app should have one). Finished after the site has its real address.
+
+## Future plans (asked for by the user on 2026-12-09, after Batch G)
+| # | Plan | Notes |
+|---|---|---|
+| I | **What to do next / where to go**: for each result, which hospital department or clinic to visit (EN/AR), how soon, and what to tell the doctor (your symptoms, since when). | Extends "who to see". No medicine, as always. |
+| J | **Care near you, pilot ("under development")**: one region first, Greater Cairo and its neighbours (e.g. Cairo, Giza, Qalyubia, Sharqiya). A few hub areas spread like a triangle over the region; for each, the top 3 places for the needed department, so people see what is nearest. Not the whole country. | Needs a real, licensed data source (no invented doctors). "Top" needs an honest rule (e.g. nearest, or has the department). Decide before building. |
+| K | **Security review**: look for exploits and bugs an attacker could use (sign-in and tokens, who can see what, injection, XSS, rate limits, secrets, outdated packages), possibly AI-assisted, then fix. | For the future, even though the demo is not for real patients. |
+| L | Sign in with Google + privacy policy page | Planned inside Phase H (above). |
 
 ---
 
@@ -214,6 +227,20 @@ D and E need C's response format. Each batch: build → test → commit → shor
   Every number in them is taken from `ml-model/reports` or the test runs.
 - Old Random Forest files (notebook, Streamlit app, pickles, CSVs) moved from `ml-model/` to
   `../extra/old-rf-model-2026-12-09/`; old READMEs to `../extra/old-readmes-2026-12-09/` (logged in MOVE_LOG.csv).
+
+## Verification pass (before Phase H) — done
+- Whole app walked in the browser on a phone-sized screen in EN and AR: own words -> symptoms found ->
+  analyze -> result -> follow-up -> my checks -> profile -> sign out; signed-out pages send to sign in.
+- Picker: body areas are one sideways-swipe row on phones (wrap on wider screens) and hide while searching,
+  so search, areas and the list never cover each other; the own-words box is two lines tall.
+- Security: a new email now also needs the current password (stops a takeover from a phone left signed in);
+  the verify-email page only calls an exact `/api/email/verify/<id>/<hash>` link on our own API.
+- Backend ML API client: a non-JSON answer or a text error from the ML API now gives a clean 503/422.
+- Phase G charts: `ml-model/pipeline/charts.py` -> `ml-model/reports/charts/` (models compared, accuracy by
+  number of symptoms, confidence levels), shown in `docs/PROJECT_REPORT.md`. The "before" is the Random
+  Forest row (the old model's algorithm) on the same split.
+- Tidy-up: `frontend/components/` folded into `src/`, 12 unused files moved to `../extra`, `imges` -> `images`.
+- Results: test-all.ps1 6/6 (incl. end-to-end), production build 15 pages.
 
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.
