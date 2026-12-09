@@ -83,7 +83,7 @@ def to_tables(nb, floor):
 
 
 def add_unrelated_symptom(X_partial, X_full, rng, chance):
-    """With the given chance per row, switch on one symptom the row's condition did NOT have."""
+    """With the given chance per row, switch on one symptom this row did NOT have (a symptom unrelated to it)."""
     out = X_partial.copy()
     for i in range(len(out)):
         if rng.random() < chance:
@@ -329,7 +329,7 @@ def write_model_card(info, alpha, floor, val_loss, case_rows):
     lines += [
         "",
         "Misses are mostly close neighbours that symptoms alone cannot separate (stroke vs TIA, heart",
-        "attack vs angina, asthma vs COPD). Some come from gaps in the generated dataset: it never lists",
+        "attack vs angina, GERD vs hiatal hernia, appendicitis vs diverticulitis). Some come from gaps in the generated dataset: it never lists",
         "sneezing for the common cold or fatigue for depression. Step 3b fills these gaps with textbook rows",
         "built from each condition's real common symptoms (`ml-api/knowledge`).",
         "",

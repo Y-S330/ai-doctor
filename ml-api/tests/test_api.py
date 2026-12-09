@@ -152,6 +152,36 @@ def test_match_ignores_denied_symptoms(typed, expected):
     assert [m["id"] for m in body["matched"]] == expected and body["unknown"] == []
 
 
+@pytest.mark.parametrize("typed, expected", [
+    ("I have pins and needles in my hand", ["paresthesia"]),      # a name that contains "and"
+    ("no fever, pins and needles", ["paresthesia"]),
+    ("no pins and needles, but a headache", ["headache"]),       # denied name with "and" in it
+    ("Black, tar-like stool and dizziness", ["melena", "dizziness"]),   # a name that contains a comma
+])
+def test_match_keeps_names_that_contain_and_or_a_comma(typed, expected):
+    body = client.post("/match", json={"text": typed}).json()
+    assert [m["id"] for m in body["matched"]] == expected and body["unknown"] == []
+
+
+def test_every_symptom_name_finds_itself():
+    """Every id, English and Arabic name and synonym must find exactly its own symptom.
+    The picker sends ids (e.g. "symptoms of the scrotum and testes"), so none may be split apart.
+    LINKED: text_match.match_text steps 1-2."""
+    wrong = []
+    for key, s in main.KNOW["symptoms"].items():
+        for word in [key, s["en"], s["ar"]] + s["also"]:
+            matched, unknown = main.match_text([word], main.SEARCH)
+            if [m["id"] for m in matched] != [key] or unknown:
+                wrong.append((key, word))
+    assert wrong == []
+
+
+def test_predict_accepts_picked_ids_with_and_or_commas():
+    ids = ["symptoms of the scrotum and testes", "muscle cramps, contractures, or spasms", "problems with movement"]
+    body = predict(ids)
+    assert [m["id"] for m in body["matched"]] == ids and body["invalid_symptoms"] == []
+
+
 def test_match_reports_unknown_words():
     body = client.post("/match", json={"text": "fever, blorp", "lang": "ar"}).json()
     assert [m["id"] for m in body["matched"]] == ["fever"] and body["unknown"] == ["blorp"]

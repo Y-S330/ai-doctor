@@ -86,7 +86,7 @@ same author, so part of this gain measures agreement with the knowledge layer, n
 | tooth abscess | toothache, jaw swelling, facial pain | tooth abscess (40%) | 1 (2) | medium |
 
 Misses are mostly close neighbours that symptoms alone cannot separate (stroke vs TIA, heart
-attack vs angina, asthma vs COPD). Some come from gaps in the generated dataset: it never lists
+attack vs angina, GERD vs hiatal hernia, appendicitis vs diverticulitis). Some come from gaps in the generated dataset: it never lists
 sneezing for the common cold or fatigue for depression. Step 3b fills these gaps with textbook rows
 built from each condition's real common symptoms (`ml-api/knowledge`).
 

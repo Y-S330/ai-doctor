@@ -8,7 +8,7 @@ AI Doctor - ML API (FastAPI). Start it with:   venv\\Scripts\\python -m uvicorn 
   POST /next-question   symptoms -> the one extra symptom worth asking about to make the result clearer
 
 Product rule: AI Doctor never suggests medicine - only precautions and when to see a doctor.
-LINKED: called by backend/app/Http/Controllers/ChatController.php (address in ML_API_URL).
+LINKED: called only by the backend, backend/app/Services/MlApi.php (address in ML_API_URL).
 """
 import sys
 from pathlib import Path
@@ -82,8 +82,8 @@ def as_row(symptom_ids):
 def describe(c, probability, columns, lang):
     """One possible condition, in the user's language.
 
-    LINKED: the current result page (frontend/src/app/result/page.tsx) reads disease, confidence,
-    description, precautions, doctor and severity - keep those names until the new page (Batch E).
+    LINKED: the website reads these field names (frontend/src/lib/types.ts, Prediction) and the
+    backend stores the whole answer with each check - renaming one breaks the result page.
     """
     key = CLASSES[c]
     k = KNOW["conditions"][key]

@@ -43,8 +43,8 @@
     "name": {"en": "COPD (chronic lung disease)", "ar": "مرض الانسداد الرئوي المزمن"},
     "about": {"en": "Long-term lung damage, usually from smoking, causing breathlessness, cough and mucus that slowly get worse.", "ar": "تلف طويل الأمد في الرئتين غالبًا بسبب التدخين، يسبب ضيق التنفس والسعال والبلغم ويسوء تدريجيًا."},
     "common_symptoms": ["shortness of breath", "cough", "coughing up sputum", "wheezing", "fatigue"],
-    "advice": {"en": ["Stopping smoking is the most important step.", "Stay active and get the flu vaccine."],
-               "ar": ["الإقلاع عن التدخين هو الخطوة الأهم.", "حافظ على نشاطك وخذ لقاح الإنفلونزا."]},
+    "advice": {"en": ["Stopping smoking is the most important step.", "Stay active, and keep away from people with colds or flu."],
+               "ar": ["الإقلاع عن التدخين هو الخطوة الأهم.", "حافظ على نشاطك، وابتعد عن المصابين بالبرد أو الإنفلونزا."]},
     "see_doctor_if": {"en": ["You are often short of breath or have a long-lasting cough.", "Breathing gets suddenly worse or lips turn blue (emergency)."],
                       "ar": ["كنت تعاني كثيرًا من ضيق التنفس أو سعال مستمر.", "ساء التنفس فجأة أو ازرقت الشفتان (حالة طارئة)."]},
     "specialist": "pulmonologist", "urgency": "see_doctor"

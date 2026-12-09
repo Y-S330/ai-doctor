@@ -21,7 +21,7 @@
   },
   "hypoglycemia": {
     "name": {"en": "Low blood sugar (hypoglycaemia)", "ar": "انخفاض سكر الدم"},
-    "about": {"en": "Blood sugar drops too low, mostly in people treated for diabetes: shaking, sweating, hunger, fast heartbeat and confusion.", "ar": "انخفاض السكر في الدم كثيرًا، غالبًا عند من يتعالجون من السكري: رعشة وتعرق وجوع وتسارع ضربات القلب وتشوش."},
+    "about": {"en": "Blood sugar falls too low, mostly in people treated for diabetes: shaking, sweating, hunger, fast heartbeat and confusion.", "ar": "انخفاض السكر في الدم كثيرًا، غالبًا عند من يتعالجون من السكري: رعشة وتعرق وجوع وتسارع ضربات القلب وتشوش."},
     "common_symptoms": ["sweating", "dizziness", "weakness", "palpitations", "anxiety and nervousness", "fainting"],
     "advice": {"en": ["Eat or drink something sugary now (juice, sweets), then a snack.", "Check your sugar again after 15 minutes."],
                "ar": ["تناول أو اشرب شيئًا سكريًا الآن (عصير أو حلوى) ثم وجبة خفيفة.", "افحص السكر مرة أخرى بعد 15 دقيقة."]},

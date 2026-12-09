@@ -88,8 +88,9 @@ Not "smarter AI", but a better **tool** for this one job:
 - HTTPS must use hybrid post-quantum key exchange (X25519MLKEM768) and a certificate chain that does not rely on
   P-256 CA keys (Chrome/Edge stop trusting those from 15 March 2027). Checked on the live site after deploy.
 - Passwords hashed with Argon2id (OWASP's first choice; old bcrypt hashes upgrade on next sign-in).
-- "Continue with Google" (only name + email; no Google review needed for these) and a privacy policy page
-  (Google requires it, and a health app should have one). Finished after the site has its real address.
+- **Zero cost (user's rule, 2026-12-09):** free hosting and free subdomains only; nothing that needs paying.
+  "Continue with Google" is dropped for this reason (it needs a domain to work for the public).
+  The privacy policy page was kept (done in H1).
 
 ## Future plans (asked for by the user on 2026-12-09, after Batch G)
 | # | Plan | Notes |
@@ -97,7 +98,7 @@ Not "smarter AI", but a better **tool** for this one job:
 | I | **What to do next / where to go**: for each result, which hospital department or clinic to visit (EN/AR), how soon, and what to tell the doctor (your symptoms, since when). | Extends "who to see". No medicine, as always. |
 | J | **Care near you, pilot ("under development")**: one region first, Greater Cairo and its neighbours (e.g. Cairo, Giza, Qalyubia, Sharqiya). A few hub areas spread like a triangle over the region; for each, the top 3 places for the needed department, so people see what is nearest. Not the whole country. | Needs a real, licensed data source (no invented doctors). "Top" needs an honest rule (e.g. nearest, or has the department). Decide before building. |
 | K | **Security review**: look for exploits and bugs an attacker could use (sign-in and tokens, who can see what, injection, XSS, rate limits, secrets, outdated packages), possibly AI-assisted, then fix. | For the future, even though the demo is not for real patients. |
-| L | Sign in with Google + privacy policy page | Planned inside Phase H (above). |
+| L | ~~Sign in with Google~~ | Dropped (zero-cost rule). Privacy page done in H1. |
 
 ---
 
@@ -253,7 +254,7 @@ D and E need C's response format. Each batch: build → test → commit → shor
   new test) and the same basics in `frontend/next.config.ts` (+ no "powered by"). `TRUSTED_PROXIES` for the host.
 - `backend/.env.production.example`: every production setting in one place (debug off, CORS to the real site,
   SMTP, private ML API).
-- Next (H2): pick the host, deploy, then check HTTPS (post-quantum key exchange, certificate chain), Google sign-in.
+- Next (H2): free host, deploy, then check HTTPS (post-quantum key exchange, certificate chain).
 
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.

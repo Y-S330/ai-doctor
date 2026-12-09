@@ -27,9 +27,11 @@ ARABIC = re.compile(r"[؀-ۿ]")
 # Advice, "see a doctor if" and red-flag texts must not contain any of these words (English or Arabic).
 NO_MEDICINE = re.compile(
     r"pharmac|medicine|medication|antibiotic|antifungal|antihistamine|antiviral|antacid|pain ?relief|"
-    r"painkiller|ibuprofen|aspirin|paracetamol|tablet|pills?|doses?|inhaler|adrenaline|steroid|"
-    r"laxative|ointment|creams?|drops|spray|supplement|leaflet|"
-    r"صيدل|دواء|أدوية|مسكن|مضاد حيوي|مضادات|كريم|قطرة|قطرات|أقراص|بخاخ|مرهم|جرعة|ملين|مكمل",
+    r"painkiller|ibuprofen|aspirin|paracetamol|tablet|\bpills?\b|\bdoses?\b|inhaler|adrenaline|steroid|"
+    r"laxative|ointment|\bcreams?\b|\bdrops\b|spray|supplement|leaflet|vaccin|syrup|lozenge|lotion|inject|"
+    r"antiseptic|"
+    r"صيدل|دواء|أدوية|مسكن|مضاد حيوي|مضادات|كريم|قطرة|قطرات|أقراص|بخاخ|مرهم|جرعة|ملين|مكمل|"
+    r"(?<!حبوب ال)لقاح|تطعيم|حقنة|حقن |لوشن|مطهر",   # "حبوب اللقاح" = pollen, not a vaccine
     re.IGNORECASE)
 # Names and descriptions may mention a medicine only as the CAUSE of the condition (never as a treatment).
 # These are the only conditions where that happens; any other mention is reported.
