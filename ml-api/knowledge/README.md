@@ -28,6 +28,8 @@ Plain data files the ML API reads to explain a prediction. No code runs here exc
 ## Who reads these files
 - `ml-api/main.py` — shows names, advice, urgency and red flags to the user; `symptoms.json` also powers the search.
 - `ml-model/pipeline/train.py` (step A5) — uses each condition's `common_symptoms` to fill gaps in the dataset.
+- The website (LINKED, keep the same ids): the 4 urgency ids of `urgency.json` (`frontend/src/app/result/UrgencyBanner.tsx`)
+  and the body-area ids of `categories.json` (icons in `frontend/src/app/symptoms/CategoryChips.tsx`).
 
 ```
 cd ml-api

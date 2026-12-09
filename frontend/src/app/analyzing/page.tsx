@@ -53,7 +53,8 @@ function Analyzing() {
     if (activeRun === runKey) return () => clearInterval(timer); // already running (double mount)
     activeRun = runKey;
 
-    // LINKED: backend POST /api/checks (CheckController@store) -> ml-api /predict
+    // LINKED: backend POST /api/checks (CheckController@store) -> ml-api /predict.
+    // Symptom ids are sent whole; ml-api text_match.py never splits a known id (some contain commas).
     api<{ data: Check }>("/api/checks", { method: "POST", body: { symptoms, lang } })
       .then(({ data }) => {
         setProgress(100);

@@ -33,7 +33,7 @@ class CheckController extends Controller
     /** GET /api/checks - the user's history, newest first, 20 per page. */
     public function index(Request $request)
     {
-        $checks = $request->user()->checks()->latest()->latest('id')->paginate(20);
+        $checks = $request->user()->checks()->latest()->latest('id')->paginate(20); // LINKED: PAGE_SIZE in frontend src/app/history/page.tsx
 
         return CheckSummaryResource::collection($checks);
     }

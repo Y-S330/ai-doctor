@@ -35,6 +35,7 @@ class AuthController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
+            // LINKED: MIN_PASSWORD in frontend src/app/register/RegisterForm.tsx (also used by reset-password)
             'password' => 'required|string|min:8|confirmed',
         ]);
 
@@ -63,6 +64,7 @@ class AuthController extends Controller
 
         // An unknown email still runs one (thrown-away) password check, so the answer takes the same time
         // and cannot reveal which emails have an account.
+        // LINKED: frontend src/app/login/LoginForm.tsx shows its own message for 401 and 403.
         if (!$user) {
             $dummy = Cache::rememberForever('auth.dummy_hash.' . config('hashing.driver'), fn () => Hash::make(Str::random(40)));
             Hash::check($request->input('password'), $dummy);
@@ -240,7 +242,7 @@ class AuthController extends Controller
         $request->validate([
             'token' => 'required',
             'email' => 'required|email',
-            'password' => 'required|min:8|confirmed',
+            'password' => 'required|min:8|confirmed', // LINKED: MIN_PASSWORD in frontend RegisterForm.tsx
         ]);
 
         $status = Password::reset(

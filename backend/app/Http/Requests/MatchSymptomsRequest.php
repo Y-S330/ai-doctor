@@ -10,7 +10,7 @@ class MatchSymptomsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'text' => 'required|string|max:1000',
+            'text' => 'required|string|max:1000', // LINKED: maxLength in frontend src/app/symptoms/FreeTextBox.tsx
             'lang' => 'nullable|in:en,ar',
         ];
     }

@@ -47,7 +47,8 @@ export default function FreeTextBox({
         {t("describeOwnWords")}
       </label>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
-        {/* Two lines tall, so the example sentence fits on a phone. Enter searches; Shift+Enter is a new line. */}
+        {/* Two lines tall, so the example sentence fits on a phone. Enter searches; Shift+Enter is a new line.
+            maxLength LINKED: backend MatchSymptomsRequest / ml-api TextIn allow 1000 characters. */}
         <textarea
           id="free-text"
           rows={2}

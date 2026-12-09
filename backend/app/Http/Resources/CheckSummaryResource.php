@@ -8,6 +8,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /**
  * One line of the history list: when, which symptoms, the best guess, confidence and urgency.
  * LINKED: reads fields of the /predict answer saved in `result` (ml-api/main.py).
+ * LINKED: the website reads these fields (frontend/src/lib/types.ts CheckSummary).
  */
 class CheckSummaryResource extends JsonResource
 {

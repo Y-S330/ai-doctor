@@ -17,7 +17,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "AI Doctor",
-  description: "AI Medical Assistant",
+  // Shown by search engines and link previews, so it names both languages.
+  description: "Symptom checker in English and Arabic: what to do now and when to see a doctor. | فحص الأعراض بالعربية والإنجليزية: ماذا تفعل الآن ومتى تزور الطبيب.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

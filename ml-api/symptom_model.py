@@ -44,7 +44,8 @@ def predict_proba(model, X):
 
 
 def band(top_probability, low, high):
-    """Confidence level of the best guess. LINKED: same rule as band() in ml-model/pipeline/train.py."""
+    """Confidence level of the best guess. LINKED: same rule as band() in ml-model/pipeline/train.py.
+    LINKED: the website turns the 3 level names into match words (frontend src/app/result/ConditionCard.tsx)."""
     if top_probability >= high:
         return "high"
     if top_probability >= low:

@@ -97,7 +97,7 @@ def match_text(items, index):
     for item in items:
         text = normalize(item)
         # 1. The whole input is one known name, e.g. a symptom picked from the list
-        #    (LINKED: the picker sends symptom ids, frontend src/app/symptoms/page.tsx). Never split it.
+        #    (LINKED: the picker sends symptom ids, frontend src/app/symptoms/page.tsx and analyzing/page.tsx). Never split it.
         if text in index:
             add(item.strip(), index[text])
             continue

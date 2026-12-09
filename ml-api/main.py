@@ -37,6 +37,8 @@ SEARCH = build_index(KNOW["symptoms"])
 app = FastAPI(title="AI Doctor ML API", version=INFO["version"])
 
 # Input limits keep requests small: at most 50 items of up to 100 characters each.
+# LINKED: the backend checks the same limits first (backend/app/Http/Requests/*Request.php), and the
+# website lets a user pick at most 50 symptoms (MAX_SYMPTOMS in frontend src/app/symptoms/page.tsx).
 Item = Annotated[str, Field(max_length=100)]
 Lang = Literal["en", "ar"]
 

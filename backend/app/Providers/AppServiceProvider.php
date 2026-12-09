@@ -25,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Account endpoints: 10 requests per minute per IP, counted separately for each endpoint
+        // (LINKED: the website shows "too many tries" for a 429, frontend src/components/AuthLayout.tsx)
         RateLimiter::for('auth', fn (Request $request) =>
             Limit::perMinute(10)->by($request->ip() . '|' . $request->route()?->getName() . '|' . $request->path())
         );
