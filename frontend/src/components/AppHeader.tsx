@@ -1,6 +1,6 @@
 "use client";
 
-// Shared top bar for the symptom checker pages: back button, logo, page name and EN/AR switch.
+// Shared top bar for the app pages: back button, logo, page name and EN/AR switch.
 import { ArrowLeft, ArrowRight, Stethoscope } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
@@ -22,18 +22,12 @@ export default function AppHeader({
   onLanguageChange?: (lang: Lang) => void;
 }) {
   const router = useRouter();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const lang = useLang();
   const Back = lang === "ar" ? ArrowRight : ArrowLeft; // points "back" in both reading directions
 
-  const switchTo = async (next: Lang) => {
-    if (next === lang) return;
-    await i18n.changeLanguage(next); // also saved in localStorage by the language detector
-    onLanguageChange?.(next);
-  };
-
   return (
-    <header className="w-full border-b border-gray-100 bg-white shadow-sm">
+    <header className="w-full border-b border-gray-100 bg-white shadow-sm print:hidden">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-3 sm:gap-4">
           <button
@@ -57,23 +51,38 @@ export default function AppHeader({
           </div>
         </div>
 
-        <div className="flex items-center gap-1 rounded-xl bg-gray-50 p-1">
-          {(["en", "ar"] as const).map((code) => (
-            <button
-              key={code}
-              onClick={() => switchTo(code)}
-              aria-pressed={lang === code}
-              className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition-all ${
-                lang === code
-                  ? "bg-blue-500 text-white shadow-sm"
-                  : "text-gray-400 hover:text-gray-600"
-              }`}
-            >
-              {code === "en" ? "EN" : "ع"}
-            </button>
-          ))}
-        </div>
+        <LanguageSwitch onChange={onLanguageChange} />
       </div>
     </header>
+  );
+}
+
+/** EN / ع buttons. Used by every page header (the landing page and account pages too). */
+export function LanguageSwitch({ onChange }: { onChange?: (lang: Lang) => void }) {
+  const { i18n } = useTranslation();
+  const lang = useLang();
+
+  const switchTo = async (next: Lang) => {
+    if (next === lang) return;
+    await i18n.changeLanguage(next); // also saved in localStorage by the language detector
+    onChange?.(next);
+  };
+
+  return (
+    <div className="flex items-center gap-1 rounded-xl bg-gray-50 p-1">
+      {(["en", "ar"] as const).map((code) => (
+        <button
+          key={code}
+          onClick={() => switchTo(code)}
+          aria-pressed={lang === code}
+          aria-label={code === "en" ? "English" : "العربية"}
+          className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition-all ${
+            lang === code ? "bg-blue-500 text-white shadow-sm" : "text-gray-400 hover:text-gray-600"
+          }`}
+        >
+          {code === "en" ? "EN" : "ع"}
+        </button>
+      ))}
+    </div>
   );
 }

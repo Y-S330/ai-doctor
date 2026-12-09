@@ -74,9 +74,7 @@ function Analyzing() {
   }, [param, lang]);
 
   return (
-    <div
-      dir={lang === "ar" ? "rtl" : "ltr"}
-      className="flex min-h-screen flex-col items-center justify-center bg-[#f7fbff] px-4 py-10"
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#f7fbff] px-4 py-10"
     >
       <div
         className={`flex size-32 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 shadow-2xl ${

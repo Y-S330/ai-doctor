@@ -1,276 +1,136 @@
 "use client";
 
-import React, { useState } from "react";
-import { useForm } from "react-hook-form";
-import {
-  FaUser,
-  FaEnvelope,
-  FaLock,
-  FaEye,
-  FaEyeSlash,
-} from "react-icons/fa";
+// Sign up. Checks the form in the browser first (same rules as the backend), then creates the
+// account and sends the user to "check your email".
+import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "react-i18next";
+import { Lock, Mail, User } from "lucide-react";
+import AuthLayout, { Field, Notice, SubmitButton, commonErrorKey } from "@/components/AuthLayout";
+import { api } from "@/lib/api";
 
-type Inputs = {
-  fullName: string;
-  email: string;
-  dob: string;
-  password: string;
-  confirmPassword: string;
-  terms: boolean;
-};
+export const MIN_PASSWORD = 8; // LINKED: 'min:8' password rule in backend AuthController
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const RegisterPage: React.FC = () => {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    watch,
-  } = useForm<Inputs>();
+type Form = { name: string; email: string; password: string; confirm: string; understood: boolean };
 
-  // State for password visibility
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
+/** Translation keys of the problems in the form, by field (empty = all good). */
+function problems(f: Form): Partial<Record<keyof Form, string>> {
+  const found: Partial<Record<keyof Form, string>> = {};
+  if (!f.name.trim()) found.name = "nameRequired"; // any language, so Arabic names work too
+  if (!EMAIL.test(f.email)) found.email = "emailInvalid";
+  if (f.password.length < MIN_PASSWORD) found.password = "passwordTooShort";
+  if (f.confirm !== f.password) found.confirm = "passwordsDontMatch";
+  if (!f.understood) found.understood = "pleaseConfirm";
+  return found;
+}
+
+export default function RegisterForm() {
   const router = useRouter();
+  const { t } = useTranslation();
+  const [form, setForm] = useState<Form>({ name: "", email: "", password: "", confirm: "", understood: false });
+  const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
+  const [serverError, setServerError] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  const onSubmit = async (data: Inputs) => {
-    if (data.password !== data.confirmPassword) {
-      alert("Passwords do not match ❌");
-      return;
-    }
+  const set = (field: keyof Form, value: string | boolean) => setForm({ ...form, [field]: value });
 
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const found = problems(form);
+    setErrors(found);
+    setServerError("");
+    if (Object.keys(found).length) return;
+
+    setBusy(true);
     try {
-      const userData = {
-        name: data.fullName,
-        email: data.email,
-        password: data.password,
-        password_confirmation: data.confirmPassword,
-      };
-
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/register`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(userData),
+      // LINKED: backend AuthController@register
+      await api("/api/register", {
+        method: "POST",
+        body: {
+          name: form.name.trim(),
+          email: form.email,
+          password: form.password,
+          password_confirmation: form.confirm,
         },
-      );
-
-      const result = await res.json();
-
-      if (res.ok) {
-        // The account must be verified by email before the first login.
-        router.push(`/verify-email?email=${encodeURIComponent(data.email)}`);
-      } else {
-        alert(
-          result.errors
-            ? JSON.stringify(result.errors)
-            : result.message || "Registration failed ❌",
-        );
-      }
+      });
+      // The account must be verified by email before the first sign in.
+      router.push(`/verify-email?email=${encodeURIComponent(form.email)}`);
     } catch (err) {
-      console.error(err);
-      alert("Something went wrong ❌");
+      // 422 here almost always means the email is already registered (the rest is checked above).
+      if ((err as { status?: number }).status === 422) setErrors({ email: "emailTaken" });
+      else setServerError(commonErrorKey(err));
+    } finally {
+      setBusy(false);
     }
   };
 
+  const error = (field: keyof Form) => (errors[field] ? t(errors[field], { min: MIN_PASSWORD }) : undefined);
+
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-blue-50 to-white">
-      {/* Logo and Title */}
-      <div className="flex items-center mb-6 gap-4">
-        <div>
-          <img src="/imges/logo.jpeg" alt="AI Doctor logo" className="w-14 h-14 object-cover" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold">AI Doctor</h1>
-          <span className="text-gray-500 text-sm">Your Health Assistant</span>
-        </div>
-      </div>
+    <AuthLayout title={t("createAccount")} subtitle={t("createAccountSubtitle")}>
+      <form className="space-y-4" onSubmit={submit} noValidate>
+        <Field
+          label={t("fullName")}
+          icon={User}
+          autoComplete="name"
+          value={form.name}
+          onChange={(e) => set("name", e.target.value)}
+          error={error("name")}
+        />
+        <Field
+          label={t("emailLabel")}
+          icon={Mail}
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          value={form.email}
+          onChange={(e) => set("email", e.target.value)}
+          error={error("email")}
+        />
+        <Field
+          label={t("passwordLabel")}
+          icon={Lock}
+          type="password"
+          autoComplete="new-password"
+          hint={t("passwordHint", { min: MIN_PASSWORD })}
+          value={form.password}
+          onChange={(e) => set("password", e.target.value)}
+          error={error("password")}
+        />
+        <Field
+          label={t("confirmPassword")}
+          icon={Lock}
+          type="password"
+          autoComplete="new-password"
+          value={form.confirm}
+          onChange={(e) => set("confirm", e.target.value)}
+          error={error("confirm")}
+        />
 
-      {/* Form */}
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md"
-        noValidate>
-        <h2 className="text-2xl font-bold mb-1">Create Account</h2>
-        <p className="mb-6 text-gray-500">
-          Start your journey to better health insights
-        </p>
-
-        {/* Full Name */}
-        <div className="mb-4">
-          <label className="block text-sm font-medium mb-1">Full Name</label>
-          <div className="relative">
-            <FaUser className="absolute left-3 top-3 text-gray-400" />
-            <input
-              {...register("fullName", {
-                required: "Full name is required",
-                pattern: {
-                  value: /^[A-Za-z\s]+$/,
-                  message: "Full name must contain only letters",
-                },
-              })}
-              placeholder="John Doe"
-              className={`pl-10 pr-3 py-2 w-full border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-200 transition ${
-                errors.fullName ? "border-red-400" : "border-gray-200"
-              }`}
-            />
-          </div>
-          {errors.fullName && (
-            <span className="text-red-500 text-xs mt-1 block">
-              {errors.fullName.message}
-            </span>
-          )}
-        </div>
-
-        {/* Email */}
-        <div className="mb-4">
-          <label className="block text-sm font-medium mb-1">
-            Email Address
-          </label>
-          <div className="relative">
-            <FaEnvelope className="absolute left-3 top-3 text-gray-400" />
-            <input
-              {...register("email", {
-                required: "Email is required",
-                pattern: {
-                  value: /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/,
-                  message: "Enter a valid email address",
-                },
-              })}
-              type="email"
-              placeholder="you@example.com"
-              className={`pl-10 pr-3 py-2 w-full border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-200 transition ${
-                errors.email ? "border-red-400" : "border-gray-200"
-              }`}
-            />
-          </div>
-          {errors.email && (
-            <span className="text-red-500 text-xs mt-1 block">
-              {errors.email.message}
-            </span>
-          )}
-        </div>
-
-        {/* Password */}
-        <div className="mb-2">
-          <label className="block text-sm font-medium mb-1">Password</label>
-          <div className="relative">
-            <FaLock className="absolute left-3 top-3 text-gray-400" />
-            <input
-              {...register("password", {
-                required: "Password is required",
-                minLength: {
-                  value: 8,
-                  message: "Password must be at least 8 characters",
-                },
-              })}
-              type={showPassword ? "text" : "password"}
-              placeholder="Create a strong password"
-              className={`pl-10 pr-10 py-2 w-full border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-200 transition ${
-                errors.password ? "border-red-400" : "border-gray-200"
-              }`}
-            />
-            <button
-              type="button"
-              tabIndex={-1}
-              className="absolute right-3 top-3 text-gray-400 cursor-pointer hover:text-blue-500 transition"
-              onClick={() => setShowPassword((prev) => !prev)}>
-              {showPassword ? <FaEyeSlash /> : <FaEye />}
-            </button>
-          </div>
-          <span className="text-xs text-gray-400 ml-1">
-            Must be at least 8 characters
-          </span>
-          {errors.password && (
-            <span className="text-red-500 text-xs mt-1 block">
-              {errors.password.message}
-            </span>
-          )}
-        </div>
-
-        {/* Confirm Password */}
-        <div className="mb-4">
-          <label className="block text-sm font-medium mb-1">
-            Confirm Password
-          </label>
-          <div className="relative">
-            <input
-              {...register("confirmPassword", {
-                required: "Please confirm your password",
-                validate: (value) =>
-                  value === watch("password") || "Passwords do not match",
-              })}
-              type={showConfirm ? "text" : "password"}
-              placeholder="Re-enter your password"
-              className={`pl-3 pr-10 py-2 w-full border rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-200 transition ${
-                errors.confirmPassword ? "border-red-400" : "border-gray-200"
-              }`}
-            />
-            <button
-              type="button"
-              tabIndex={-1}
-              className="absolute right-3 top-3 text-gray-400 cursor-pointer hover:text-blue-500 transition"
-              onClick={() => setShowConfirm((prev) => !prev)}>
-              {showConfirm ? <FaEyeSlash /> : <FaEye />}
-            </button>
-          </div>
-          {errors.confirmPassword && (
-            <span className="text-red-500 text-xs mt-1 block">
-              {errors.confirmPassword.message}
-            </span>
-          )}
-        </div>
-
-        {/* Terms */}
-        <div className="flex items-center mb-4">
+        <label className="flex items-start gap-2 text-sm text-gray-700">
           <input
             type="checkbox"
-            {...register("terms", { required: "You must agree to the terms" })}
-            className="mr-2 accent-blue-500 cursor-pointer"
+            checked={form.understood}
+            onChange={(e) => set("understood", e.target.checked)}
+            className="mt-1 accent-blue-600"
           />
-          <span className="text-sm">
-            I agree to the{" "}
-            <a
-              href="#"
-              className="text-blue-600 underline hover:text-blue-800 transition">
-              Terms of Service
-            </a>{" "}
-            and{" "}
-            <a
-              href="#"
-              className="text-blue-600 underline hover:text-blue-800 transition">
-              Privacy Policy
-            </a>
-          </span>
-        </div>
-        {errors.terms && (
-          <span className="text-red-500 text-xs mt-1 block">
-            {errors.terms.message}
-          </span>
-        )}
+          <span>{t("understandNotDoctor")}</span>
+        </label>
+        {errors.understood && <span className="block text-xs text-red-600">{t(errors.understood)}</span>}
 
-        {/* Submit */}
-        <button
-          type="submit"
-          className="w-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white py-2 rounded-lg font-semibold text-lg flex items-center justify-center gap-2 mb-4 transition hover:scale-[1.02] hover:shadow-lg cursor-pointer">
-          Create Account <span className="ml-2">&rarr;</span>
-        </button>
+        {serverError && <Notice kind="error">{t(serverError)}</Notice>}
 
-        <div className="text-center text-sm">
-          Already have an account?
-          <button
-            type="button"
-            onClick={() => router.push("/login")}
-            className="text-blue-600 font-medium hover:underline">
-            Sign in
-          </button>
-        </div>
+        <SubmitButton busy={busy}>{busy ? t("pleaseWait") : t("createAccount")}</SubmitButton>
       </form>
-    </div>
-  );
-};
 
-export default RegisterPage;
+      <p className="mt-6 text-center text-sm text-gray-600">
+        {t("haveAccount")}{" "}
+        <Link href="/login" className="font-medium text-blue-600 hover:underline">
+          {t("signIn")}
+        </Link>
+      </p>
+    </AuthLayout>
+  );
+}

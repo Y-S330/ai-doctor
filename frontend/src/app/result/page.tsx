@@ -5,6 +5,7 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
+import { Printer } from "lucide-react";
 import AppHeader, { useLang } from "@/components/AppHeader";
 import { api, ApiError, LoginNeeded } from "@/lib/api";
 import type { Check, Lang } from "@/lib/types";
@@ -78,7 +79,7 @@ function ResultView() {
   };
 
   return (
-    <div dir={lang === "ar" ? "rtl" : "ltr"} className="min-h-screen bg-[#f7fbff] pb-16">
+    <div className="min-h-screen bg-[#f7fbff] pb-16">
       <AppHeader subtitle={t("analysisResults")} onLanguageChange={onLanguageChange} />
 
       <main className="mx-auto max-w-3xl space-y-5 px-4 pt-8">
@@ -98,8 +99,9 @@ function ResultView() {
 
         {check && (
           <>
-            {/* Header: when, and which symptoms */}
+            {/* Header: when, and which symptoms. When printed, it says what the page is for. */}
             <section>
+              <p className="hidden text-sm text-gray-500 print:block">{t("printIntro")}</p>
               <h1 className="text-2xl font-bold text-gray-900">{t("yourResult")}</h1>
               <p className="mt-1 text-sm text-gray-500">
                 {new Date(check.created_at).toLocaleString(lang === "ar" ? "ar-EG" : "en-GB", {
@@ -122,7 +124,7 @@ function ResultView() {
             </section>
 
             {check.lang !== lang && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-gray-200 bg-white p-3 text-sm">
+              <div className="flex flex-wrap print:hidden items-center justify-between gap-2 rounded-2xl border border-gray-200 bg-white p-3 text-sm">
                 <span className="text-gray-600">{t("resultInOtherLanguage")}</span>
                 <button
                   onClick={() => replaceCheck(check.symptoms, lang, asked)}
@@ -134,7 +136,7 @@ function ResultView() {
               </div>
             )}
 
-            {busy && <p className="text-center text-sm text-blue-600">{t("updating")}</p>}
+            {busy && <p className="text-center text-sm print:hidden text-blue-600">{t("updating")}</p>}
             {actionFailed && (
               <p role="alert" className="text-center text-sm text-red-600">
                 {t("somethingWentWrong")}
@@ -144,6 +146,7 @@ function ResultView() {
             <UrgencyBanner result={check.result} />
 
             {check.result.urgency.level !== "emergency" && (
+              // the follow-up question is part of the screen only, not the printed summary
               <FollowUp
                 check={check}
                 asked={asked}
@@ -174,7 +177,14 @@ function ResultView() {
               </p>
             </section>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 print:hidden">
+              <button
+                onClick={() => window.print()}
+                className="flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-2.5 font-medium text-gray-700 hover:bg-gray-50"
+              >
+                <Printer size={18} />
+                {t("printSummary")}
+              </button>
               <button
                 onClick={() => router.push("/symptoms")}
                 className="rounded-xl bg-blue-500 px-5 py-2.5 font-medium text-white hover:bg-blue-600"
@@ -186,6 +196,12 @@ function ResultView() {
                 className="rounded-xl border border-blue-200 bg-white px-5 py-2.5 font-medium text-blue-700 hover:bg-blue-50"
               >
                 {t("editSymptoms")}
+              </button>
+              <button
+                onClick={() => router.push("/history")}
+                className="rounded-xl px-5 py-2.5 font-medium text-blue-700 hover:bg-blue-50"
+              >
+                {t("historyTitle")}
               </button>
             </div>
           </>

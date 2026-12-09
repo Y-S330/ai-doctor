@@ -1,158 +1,120 @@
 "use client";
 
+// Two jobs: "check your email" after sign up (?email=..), and opening the signed link from that
+// email (?verify=<backend link>). Also lets the user ask for a new email.
 import { Suspense, useEffect, useRef, useState } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
-import { FaEnvelope } from "react-icons/fa";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useTranslation } from "react-i18next";
+import { Mail } from "lucide-react";
+import AuthLayout, { Field, Notice, commonErrorKey } from "@/components/AuthLayout";
+import { api } from "@/lib/api";
 
 const API = process.env.NEXT_PUBLIC_API_URL as string;
 
 type Status = "waiting" | "verifying" | "success" | "error";
 
+export default function VerifyEmailPage() {
+  return (
+    <Suspense>
+      <VerifyEmailContent />
+    </Suspense>
+  );
+}
+
 function VerifyEmailContent() {
-  const searchParams = useSearchParams();
-  const router = useRouter();
-
-  const email = searchParams.get("email");
+  const { t } = useTranslation();
+  const params = useSearchParams();
+  const email = params.get("email") ?? "";
   // Signed link from the email: <API>/api/email/verify/{id}/{hash}?expires=..&signature=..
-  const verifyUrl = searchParams.get("verify");
-
-  // Only ever call our own API's verify endpoint
+  const verifyUrl = params.get("verify");
+  // Only ever call our own API's verify endpoint. LINKED: verify route in backend routes/api.php
   const badLink = !!verifyUrl && !verifyUrl.startsWith(`${API}/api/email/verify/`);
 
-  const [status, setStatus] = useState<Status>(
-    badLink ? "error" : verifyUrl ? "verifying" : "waiting",
-  );
-  const [message, setMessage] = useState(badLink ? "This verification link is not valid." : "");
-  const [resendEmail, setResendEmail] = useState(email || "");
+  const [status, setStatus] = useState<Status>(badLink ? "error" : verifyUrl ? "verifying" : "waiting");
+  const [problem, setProblem] = useState(badLink ? "verifyLinkInvalid" : ""); // translation key
+  const [resendTo, setResendTo] = useState(email);
   const [resendNote, setResendNote] = useState("");
-  const ran = useRef(false);
+  const ran = useRef(false); // the link is used once, even if React runs the effect twice in development
 
   useEffect(() => {
     if (!verifyUrl || badLink || ran.current) return;
     ran.current = true;
-
     fetch(verifyUrl, { headers: { Accept: "application/json" } })
-      .then(async (res) => {
-        if (res.ok) {
-          setStatus("success");
-        } else {
-          setStatus("error");
-          setMessage(
-            res.status === 403
-              ? "This link has expired or was changed. Request a new one below."
-              : "This verification link is not valid.",
-          );
-        }
+      .then((res) => {
+        if (res.ok) return setStatus("success");
+        setStatus("error");
+        setProblem(res.status === 403 ? "verifyLinkExpired" : "verifyLinkInvalid");
       })
       .catch(() => {
         setStatus("error");
-        setMessage("Could not reach the server. Please try again.");
+        setProblem("networkError");
       });
   }, [verifyUrl, badLink]);
 
   const resend = async () => {
-    if (!resendEmail) return;
-    setResendNote("Sending...");
+    if (!resendTo) return;
+    setResendNote("pleaseWait");
     try {
-      const res = await fetch(`${API}/api/email/resend`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ email: resendEmail }),
-      });
-      setResendNote(
-        res.status === 429
-          ? "Too many requests. Please wait a minute."
-          : "If that account still needs verification, a new email is on its way.",
-      );
-    } catch {
-      setResendNote("Network error. Please try again.");
+      await api("/api/email/resend", { method: "POST", body: { email: resendTo } }); // LINKED: AuthController@resendVerification
+      setResendNote("verifyEmailResent");
+    } catch (err) {
+      setResendNote(commonErrorKey(err));
     }
   };
 
+  if (status === "verifying") return <AuthLayout title={t("verifying")}>{null}</AuthLayout>;
+
+  if (status === "success") {
+    return (
+      <AuthLayout title={t("emailVerified")}>
+        <Notice kind="success">{t("emailVerifiedText")}</Notice>
+        <Link
+          href="/login"
+          className="mt-6 block rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 py-2.5 text-center font-semibold text-white"
+        >
+          {t("signIn")}
+        </Link>
+      </AuthLayout>
+    );
+  }
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-blue-50 to-white">
-      <div className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md text-center">
-        <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-xl">
-          <FaEnvelope />
-        </div>
-
-        {status === "verifying" && (
-          <h2 className="text-2xl font-bold mb-2">Verifying your email...</h2>
+    <AuthLayout title={status === "error" ? t("verifyFailed") : t("verifyYourEmail")}>
+      <div className="space-y-4">
+        {status === "error" ? (
+          <Notice kind="error">{t(problem)}</Notice>
+        ) : (
+          <p className="leading-7 text-gray-600">
+            {t("verifySent")}
+            {email && <span className="block font-medium text-gray-900" dir="ltr">{email}</span>}
+            {t("verifySentAfter")}
+          </p>
         )}
 
-        {status === "success" && (
-          <>
-            <h2 className="text-2xl font-bold text-green-600 mb-2">Email Verified ✅</h2>
-            <p className="text-gray-500 mb-6">
-              Your account has been successfully verified. You can sign in now.
-            </p>
-            <button
-              onClick={() => router.push("/login")}
-              className="w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white py-2 rounded-lg"
-            >
-              Sign In
-            </button>
-          </>
+        <p className="text-sm text-gray-500">{t("noEmailReceived")}</p>
+        {!email && (
+          <Field
+            label={t("emailLabel")}
+            icon={Mail}
+            type="email"
+            placeholder="you@example.com"
+            value={resendTo}
+            onChange={(e) => setResendTo(e.target.value)}
+          />
         )}
+        <button onClick={resend} className="text-sm font-medium text-blue-600 hover:underline">
+          {t("resendEmail")}
+        </button>
+        {resendNote && <p className="text-sm text-gray-500">{t(resendNote)}</p>}
 
-        {(status === "waiting" || status === "error") && (
-          <>
-            {status === "error" ? (
-              <>
-                <h2 className="text-2xl font-bold text-red-600 mb-2">Verification failed</h2>
-                <p className="text-gray-500 mb-6">{message}</p>
-              </>
-            ) : (
-              <>
-                <h2 className="text-2xl font-bold mb-2">Verify Your Email</h2>
-                <p className="text-gray-500 mb-6">
-                  We&apos;ve sent a confirmation email
-                  {email && (
-                    <>
-                      {" "}to <br />
-                      <span className="font-medium text-black">{email}</span>
-                    </>
-                  )}
-                  . Click the link in it to activate your account. The link expires in 60 minutes.
-                </p>
-              </>
-            )}
-
-            <p className="text-sm text-gray-500 mb-2">Didn&apos;t receive the email?</p>
-
-            {!email && (
-              <input
-                type="email"
-                value={resendEmail}
-                onChange={(e) => setResendEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full border rounded-lg px-3 py-2 mb-2 text-sm"
-              />
-            )}
-
-            <button onClick={resend} className="text-blue-600 text-sm mb-2 hover:underline">
-              Resend Email
-            </button>
-
-            {resendNote && <p className="text-sm text-gray-500 mb-4">{resendNote}</p>}
-
-            <button
-              onClick={() => router.push("/login")}
-              className="w-full mt-4 border border-blue-600 text-blue-600 py-2 rounded-lg"
-            >
-              Back to Sign In
-            </button>
-          </>
-        )}
+        <Link
+          href="/login"
+          className="block rounded-xl border border-blue-600 py-2.5 text-center font-medium text-blue-600 hover:bg-blue-50"
+        >
+          {t("backToSignIn")}
+        </Link>
       </div>
-    </div>
-  );
-}
-
-export default function VerifyEmailPage() {
-  return (
-    <Suspense fallback={null}>
-      <VerifyEmailContent />
-    </Suspense>
+    </AuthLayout>
   );
 }

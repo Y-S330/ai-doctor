@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+/* Printed result summary: keep the colours of the urgency boxes (browsers drop them by default). */
+@media print {
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

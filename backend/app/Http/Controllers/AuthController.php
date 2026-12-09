@@ -128,7 +128,7 @@ class AuthController extends Controller
         }
 
         $user->tokens()->delete();
-        $user->delete(); // chats and messages are removed by cascading foreign keys
+        $user->delete(); // chats, messages and checks are removed by cascading foreign keys
 
         return response()->json(['message' => 'Account deleted successfully']);
     }

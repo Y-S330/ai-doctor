@@ -74,7 +74,7 @@ function SymptomPicker() {
   const analyze = () => router.push(`/analyzing?symptoms=${encodeURIComponent(selected.join(","))}`);
 
   return (
-    <div dir={lang === "ar" ? "rtl" : "ltr"} className="min-h-screen bg-[#f8fbff] pb-28">
+    <div className="min-h-screen bg-[#f8fbff] pb-28">
       <AppHeader subtitle={t("symptomChecker")} />
 
       <main className="mx-auto max-w-4xl px-4 pt-8">

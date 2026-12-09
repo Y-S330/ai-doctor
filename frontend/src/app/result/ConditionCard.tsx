@@ -7,8 +7,9 @@ import { ChevronDown } from "lucide-react";
 import type { ConfidenceLevel, Prediction } from "@/lib/types";
 import { URGENCY_STYLE } from "./UrgencyBanner";
 
-// Plain words for the confidence level of the best guess. LINKED: band() in ml-api/symptom_model.py
-const MATCH_WORDS: Record<ConfidenceLevel, string> = {
+// Plain words for the confidence level of the best guess (also used by the history page).
+// LINKED: band() in ml-api/symptom_model.py
+export const MATCH_WORDS: Record<ConfidenceLevel, string> = {
   high: "matchHigh",
   medium: "matchMedium",
   low: "matchLow",
@@ -28,7 +29,7 @@ export default function ConditionCard({
   const p = prediction;
 
   return (
-    <article className={`rounded-2xl border bg-white p-5 shadow-sm ${rank === 1 ? "border-blue-300" : "border-gray-200"}`}>
+    <article className={`break-inside-avoid rounded-2xl border bg-white p-5 shadow-sm ${rank === 1 ? "border-blue-300" : "border-gray-200"}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           {level && (
@@ -68,22 +69,23 @@ export default function ConditionCard({
       <button
         onClick={() => setOpen(!open)}
         aria-expanded={open}
-        className="mt-3 flex items-center gap-1 text-sm font-medium text-blue-600 hover:underline"
+        className="mt-3 flex items-center gap-1 text-sm font-medium text-blue-600 hover:underline print:hidden"
       >
         {open ? t("hideDetails") : t("showDetails")}
         <ChevronDown size={16} className={`transition ${open ? "rotate-180" : ""}`} />
       </button>
 
-      {open && (
-        <div className="mt-3 space-y-4 border-t border-gray-100 pt-4 text-sm leading-7 text-gray-700">
-          <p>{p.description}</p>
-          <Section title={t("whatYouCanDo")} items={p.precautions} />
-          <Section title={t("seeDoctorIf")} items={p.see_doctor_if} />
-          <p>
-            <span className="font-semibold text-gray-900">{t("whoToSee")}:</span> {p.doctor}
-          </p>
-        </div>
-      )}
+      {/* Closed details stay in the page but hidden, so the printed summary always includes them. */}
+      <div
+        className={`mt-3 space-y-4 border-t border-gray-100 pt-4 text-sm leading-7 text-gray-700 ${open ? "" : "hidden print:block"}`}
+      >
+        <p>{p.description}</p>
+        <Section title={t("whatYouCanDo")} items={p.precautions} />
+        <Section title={t("seeDoctorIf")} items={p.see_doctor_if} />
+        <p>
+          <span className="font-semibold text-gray-900">{t("whoToSee")}:</span> {p.doctor}
+        </p>
+      </div>
     </article>
   );
 }

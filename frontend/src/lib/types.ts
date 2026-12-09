@@ -67,3 +67,20 @@ export interface NextQuestion {
   symptom: { id: string; name: string } | null;
   question: string | null;
 }
+
+/** One row of the history list. LINKED: backend CheckSummaryResource */
+export interface CheckSummary {
+  id: number;
+  created_at: string;
+  lang: Lang;
+  symptoms: string[]; // symptom names in the check's language
+  top_condition: { id: string; name: string; confidence: number };
+  confidence_level: ConfidenceLevel;
+  urgency: { level: UrgencyLevel; label: string; text: string };
+}
+
+/** A page of the history list (Laravel paginator). LINKED: CheckController@index */
+export interface CheckPage {
+  data: CheckSummary[];
+  meta: { current_page: number; last_page: number; total: number };
+}

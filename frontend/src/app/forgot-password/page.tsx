@@ -1,85 +1,60 @@
 "use client";
 
+// Ask for a password reset link. The answer is the same whether or not the email has an account,
+// so nobody can use this page to find out who is registered.
 import { useState } from "react";
+import Link from "next/link";
+import { useTranslation } from "react-i18next";
+import { Mail } from "lucide-react";
+import AuthLayout, { Field, Notice, SubmitButton, commonErrorKey } from "@/components/AuthLayout";
+import { api } from "@/lib/api";
 
 export default function ForgotPasswordPage() {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const handleSubmit = async (e: React.FormEvent) => {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     if (!email) return;
-
-    setLoading(true);
-
+    setBusy(true);
+    setError("");
     try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/forgot-password`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ email }),
-        },
-      );
-
-      const data = await res.json();
-
-      if (res.ok) {
-        setSent(true);
-      } else {
-        alert(data.message || "Something went wrong");
-      }
-    } catch {
-      alert("Network error");
+      await api("/api/forgot-password", { method: "POST", body: { email } }); // LINKED: AuthController@forgotPassword
+      setSent(true);
+    } catch (err) {
+      setError((err as { status?: number }).status === 422 ? "emailInvalid" : commonErrorKey(err));
+    } finally {
+      setBusy(false);
     }
-
-    setLoading(false);
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100 px-4">
-      <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md text-center">
-        {!sent ? (
-          <>
-            <h2 className="text-2xl font-bold mb-2">Forgot Password?</h2>
-
-            <p className="text-gray-500 mb-6 text-sm">
-              Enter your email and we&apos;ll send you a reset link
-            </p>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-2 rounded-lg text-white font-medium bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-90 transition disabled:opacity-60"
-              >
-                {loading ? "Sending..." : "Send Reset Link →"}
-              </button>
-            </form>
-          </>
-        ) : (
-          <>
-            <h2 className="text-2xl font-bold mb-2 text-green-600">
-              Email Sent ✅
-            </h2>
-
-            <p className="text-gray-500 text-sm">
-              Check your inbox for the reset link
-            </p>
-          </>
-        )}
-      </div>
-    </div>
+    <AuthLayout title={t("forgotTitle")} subtitle={sent ? undefined : t("forgotSubtitle")}>
+      {sent ? (
+        <Notice kind="success">{t("resetLinkSent")}</Notice>
+      ) : (
+        <form className="space-y-4" onSubmit={submit} noValidate>
+          <Field
+            label={t("emailLabel")}
+            icon={Mail}
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          {error && <Notice kind="error">{t(error)}</Notice>}
+          <SubmitButton busy={busy}>{busy ? t("pleaseWait") : t("sendResetLink")}</SubmitButton>
+        </form>
+      )}
+      <p className="mt-6 text-center text-sm">
+        <Link href="/login" className="font-medium text-blue-600 hover:underline">
+          {t("backToSignIn")}
+        </Link>
+      </p>
+    </AuthLayout>
   );
 }

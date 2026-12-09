@@ -43,7 +43,7 @@ export default function FollowUp({
   const symptom = current?.symptom;
 
   return (
-    <section className="rounded-2xl border border-cyan-200 bg-cyan-50 p-5">
+    <section className="rounded-2xl border border-cyan-200 bg-cyan-50 p-5 print:hidden">
       <div className="flex items-start gap-3">
         <MessageCircleQuestion className="mt-0.5 shrink-0 text-cyan-700" />
         <div className="flex-1">

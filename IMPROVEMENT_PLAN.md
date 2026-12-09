@@ -183,6 +183,25 @@ D and E need C's response format. Each batch: build → test → commit → shor
 - Checked in the browser (EN + AR/RTL, follow-up, emergency, error, logged-out); lint 0 errors; production
   build passes. The `/api/chat/*` endpoints are no longer used by the UI (kept until the final cleanup).
 
+## Batch 7 result (E3 + E4 + F: history, print, EN/AR + mobile, safety wording) — done
+- History page (`/history`): past checks newest first (date, urgency, best match, symptoms), open one,
+  delete one or all, "show more" (safe after deletes). Linked from the landing page, profile and results.
+- Printable summary: "Print / save as PDF" on the result page; the printed page drops buttons and the
+  follow-up, opens every condition's details and says it is a summary for the doctor, not a diagnosis.
+- Language and direction are set once on `<html>` (providers.tsx), so every page is right-to-left in Arabic.
+- Landing page rewritten: removed "95% Accuracy", "30 Seconds" and "HIPAA Compliant" (not true / not
+  measured); honest cards, "How it works" in 3 steps, safety section with the emergency note; fits phones.
+- Sign in, sign up, verify email, forgot/reset password and profile rewritten on one shared layout
+  (`src/components/AuthLayout.tsx`), fully in English and Arabic, clear messages instead of pop-ups.
+  Fixed: sign up refused Arabic names; fake "remember me", Terms/Privacy links, date of birth, "Health
+  Insights" stat and empty Security/Notifications tabs removed; sign up now asks the user to confirm that
+  AI Doctor is not a doctor; deleting the account asks for the password in the page.
+- Old versions moved to `../extra/unused-frontend-2026-12-09/`. Browser-checked EN + AR at phone and
+  desktop width; lint 0 problems; production build passes.
+- Final cleanup list grows: unused `react-hook-form`, `react-icons`; 40 old unused translation keys.
+- Noted, not changed: `PUT /api/profile` can change the password without the current one (the new
+  profile page does not offer it; password changes go through "forgot password").
+
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.
 - **Medical text quality**: plain, conservative wording from public NIH sources; nothing prescribes medication.
