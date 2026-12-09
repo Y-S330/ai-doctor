@@ -94,7 +94,7 @@ whether the app names a condition at all. Naive Bayes is also tiny and fast, and
    chosen by validation log-loss on 1–4-symptom input, half the time with one unrelated symptom added.
 3. **Textbook rows:** the generated data has gaps (it never lists sneezing for the common cold, or fatigue for
    depression). 50 rows per condition are built from each condition's real common symptoms in the knowledge
-   layer, the most that did not lower validation accuracy.
+   layer: the most that lowered validation top-3 by no more than 0.5 points.
 4. **Confidence levels**, chosen on validation: *high* ≥ 60% (top guess right ≥ 90% of the time),
    *low* < 35% (below this line the right answer is no longer reliably in the top 3), *medium* between.
 5. **One final score** on the untouched test split.
@@ -168,7 +168,7 @@ search words unique, no medicine names or treatment advice.
 
 | What | How | Result |
 |---|---|---|
-| Model service | 31 pytest tests (answers, Arabic, negation, red flags, limits, follow-up) | all pass |
+| Model service | 45 pytest checks (21 tests, some run on several inputs: answers, Arabic, negation, symptom names with commas, red flags, no medicine, limits, follow-up) | all pass |
 | Medical texts | `check_knowledge.py` | all OK |
 | Backend | 36 PHPUnit tests (accounts, email verification and password reset, ownership, password rules, checks, errors from the model service, safe headers) | all pass |
 | Whole system | `scripts/test-api.ps1`: 39 end-to-end steps against the running services | all pass |
