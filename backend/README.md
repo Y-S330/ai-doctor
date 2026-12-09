@@ -30,3 +30,7 @@ with a message in the request's language.
 ## Settings (`.env`)
 `ML_API_URL`, `ML_API_TIMEOUT`, `FRONTEND_URL` (CORS and links in emails), `SANCTUM_EXPIRATION` (token lifetime,
 minutes), `MAIL_*` (with `MAIL_MAILER=log`, emails are written to `storage/logs/laravel.log`).
+`HASH_DRIVER` / `ARGON_MEMORY` (passwords use Argon2id, `config/hashing.php`), `TRUSTED_PROXIES` (behind a host's proxy).
+
+For the public website, start from `.env.production.example` (debug off, real addresses, SMTP, private ML API).
+Every answer carries safe browser headers (`app/Http/Middleware/SecurityHeaders.php`).

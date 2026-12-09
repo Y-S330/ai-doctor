@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -43,6 +44,28 @@ class AuthTest extends TestCase
         $this->postJson('/api/login', ['email' => 'ok@example.test', 'password' => 'password'])
             ->assertOk()->assertJsonStructure(['token', 'user' => ['id', 'email']])
             ->assertJsonMissingPath('user.password');
+    }
+
+    public function test_old_bcrypt_password_still_works_and_is_upgraded(): void
+    {
+        // An account made before the switch to Argon2id (LINKED: config/hashing.php).
+        $user = User::factory()->create(['email' => 'old@example.test']);
+        // Written straight to the table, as an old row would already be (the model only accepts new-style hashes).
+        DB::table('users')->where('id', $user->id)->update(['password' => password_hash('password', PASSWORD_BCRYPT)]);
+        $this->assertStringStartsWith('$2y$', $user->fresh()->password);
+
+        $this->postJson('/api/login', ['email' => 'old@example.test', 'password' => 'password'])->assertOk();
+        $this->assertStringStartsWith('$argon2id$', $user->fresh()->password);
+        $this->postJson('/api/login', ['email' => 'old@example.test', 'password' => 'password'])->assertOk();
+    }
+
+    public function test_new_passwords_use_argon2id(): void
+    {
+        $this->postJson('/api/register', [
+            'name' => 'New', 'email' => 'new@example.test',
+            'password' => 'password123', 'password_confirmation' => 'password123',
+        ])->assertCreated();
+        $this->assertStringStartsWith('$argon2id$', User::where('email', 'new@example.test')->first()->password);
     }
 
     public function test_token_works_until_logout(): void

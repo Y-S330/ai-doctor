@@ -83,7 +83,8 @@ Not "smarter AI", but a better **tool** for this one job:
 - Only the frontend and the Laravel API are public; the ML API stays private (reachable only from the backend).
 - Production `.env`: `APP_DEBUG=false`, real `APP_URL`/`FRONTEND_URL`, HTTPS, trusted proxies set for the host.
 - A real database (MySQL/Postgres) instead of SQLite if the host needs it; mail through the host's SMTP.
-- Large tracked media (the 27 MB video) → Git LFS or left out of the repo before pushing to GitHub.
+- Large tracked media: checked, nothing to do. The biggest files are 27 MB (video) and 22 MB (MedQuAD CSV); GitHub only
+  blocks files over 100 MB (warns over 50 MB), and the video is already in the first commit anyway.
 - HTTPS must use hybrid post-quantum key exchange (X25519MLKEM768) and a certificate chain that does not rely on
   P-256 CA keys (Chrome/Edge stop trusting those from 15 March 2027). Checked on the live site after deploy.
 - Passwords hashed with Argon2id (OWASP's first choice; old bcrypt hashes upgrade on next sign-in).
@@ -241,6 +242,18 @@ D and E need C's response format. Each batch: build → test → commit → shor
   Forest row (the old model's algorithm) on the same split.
 - Tidy-up: `frontend/components/` folded into `src/`, 12 unused files moved to `../extra`, `imges` -> `images`.
 - Results: test-all.ps1 6/6 (incl. end-to-end), production build 15 pages.
+
+## Batch H1 result (deploy preparation, any host) — done
+- Passwords: Argon2id (`config/hashing.php`, 64 MiB, ~190 ms here). Old bcrypt hashes still work and are re-hashed
+  at the next sign-in; an unknown email runs the same password check, so timing does not reveal accounts. 2 new tests.
+- Account deletion now also removes any open password-reset code.
+- Privacy policy page `/privacy` (EN/AR, plain words, each sentence checked against the code), linked from the
+  landing page footer and the register form.
+- Headers: backend `SecurityHeaders` (nosniff, no framing, no referrer, JSON-only CSP on the API, HSTS over HTTPS;
+  new test) and the same basics in `frontend/next.config.ts` (+ no "powered by"). `TRUSTED_PROXIES` for the host.
+- `backend/.env.production.example`: every production setting in one place (debug off, CORS to the real site,
+  SMTP, private ML API).
+- Next (H2): pick the host, deploy, then check HTTPS (post-quantum key exchange, certificate chain), Google sign-in.
 
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.

@@ -6,8 +6,10 @@ use App\Models\User;
 use App\Services\AuthMailer;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -46,8 +48,21 @@ class AuthController extends Controller
         // Token API: check the password directly instead of starting a web session.
         $user = User::where('email', $request->input('email'))->first();
 
-        if (!$user || !Hash::check($request->input('password'), $user->password)) {
+        // An unknown email still runs one (thrown-away) password check, so the answer takes the same time
+        // and cannot reveal which emails have an account.
+        if (!$user) {
+            $dummy = Cache::rememberForever('auth.dummy_hash.' . config('hashing.driver'), fn () => Hash::make(Str::random(40)));
+            Hash::check($request->input('password'), $dummy);
             return response()->json(['error' => 'Invalid credentials', 'message' => 'Invalid credentials'], 401);
+        }
+        if (!Hash::check($request->input('password'), $user->password)) {
+            return response()->json(['error' => 'Invalid credentials', 'message' => 'Invalid credentials'], 401);
+        }
+
+        // Older accounts have bcrypt hashes: upgrade to Argon2id now that the password is known.
+        // LINKED: config/hashing.php
+        if (Hash::needsRehash($user->password)) {
+            $user->forceFill(['password' => $request->input('password')])->save();
         }
 
         if (!$user->hasVerifiedEmail()) {
@@ -147,8 +162,12 @@ class AuthController extends Controller
             return response()->json(['error' => 'Wrong password', 'message' => 'Wrong password'], 403);
         }
 
+        // Everything goes: sign-in tokens, any open password-reset code, then the user
+        // (chats, messages and checks are removed by cascading foreign keys).
+        // LINKED: the privacy page (frontend src/app/privacy) promises this.
         $user->tokens()->delete();
-        $user->delete(); // chats, messages and checks are removed by cascading foreign keys
+        Password::broker()->deleteToken($user);
+        $user->delete();
 
         return response()->json(['message' => 'Account deleted successfully']);
     }

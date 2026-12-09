@@ -119,6 +119,9 @@ export default function RegisterForm() {
           <span>{t("understandNotDoctor")}</span>
         </label>
         {errors.understood && <span className="block text-xs text-red-600">{t(errors.understood)}</span>}
+        <Link href="/privacy" target="_blank" className="block text-xs text-blue-600 hover:underline">
+          {t("readPrivacy")}
+        </Link>
 
         {serverError && <Notice kind="error">{t(serverError)}</Notice>}
 
