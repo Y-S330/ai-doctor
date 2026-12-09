@@ -86,7 +86,14 @@ class AuthController extends Controller
             'name' => 'sometimes|string|max:255',
             'email' => 'sometimes|email|max:255|unique:users,email,' . $user->id,
             'password' => 'sometimes|min:8|confirmed',
+            'current_password' => 'required_with:password|string',
         ]);
+
+        // A new password needs the current one, so a stolen or forgotten-open session
+        // cannot lock the owner out. Checked before anything is changed.
+        if (isset($data['password']) && !Hash::check($data['current_password'], $user->password)) {
+            return response()->json(['error' => 'Wrong password', 'message' => 'Wrong password'], 403);
+        }
 
         if (isset($data['name'])) {
             $user->name = $data['name'];
@@ -104,6 +111,12 @@ class AuthController extends Controller
         }
 
         $user->save();
+
+        if (isset($data['password'])) {
+            // Sign out every other device; this one stays signed in.
+            $keep = $user->currentAccessToken()?->getKey();
+            $user->tokens()->when($keep, fn ($query) => $query->whereKeyNot($keep))->delete();
+        }
 
         if ($emailChanged) {
             $this->mailer->sendVerification($user);

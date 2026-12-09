@@ -202,6 +202,19 @@ D and E need C's response format. Each batch: build → test → commit → shor
 - Noted, not changed: `PUT /api/profile` can change the password without the current one (the new
   profile page does not offer it; password changes go through "forgot password").
 
+## Batch G result (scripts, README, report, password fix) — done
+- Security: `PUT /api/profile` now needs `current_password` to set a new password, and signs out the other
+  devices (new PHPUnit test; 27 backend tests).
+- Scripts: `scripts/setup.ps1` (first-time install; skips what is there; works without Composer on PATH when
+  `vendor/` exists), `scripts/start-all.ps1` (three windows, `-TestMail`, skips ports already in use),
+  `scripts/test-all.ps1` (pytest, knowledge check, PHPUnit, lint, type check, end-to-end when servers run;
+  summary + exit code). All three run here.
+- Docs: new main `README.md`, `frontend/README.md`, `backend/README.md` (endpoints, settings) and
+  `docs/PROJECT_REPORT.md` (problem, design, data, model choice and results, knowledge layer, testing, limits).
+  Every number in them is taken from `ml-model/reports` or the test runs.
+- Old Random Forest files (notebook, Streamlit app, pickles, CSVs) moved from `ml-model/` to
+  `../extra/old-rf-model-2026-12-09/`; old READMEs to `../extra/old-readmes-2026-12-09/` (logged in MOVE_LOG.csv).
+
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.
 - **Medical text quality**: plain, conservative wording from public NIH sources; nothing prescribes medication.

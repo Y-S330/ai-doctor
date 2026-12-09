@@ -69,6 +69,35 @@ class AuthTest extends TestCase
         $this->assertNull($user->fresh()->email_verified_at);
     }
 
+    public function test_changing_the_password_needs_the_current_one(): void
+    {
+        $user = User::factory()->create();
+        $here = $user->createToken('this device')->plainTextToken;
+        $user->createToken('other device');
+
+        $this->withToken($here)->putJson('/api/profile', [
+            'password' => 'new-password-1', 'password_confirmation' => 'new-password-1',
+        ])->assertStatus(422);
+
+        $this->app['auth']->forgetGuards();
+        $this->withToken($here)->putJson('/api/profile', [
+            'password' => 'new-password-1', 'password_confirmation' => 'new-password-1',
+            'current_password' => 'wrong',
+        ])->assertStatus(403);
+        $this->assertTrue(Hash::check('password', $user->fresh()->password));
+
+        $this->app['auth']->forgetGuards();
+        $this->withToken($here)->putJson('/api/profile', [
+            'password' => 'new-password-1', 'password_confirmation' => 'new-password-1',
+            'current_password' => 'password',
+        ])->assertOk();
+        $this->assertTrue(Hash::check('new-password-1', $user->fresh()->password));
+        $this->assertSame(1, $user->tokens()->count()); // the other device was signed out
+
+        $this->app['auth']->forgetGuards();
+        $this->withToken($here)->getJson('/api/user')->assertOk(); // this device still works
+    }
+
     public function test_deleting_the_account_needs_the_password(): void
     {
         $user = User::factory()->create();

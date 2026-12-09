@@ -1,34 +1,21 @@
-# 🩺 AI Doctor
+# Website (Next.js)
 
-AI Doctor is an intelligent web-based health assistant designed to deliver preliminary medical insights powered by advanced AI.
+The AI Doctor website: symptom picker, results, history, account pages, in English and Arabic.
+Start, test and setup: see the main [README](../README.md).
 
----
+```powershell
+npm install; copy .env.example .env.local   # NEXT_PUBLIC_API_URL = the backend
+npm run dev                                  # http://localhost:3000
+npx eslint . ; npx tsc --noEmit              # lint and type check
+```
 
-## 🚀 Overview
+| Where | What |
+|---|---|
+| `src/app/symptoms`, `analyzing`, `result`, `history` | The symptom check, from picking symptoms to the saved result |
+| `src/app/login`, `register`, `verify-email`, `forgot-password`, `reset-password`, `profile` | Account pages (`components/forms` holds the sign-in and sign-up forms) |
+| `components/home` | Landing page |
+| `src/components` | Shared header with the EN/ع switch (`AppHeader`), account-page layout and fields (`AuthLayout`) |
+| `src/lib` | `api.ts` (calls the backend with the login token), `types.ts` (answer shapes), `symptoms.ts` (search) |
+| `src/app/i18n` | All texts: `en.json`, `ar.json`. Language and right-to-left are set in `src/app/providers.tsx` |
 
-AI Doctor enables users to input symptoms and receive possible condition suggestions with actionable recommendations.
-
----
-
-## ✨ Core Features
-
-- AI-Powered Symptom Analysis
-- Possible Condition Suggestions
-- Personalized Recommendations
-- Modern & Intuitive UI
-- Privacy-First Approach
-
----
-
-## 🛠️ Technology Stack
-
-- Next.js
-- Tailwind CSS
-- Framer Motion
-- Lucide React
-
----
-
-## ⚠️ Medical Disclaimer
-
-AI Doctor is intended for informational and educational purposes only. It does not replace professional medical advice.
+Read `AGENTS.md` before changing Next.js code: this is Next.js 16.
