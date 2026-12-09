@@ -96,8 +96,8 @@ return [
         'users' => [
             'provider' => 'users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
-            'expire' => 60,
-            'throttle' => 60,
+            'expire' => 60,     // minutes. LINKED: "expires in 60 minutes" in resources/views/emails/reset.blade.php
+            'throttle' => 60,   // seconds between reset emails. LINKED: AuthController::forgotPassword
         ],
     ],
 

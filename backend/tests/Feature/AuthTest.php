@@ -6,6 +6,8 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -125,6 +127,76 @@ class AuthTest extends TestCase
 
         $this->app['auth']->forgetGuards();
         $this->withToken($here)->getJson('/api/user')->assertOk(); // this device still works
+    }
+
+    public function test_email_capitals_do_not_matter(): void
+    {
+        // LINKED: AuthController::lowercaseEmail
+        $this->postJson('/api/register', [
+            'name' => 'Ana', 'email' => 'Ana@Example.TEST',
+            'password' => 'secret123', 'password_confirmation' => 'secret123',
+        ])->assertCreated()->assertJsonPath('user.email', 'ana@example.test');
+
+        $this->postJson('/api/register', [
+            'name' => 'Ana again', 'email' => 'ana@example.test',
+            'password' => 'secret123', 'password_confirmation' => 'secret123',
+        ])->assertStatus(422)->assertJsonValidationErrors('email');
+
+        User::where('email', 'ana@example.test')->first()->markEmailAsVerified();
+        $this->postJson('/api/login', ['email' => 'ANA@example.test', 'password' => 'secret123'])->assertOk();
+    }
+
+    public function test_verify_link_must_be_signed_correct_and_fresh(): void
+    {
+        $user = User::factory()->unverified()->create();
+        $link = fn (string $email) => URL::temporarySignedRoute(
+            'verification.verify', now()->addMinutes(60), ['id' => $user->id, 'hash' => sha1($email)]);
+        $real = $link($user->email);
+
+        $this->getJson($real . 'x')->assertStatus(403);                       // signature changed
+        $this->getJson($link('someone-else@example.test'))->assertStatus(400); // signed, but for another address
+
+        $this->travel(61)->minutes();
+        $this->getJson($real)->assertStatus(403);                              // expired
+        $this->travelBack();
+        $this->assertNull($user->fresh()->email_verified_at);
+
+        $this->getJson($real)->assertOk();
+        $this->assertNotNull($user->fresh()->email_verified_at);
+    }
+
+    public function test_password_reset_flow(): void
+    {
+        $user = User::factory()->unverified()->create(['email' => 'reset@example.test']);
+        $user->createToken('old device');
+
+        // Two asks within a minute send only one email (LINKED: AuthController::forgotPassword).
+        $this->postJson('/api/forgot-password', ['email' => 'Reset@Example.test'])->assertOk();
+        $this->postJson('/api/forgot-password', ['email' => 'reset@example.test'])->assertOk();
+        $emails = Mail::mailer()->getSymfonyTransport()->messages();
+        $this->assertCount(1, $emails);
+
+        $this->assertSame(1, preg_match('/token=([0-9a-f]{64})/', $emails->first()->getOriginalMessage()->getHtmlBody(), $m));
+        $reset = fn (string $token) => $this->postJson('/api/reset-password', [
+            'token' => $token, 'email' => 'reset@example.test',
+            'password' => 'new-password-1', 'password_confirmation' => 'new-password-1',
+        ]);
+
+        $reset('0000')->assertStatus(422);
+        $reset($m[1])->assertOk();
+
+        $user->refresh();
+        $this->assertTrue(Hash::check('new-password-1', $user->password));
+        $this->assertNotNull($user->email_verified_at);   // the link came to their inbox
+        $this->assertSame(0, $user->tokens()->count());   // signed out everywhere
+        $reset($m[1])->assertStatus(422);                 // a reset code works only once
+    }
+
+    public function test_seeder_adds_no_account_outside_a_local_computer(): void
+    {
+        $this->seed();   // APP_ENV is "testing" here, like "production" on the public site
+
+        $this->assertDatabaseCount('users', 0);
     }
 
     public function test_deleting_the_account_needs_the_password(): void

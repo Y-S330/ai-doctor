@@ -18,7 +18,10 @@ class AuthMailer
         return rtrim(config('app.frontend_url'), '/');
     }
 
-    /** Signed, expiring link (Laravel signed URLs) instead of a guessable token. */
+    /**
+     * Signed, expiring link (Laravel signed URLs) instead of a guessable token.
+     * LINKED: "expires in 60 minutes" in resources/views/emails/verify.blade.php.
+     */
     public function sendVerification(User $user): bool
     {
         $apiUrl = URL::temporarySignedRoute(
@@ -29,7 +32,7 @@ class AuthMailer
 
         $link = $this->frontendUrl() . '/verify-email?verify=' . urlencode($apiUrl);
 
-        return $this->send($user, 'Verify Your Email - AI Doctor',
+        return $this->send($user, 'Verify your email | تأكيد البريد الإلكتروني - AI Doctor',
             view('emails.verify', ['name' => $user->name, 'link' => $link])->render());
     }
 
@@ -43,7 +46,7 @@ class AuthMailer
             'email' => $user->email,
         ]);
 
-        return $this->send($user, 'Reset Your Password - AI Doctor',
+        return $this->send($user, 'Reset your password | إعادة تعيين كلمة المرور - AI Doctor',
             view('emails.reset', ['link' => $link])->render());
     }
 

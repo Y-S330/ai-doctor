@@ -18,8 +18,20 @@ class AuthController extends Controller
     {
     }
 
+    /**
+     * Emails are saved and looked up in lower case, so "Ana@Mail.com" and "ana@mail.com" are one account
+     * and signing in works whatever capitals are typed. Called first in every method that reads an email.
+     */
+    private function lowercaseEmail(Request $request): void
+    {
+        if (is_string($request->input('email'))) {
+            $request->merge(['email' => Str::lower(trim($request->input('email')))]);
+        }
+    }
+
     public function register(Request $request)
     {
+        $this->lowercaseEmail($request);
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
@@ -40,6 +52,7 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
+        $this->lowercaseEmail($request);
         $request->validate([
             'email' => 'required|email',
             'password' => 'required',
@@ -96,11 +109,12 @@ class AuthController extends Controller
     public function updateProfile(Request $request)
     {
         $user = $request->user();
+        $this->lowercaseEmail($request);
 
         $data = $request->validate([
             'name' => 'sometimes|string|max:255',
             'email' => 'sometimes|email|max:255|unique:users,email,' . $user->id,
-            'password' => 'sometimes|min:8|confirmed',
+            'password' => 'sometimes|string|min:8|confirmed',
             'current_password' => 'nullable|string',
         ]);
 
@@ -191,6 +205,7 @@ class AuthController extends Controller
 
     public function resendVerification(Request $request)
     {
+        $this->lowercaseEmail($request);
         $request->validate(['email' => 'required|email']);
 
         $user = User::where('email', $request->email)->first();
@@ -206,10 +221,13 @@ class AuthController extends Controller
 
     public function forgotPassword(Request $request)
     {
+        $this->lowercaseEmail($request);
         $request->validate(['email' => 'required|email']);
 
+        // At most one reset email per account per minute, so nobody can flood someone's inbox.
+        // LINKED: config/auth.php passwords.users.throttle (60 seconds).
         $user = User::where('email', $request->email)->first();
-        if ($user) {
+        if ($user && !Password::broker()->getRepository()->recentlyCreatedToken($user)) {
             $this->mailer->sendPasswordReset($user);
         }
 
@@ -218,6 +236,7 @@ class AuthController extends Controller
 
     public function resetPassword(Request $request)
     {
+        $this->lowercaseEmail($request);
         $request->validate([
             'token' => 'required',
             'email' => 'required|email',
@@ -228,6 +247,10 @@ class AuthController extends Controller
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function (User $user, string $password) {
                 $user->password = $password;
+                // The reset link came to their inbox, which proves the address as well as a verify link does.
+                if (!$user->hasVerifiedEmail()) {
+                    $user->email_verified_at = now();
+                }
                 $user->save();
                 $user->tokens()->delete(); // log out everywhere
                 event(new PasswordReset($user));

@@ -11,11 +11,14 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * `php artisan db:seed` adds one verified test account (test@example.com, password "password"),
+     * but only on a local computer: on the public site a known password would let anyone sign in.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (!app()->environment('local')) {
+            return;
+        }
 
         User::factory()->create([
             'name' => 'Test User',

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -16,6 +17,13 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Proxies to trust (TRUSTED_PROXIES). Set here, after .env and config are loaded, and before any
+        // request reaches the middleware. LINKED: config/app.php 'trusted_proxies', bootstrap/app.php.
+        $proxies = config('app.trusted_proxies');
+        if ($proxies) {
+            TrustProxies::at($proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
+        }
+
         // Account endpoints: 10 requests per minute per IP, counted separately for each endpoint
         RateLimiter::for('auth', fn (Request $request) =>
             Limit::perMinute(10)->by($request->ip() . '|' . $request->route()?->getName() . '|' . $request->path())

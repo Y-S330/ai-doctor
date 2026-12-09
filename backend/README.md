@@ -24,13 +24,16 @@ php artisan test
 
 The older `/api/chat/*` endpoints and `/api/test-ai` are no longer used by the website; they stay until the final cleanup.
 
-Errors from the ML API come back as 422 (symptoms not recognised) or 503 (service unavailable),
-with a message in the request's language.
+Errors from the ML API come back as 422 (symptoms not recognised, with the ML API's message in the request's
+language) or 503 (service unavailable; the website shows its own translated message).
+
+`GET /` only answers `{"name": "AI Doctor API", ...}`. Emails are saved in lower case, so capitals never matter.
+Verification and reset emails are in English and Arabic (`resources/views/emails/`).
 
 ## Settings (`.env`)
 `ML_API_URL`, `ML_API_TIMEOUT`, `FRONTEND_URL` (CORS and links in emails), `SANCTUM_EXPIRATION` (token lifetime,
 minutes), `MAIL_*` (with `MAIL_MAILER=log`, emails are written to `storage/logs/laravel.log`).
-`HASH_DRIVER` / `ARGON_MEMORY` (passwords use Argon2id, `config/hashing.php`), `TRUSTED_PROXIES` (behind a host's proxy).
+`HASH_DRIVER` / `ARGON_MEMORY` (passwords use Argon2id, `config/hashing.php`), `TRUSTED_PROXIES` (behind a host's proxy; read in `config/app.php`).
 
 For the public website, start from `.env.production.example` (debug off, real addresses, SMTP, private ML API).
 Every answer carries safe browser headers (`app/Http/Middleware/SecurityHeaders.php`).

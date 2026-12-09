@@ -11,13 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-       Schema::create('messages', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('chat_id')->constrained()->cascadeOnDelete();
-    $table->enum('sender', ['user', 'bot']);
-    $table->text('message');
-    $table->timestamps();
-});
+        Schema::create('messages', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('chat_id')->constrained()->cascadeOnDelete();
+            $table->enum('sender', ['user', 'bot']);
+            $table->text('message');
+            $table->timestamps();
+        });
     }
 
     /**

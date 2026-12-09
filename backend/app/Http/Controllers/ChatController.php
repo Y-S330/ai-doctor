@@ -8,9 +8,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 /**
- * The chat endpoints the current analyzing page uses. Each message is also saved as a Check,
- * so it shows up in the history. LINKED: frontend/src/app/analyzing/page.tsx.
- * The new symptom checker (Batch E) uses /api/checks directly.
+ * OLDER chat endpoints. The website no longer uses them (it calls /api/checks, CheckController);
+ * they stay until the final cleanup, with YS's OK. Each message is also saved as a Check.
+ * Known limit: sendMessage splits the message at commas, so symptom ids that contain a comma
+ * (e.g. "muscle cramps, contractures, or spasms") do not work here. /api/checks has no such limit.
  */
 class ChatController extends Controller
 {

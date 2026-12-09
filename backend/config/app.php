@@ -57,6 +57,11 @@ return [
     // Next.js app; used for links in emails
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:3000'),
 
+    // Behind a host's proxy / load balancer: the proxy addresses to trust ("*" = any, comma list = only those).
+    // Empty = trust none, so nobody can fake their IP address (the rate limits use it).
+    // LINKED: AppServiceProvider::boot() applies it.
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

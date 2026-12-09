@@ -16,13 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // CORS is handled by Laravel's built-in HandleCors using config/cors.php
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
 
-        // Behind the host's proxy / load balancer: trust only the addresses given in TRUSTED_PROXIES
-        // (e.g. "*" on hosts where the app cannot be reached any other way). Empty = trust none, so
-        // nobody can fake their IP address (the rate limits use it).
-        $proxies = env('TRUSTED_PROXIES');
-        if ($proxies) {
-            $middleware->trustProxies(at: $proxies === '*' ? '*' : explode(',', $proxies));
-        }
+        // Trusted proxies are NOT set here: this code runs before .env is read, so env() would be empty.
+        // LINKED: AppServiceProvider::boot() sets them from config/app.php 'trusted_proxies'.
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // API always answers with JSON (e.g. 401 instead of a redirect to a login page)

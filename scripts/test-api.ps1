@@ -79,6 +79,9 @@ $la = Call POST '/api/login' @{ email = $a; password = $pw }
 Check 'login A (200 + token)' ($la.code -eq 200 -and $la.json.token)
 $ta = $la.json.token
 $tb = (Call POST '/api/login' @{ email = $b; password = $pw }).json.token
+# Emails are saved in lower case (LINKED: backend AuthController::lowercaseEmail)
+Check 'login with other capitals works (200)' ((Call POST '/api/login' @{ email = $a.ToUpper(); password = $pw }).code -eq 200)
+Check 'same email in other capitals cannot register again (422)' ((Call POST '/api/register' @{ name = 'User A'; email = $a.ToUpper(); password = $pw; password_confirmation = $pw }).code -eq 422)
 
 # --- Chats belong to the user ---
 Check 'chat without login is refused (401)' ((Call POST '/api/chat/create').code -eq 401)
