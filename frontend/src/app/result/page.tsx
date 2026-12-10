@@ -1,7 +1,7 @@
 "use client";
 
-// Result of one saved check (/result?id=..). Shows what to do now first, then the possible
-// conditions, follow-up questions that refine the result, and the disclaimer.
+// Result of one saved check (/result?id=..). Shows what to do now first, then the disclaimer in
+// one calm line, follow-up questions that refine the result, and the possible conditions.
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
@@ -14,6 +14,7 @@ import ConditionCard from "./ConditionCard";
 import FollowUp from "./FollowUp";
 import UrgencyBanner from "./UrgencyBanner";
 import SymptomCountNote from "@/components/SymptomCountNote";
+import NotDiagnosisNote from "@/components/NotDiagnosisNote";
 
 export default function ResultPage() {
   return (
@@ -146,6 +147,8 @@ function ResultView() {
             )}
 
             <UrgencyBanner result={check.result} />
+            {/* The disclaimer, right under "what to do now" (it used to be at the very end). LINKED: components/NotDiagnosisNote.tsx */}
+            <NotDiagnosisNote fullText={check.result.disclaimer} />
             {/* LINKED: components/SymptomCountNote.tsx */}
             <SymptomCountNote count={check.result.valid_symptoms.length} className="print:hidden" />
 
@@ -171,14 +174,6 @@ function ResultView() {
                   level={i === 0 ? check.result.confidence_level : undefined}
                 />
               ))}
-            </section>
-
-            <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900">
-              <h2 className="font-bold">{t("medicalDisclaimer")}</h2>
-              <p className="mt-1">{check.result.disclaimer}</p>
-              <p className="mt-2 text-xs text-amber-700">
-                {t("modelVersion")}: {check.model_version}
-              </p>
             </section>
 
             <div className="flex flex-wrap gap-3 print:hidden">

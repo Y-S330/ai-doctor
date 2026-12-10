@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { BellRing, Languages, ListChecks, MessageSquareText, ShieldCheck, Sparkles } from "lucide-react";
 import { LanguageSwitch } from "@/components/AppHeader";
 import { getToken } from "@/lib/auth";
+import NotDiagnosisNote from "@/components/NotDiagnosisNote";
 
 export default function LandingPage() {
   const { t } = useTranslation();
@@ -94,7 +95,11 @@ export default function LandingPage() {
             </a>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-gray-500">
+          {/* The disclaimer in one calm line, where people look; the full text stays in #safety below.
+              LINKED: components/NotDiagnosisNote.tsx */}
+          <NotDiagnosisNote className="mt-6 max-w-xl" />
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-gray-500">
             <span className="flex items-center gap-1.5">
               <Languages size={16} /> {t("badgeLanguages")}
             </span>

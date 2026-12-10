@@ -31,6 +31,7 @@ export interface Prediction {
   doctor: string; // specialist name
   urgency: UrgencyLevel;
   severity: string; // short urgency label
+  level?: ConfidenceLevel; // plain-word match level; missing in checks saved before 11 Dec 2026
 }
 
 export interface PredictResult {

@@ -7,8 +7,8 @@ import { ChevronDown } from "lucide-react";
 import type { ConfidenceLevel, Prediction } from "@/lib/types";
 import { URGENCY_STYLE } from "./UrgencyBanner";
 
-// Plain words for the confidence level of the best guess (also used by the history page).
-// LINKED: band() in ml-api/symptom_model.py
+// Plain words for a confidence level: each card's "level", and the best guess on the history page.
+// LINKED: band() in ml-api/symptom_model.py, "level" in describe() in ml-api/main.py
 export const MATCH_WORDS: Record<ConfidenceLevel, string> = {
   high: "matchHigh",
   medium: "matchMedium",
@@ -34,7 +34,9 @@ export default function ConditionCard({
         <div>
           {level && (
             <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-blue-600">
-              {t("bestMatch")} · {t(MATCH_WORDS[level])}
+              {t("bestMatch")}
+              {/* checks saved before each card had its own level keep the word here */}
+              {!p.level && <> · {t(MATCH_WORDS[level])}</>}
             </p>
           )}
           <h3 className={`font-bold text-gray-900 ${rank === 1 ? "text-xl" : "text-lg"}`}>
@@ -57,7 +59,10 @@ export default function ConditionCard({
         >
           <div className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400" style={{ width: `${p.confidence}%` }} />
         </div>
-        <span className="w-14 text-end text-sm font-semibold text-gray-700">{p.confidence}%</span>
+        {/* Plain words, not an exact-looking number (the research report, 11 Dec 2026). */}
+        <span className="text-end text-sm font-semibold text-gray-700">
+          {p.level ? t(MATCH_WORDS[p.level]) : `${p.confidence}%`}
+        </span>
       </div>
 
       {p.why.length > 0 && (

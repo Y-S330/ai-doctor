@@ -158,9 +158,12 @@ search words unique, no medicine names or treatment advice.
 
 ## 9. Website
 - Symptom picker: own-words box, search, body-area browsing, selected chips; works on phones.
-- Result: what to do now first (a single red box for emergencies), the follow-up question, then the
-  conditions with plain match words ("strong / possible / weak match"), the reasons, precautions, when to
-  see a doctor, specialist, disclaimer and model version.
+- Result: what to do now first (a single red box for emergencies), then a calm one-line "not a diagnosis"
+  note (full disclaimer behind "Read more", always in the printout), the follow-up question, then the
+  conditions, each with a plain match word ("strong / possible / weak match") instead of a percentage,
+  the symptoms it matches, precautions, when to see a doctor and the specialist. The model version is
+  still saved with each check, but no longer shown. The home page shows the same one-line note under
+  the Start button.
 - A gentle warning when only 1–2 symptoms are chosen (results much less certain: with 1 symptom the right
   condition is in the top 3 about half the time) or more than 10 (one illness rarely causes that many; in the
   training data no condition has more than 12, 99% have 10 or fewer), on the picker and on the result.

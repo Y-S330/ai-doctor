@@ -68,6 +68,9 @@ def test_predict_answer_is_complete():
         assert p["confidence"] == round(p["probability"] * 100, 1)
         assert p["precautions"] and p["see_doctor_if"] and p["doctor"] and p["severity"] and p["description"]
     assert body["confidence_level"] in {"high", "medium", "low"}
+    # Each condition's plain-word level; the best guess's level is the overall confidence level.
+    assert all(p["level"] in {"high", "medium", "low"} for p in body["predictions"])
+    assert body["predictions"][0]["level"] == body["confidence_level"]
     assert body["urgency"]["level"] in main.KNOW["urgency"]
     assert body["disclaimer"]
 

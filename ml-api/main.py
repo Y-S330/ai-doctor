@@ -95,6 +95,9 @@ def describe(c, probability, columns, lang):
         "disease": k["name"][lang],
         "probability": round(float(probability), 4),
         "confidence": round(float(probability) * 100, 1),   # the same as a percentage
+        # Plain words instead of a number on the result card: high / medium / low match.
+        # LINKED: MATCH_WORDS in frontend/src/app/result/ConditionCard.tsx
+        "level": band(probability, INFO["thresholds"]["low"], INFO["thresholds"]["high"]),
         "description": k["about"][lang],
         "why": [symptom_name(SYMPTOMS[j], lang) for j in supporting_symptoms(MODEL, c, columns)],
         "precautions": k["advice"][lang],
