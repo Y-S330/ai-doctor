@@ -1,6 +1,5 @@
 #!/bin/bash
-# Starts AI Doctor's backend and private ML API in one container (Hugging Face Space).
-# LINKED: Dockerfile (settings, user 1000), deploy/db_backup.py (keeps the database between restarts).
+# Starts AI Doctor's backend and private ML API in one container (Back4app). LINKED: Dockerfile.
 set -e
 cd /app/backend
 
@@ -10,12 +9,8 @@ if [ -z "$APP_KEY" ]; then
     || { echo "APP_SECRET must be 32 random bytes in base64 (deploy/README.md)"; exit 1; }
   export APP_KEY="base64:${APP_SECRET}"
 fi
-# The API's own address (used in the email links): Hugging Face tells it in SPACE_HOST.
-export APP_URL="${APP_URL:-https://${SPACE_HOST}}"
 
-# 1. The database: last copy from the private backup (or a new empty one), then new tables only.
-/opt/ml-venv/bin/python /app/deploy/db_backup.py restore
-touch "$DB_DATABASE"
+# 1. New database tables only (existing accounts and checks are kept), then cached settings for speed.
 php artisan migrate --force
 php artisan config:cache
 php artisan route:cache
@@ -30,12 +25,7 @@ for _ in $(seq 1 30); do
   sleep 1
 done
 
-# 4. Database backup every minute (when something changed), and once more when the Space stops.
-/opt/ml-venv/bin/python /app/deploy/db_backup.py watch &
-BACKUP=$!
-trap 'kill -TERM $BACKUP 2>/dev/null; wait $BACKUP; exit 0' TERM INT
-
-# 5. The API on the port Hugging Face expects (PORT=7860). If a part stops, the container stops and restarts.
-frankenphp php-server --root public --listen "0.0.0.0:${PORT:-7860}" &
+# 4. The API on the host's port (PORT, 8080 by default). If either part stops, the container stops and is restarted.
+frankenphp php-server --root public --listen "0.0.0.0:${PORT:-8080}" &
 wait -n
 exit 1
