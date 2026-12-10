@@ -40,7 +40,10 @@ class GmailScriptMailTest extends TestCase
             && $request['key'] === 'test-key'
             && $request['to'] === 'someone@example.test'
             && str_contains($request['subject'], 'AI Doctor')
-            && str_contains($request['html'], '/verify-email?verify='));
+            && str_contains($request['html'], '/verify-email?verify=')
+            // Pictures only from our own website: Gmail refused emails with a free image-host picture.
+            && str_contains($request['html'], '/images/logo.jpeg')
+            && ! str_contains($request['html'], 'top4top'));
     }
 
     public function test_a_refusal_from_the_script_is_reported_not_crashed(): void

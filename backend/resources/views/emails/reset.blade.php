@@ -4,8 +4,10 @@
 <body style="margin:0; padding:0; background:#0f172a;">
 <div style="font-family:Arial, Tahoma, sans-serif; text-align:center; padding:40px; background:#0f172a; color:#e5e7eb;">
 
-    <img src="https://b.top4top.io/p_37717ecby1.png" alt="AI Doctor"
-         style="width:100%; max-width:600px; border-radius:12px; margin-bottom:25px;">
+    {{-- Our own logo from the website (FRONTEND_URL). Gmail refused to send these emails while the
+         picture came from a free image-sharing site (top4top), which spam filters distrust. --}}
+    <img src="{{ rtrim(config('app.frontend_url'), '/') }}/images/logo.jpeg" alt="AI Doctor"
+         style="width:120px; max-width:40%; border-radius:12px; margin-bottom:25px;">
 
     <h2 style="color:#60a5fa;">Reset your password 🔐</h2>
     <p style="color:#cbd5f5; font-size:16px;">Click the button below to choose a new password for <strong>AI Doctor</strong>.</p>

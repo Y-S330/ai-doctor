@@ -25,7 +25,7 @@ function doPost(e) {
     MailApp.sendEmail({ to: data.to, subject: data.subject, htmlBody: data.html, name: 'AI Doctor' });
     return answer(true, 'sent');
   } catch (err) {
-    return answer(false, 'bad request');
+    console.log(err); return answer(false, 'bad request: ' + err.message);
   }
 }
 
