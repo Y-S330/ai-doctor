@@ -49,6 +49,14 @@ return [
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
+        // Free hosts block SMTP: send through a Google Apps Script in Gmail instead.
+        // LINKED: app/Mail/GmailScriptTransport.php (registered in AppServiceProvider), deploy/gmail-script.gs
+        'gmail_script' => [
+            'transport' => 'gmail_script',
+            'script_url' => env('MAIL_SCRIPT_URL'), // not 'url': Laravel reads 'url' as a mail-server address
+            'key' => env('MAIL_SCRIPT_KEY'),
+        ],
+
         'ses' => [
             'transport' => 'ses',
         ],

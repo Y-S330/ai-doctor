@@ -1,0 +1,29 @@
+# Render Blueprint: one free web service with the backend and the private ML API (Dockerfile, deploy/start.sh).
+# "sync: false" = Render asks for the value when the Blueprint is created; secrets are never stored in git.
+# Step by step: deploy/README.md.
+services:
+  - type: web
+    name: ai-doctor-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: AI Doctor
+      - key: APP_SECRET            # becomes Laravel's APP_KEY in deploy/start.sh
+        generateValue: true
+      - key: FRONTEND_URL          # the Vercel website address, e.g. https://ai-doctor-xxx.vercel.app
+        sync: false
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL                # from Neon: postgresql://...?sslmode=require
+        sync: false
+      - key: TRUSTED_PROXIES       # Render's proxy, so HTTPS and real visitor addresses are seen
+        value: "*"
+      - key: MAIL_MAILER
+        value: gmail_script
+      - key: MAIL_SCRIPT_URL       # the Gmail script's web app address (deploy/gmail-script.gs)
+        sync: false
+      - key: MAIL_SCRIPT_KEY       # random; copy the same value into the script's MAIL_KEY property
+        generateValue: true

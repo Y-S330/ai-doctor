@@ -1,0 +1,21 @@
+# Only what the backend + ML API container needs (see Dockerfile). The website is deployed separately (Vercel).
+.git
+.claude
+frontend
+datasets
+docs
+scripts
+ml-model/*
+!ml-model/model
+**/node_modules
+**/venv
+**/__pycache__
+ml-api/tests
+backend/vendor
+backend/tests
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/database/*.sqlite
+backend/storage/logs/*.log
+backend/bootstrap/cache/*.php

@@ -55,6 +55,11 @@ type check, and, when the servers are running (`start-all.ps1 -TestMail`), the 3
 test `scripts\test-api.ps1` (sign up → verify → sign in → checks → privacy between users → password reset
 → delete account).
 
+## Put it online (free)
+
+Website on Vercel, backend + private ML API in one container on Render (`Dockerfile`, `render.yaml`),
+database on Neon, emails through a Gmail script. Step by step: [deploy/README.md](deploy/README.md).
+
 ## Retrain the model
 ```powershell
 cd ml-model

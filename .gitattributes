@@ -1,0 +1,2 @@
+# Shell scripts run on Linux (the Render container): always LF line endings.
+*.sh text eol=lf
