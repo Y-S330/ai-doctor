@@ -1,5 +1,5 @@
 #!/bin/bash
-# Starts AI Doctor's backend and private ML API in one container (Back4app). LINKED: Dockerfile.
+# Starts AI Doctor's backend and private ML API in one container (any container host). LINKED: Dockerfile.
 set -e
 cd /app/backend
 

@@ -254,7 +254,7 @@ D and E need C's response format. Each batch: build → test → commit → shor
   new test) and the same basics in `frontend/next.config.ts` (+ no "powered by"). `TRUSTED_PROXIES` for the host.
 - `backend/.env.production.example`: every production setting in one place (debug off, CORS to the real site,
   SMTP, private ML API).
-- Next (H2): free host, deploy, then check HTTPS (post-quantum key exchange, certificate chain).
+- Next (H2): free host, deploy, then check HTTPS (post-quantum key exchange, certificate chain). See "Batch H2 result".
 
 ## Full review before H2 (asked for by the user: "do not skip anything, do not take shortcuts")
 Done in a separate copy of the project (`.claude/worktrees/mediguide-full-review-633e62`, branch
@@ -279,6 +279,27 @@ Done in a separate copy of the project (`.claude/worktrees/mediguide-full-review
 - Checked after: all 6 test suites pass, production build 16 pages.
 
 **Before the first upload to GitHub** (10 Dec 2026, user's choice): the Gmail address on all 32 saved versions was replaced by GitHub's private address (`…@users.noreply.github.com`); files unchanged, so every version ID changed (IDs in this file updated). Backup of the old history: local marker `refs/backup/before-email-hide-2026-12-10` (never uploaded).
+
+## Batch H2 result (deploy, 10 Dec 2026) — prepared, not live yet
+- **GitHub:** public repository https://github.com/Y-S330/ai-doctor (uploaded with a one-repository token the user
+  made; the user's Gmail is hidden in the history, see above).
+- **Ready to deploy** (`deploy/README.md`, step by step in plain words):
+  - `Dockerfile` + `deploy/start.sh`: backend and the private ML API (127.0.0.1 only) in one container for any
+    container host; runs as a normal user, port from `PORT`; sized for 256 MB (opcache 32 MB, Argon2id at OWASP's
+    minimum 19 MiB / 2 passes, checked). Database: Neon Postgres via `DB_URL` (Laravel reads it, `sslmode=require`).
+  - Emails through a Gmail Apps Script (`deploy/gmail-script.gs`, `MAIL_MAILER=gmail_script`,
+    `app/Mail/GmailScriptTransport.php`, 2 new tests), because free hosts block email ports. The script only sends
+    with the right key, only AI Doctor emails, to one address.
+  - Unused `stichoza/google-translate-php` removed (old composer files in extra).
+- **Why not live:** zero cost and no card (user's rule; the user has no card of their own). Checked: Render free asks
+  for a card; Hugging Face Docker Spaces need the paid PRO plan; Back4app's free address lives 60 minutes; Koyeb asks
+  for a card; Azure for Students needs the user's university account, which is locked (only university IT can reset).
+  The team's earlier version ran on a PC through ngrok (only while the PC is on).
+- **Next, when the user wants:** GitHub Student Pack (student ID photo) → Azure for Students, or a small card of the
+  user's own → Render, or the user's PC + ngrok for demos. Then Vercel for the website and the HTTPS checks (Phase H).
+- Host-specific files that were not needed (render.yaml, the Hugging Face version) are in
+  `../extra/h2-deploy-2026-12-10/` and logged in `../MOVE_LOG.csv`.
+- Checked: all 6 test suites pass (PHPUnit 36 with the 2 email tests, pytest 45, end-to-end 37 steps).
 
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.

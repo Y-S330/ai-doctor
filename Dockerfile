@@ -1,4 +1,4 @@
-# AI Doctor backend + ML API in ONE container, for a free container host (Back4app). Step by step: deploy/README.md.
+# AI Doctor backend + ML API in ONE container, for any container host (Render, Azure, Back4app...). Step by step: deploy/README.md.
 # The ML API listens only on 127.0.0.1 inside this container, so nothing outside can reach it (private for free).
 # PHP 8.3 (same as development) served by FrankenPHP. Debian trixie gives Python 3.13 (numpy needs 3.12 or newer).
 # Sized for a 256 MB free plan: small opcache, lighter password hashing (OWASP's recommended minimum: 19 MiB, 2 passes).

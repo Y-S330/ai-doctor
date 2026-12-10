@@ -57,8 +57,8 @@ test `scripts\test-api.ps1` (sign up → verify → sign in → checks → priva
 
 ## Put it online (free)
 
-Website on Vercel, backend + private ML API in one container on Back4app (`Dockerfile`),
-database on Neon, emails through a Gmail script. All free, no card. Step by step: [deploy/README.md](deploy/README.md).
+Not live yet: ready for website on Vercel, backend + private ML API in one container (`Dockerfile`),
+database on Neon, emails through a Gmail script, all free. Which free host, and why none is used yet: [deploy/README.md](deploy/README.md).
 
 ## Retrain the model
 ```powershell
