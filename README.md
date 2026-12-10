@@ -57,8 +57,8 @@ test `scripts\test-api.ps1` (sign up → verify → sign in → checks → priva
 
 ## Put it online (free)
 
-Website on Vercel, backend + private ML API in one container on Render (`Dockerfile`, `render.yaml`),
-database on Neon, emails through a Gmail script. Step by step: [deploy/README.md](deploy/README.md).
+Website on Vercel, backend + private ML API in one container on a Hugging Face Space (`Dockerfile`),
+database inside it with a private backup, emails through a Gmail script. Step by step: [deploy/README.md](deploy/README.md).
 
 ## Retrain the model
 ```powershell
