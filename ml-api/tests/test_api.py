@@ -71,6 +71,9 @@ def test_predict_answer_is_complete():
     # Each condition's plain-word level; the best guess's level is the overall confidence level.
     assert all(p["level"] in {"high", "medium", "low"} for p in body["predictions"])
     assert body["predictions"][0]["level"] == body["confidence_level"]
+    # Each condition's own "what to do now", in the answer's language.
+    for p in body["predictions"]:
+        assert p["urgency_text"] == main.KNOW["urgency"][p["urgency"]]["en"]
     assert body["urgency"]["level"] in main.KNOW["urgency"]
     assert body["disclaimer"]
 

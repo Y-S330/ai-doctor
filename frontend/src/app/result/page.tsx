@@ -1,7 +1,8 @@
 "use client";
 
-// Result of one saved check (/result?id=..). Shows what to do now first, then the disclaimer in
-// one calm line, follow-up questions that refine the result, and the possible conditions.
+// Result of one saved check (/result?id=..). Top: only an emergency/urgent box (if any) and the
+// few/many-symptoms note; then the follow-up question, the disclaimer in one calm line, and the
+// possible conditions (each with its own "what to do now" in its details).
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
@@ -146,9 +147,8 @@ function ResultView() {
               </p>
             )}
 
+            {/* Only for an emergency or an urgent result; calm results keep the top clean. */}
             <UrgencyBanner result={check.result} />
-            {/* The disclaimer, right under "what to do now" (it used to be at the very end). LINKED: components/NotDiagnosisNote.tsx */}
-            <NotDiagnosisNote fullText={check.result.disclaimer} />
             {/* LINKED: components/SymptomCountNote.tsx */}
             <SymptomCountNote count={check.result.valid_symptoms.length} className="print:hidden" />
 
@@ -162,6 +162,10 @@ function ResultView() {
                 onNo={(symptomId) => router.replace(resultUrl(check.id, [...asked, symptomId]))}
               />
             )}
+
+            {/* The disclaimer in one calm line, just before the conditions (it used to be at the very end).
+                LINKED: components/NotDiagnosisNote.tsx */}
+            <NotDiagnosisNote fullText={check.result.disclaimer} />
 
             <section className="space-y-3">
               <h2 className="text-lg font-bold text-gray-900">{t("possibleConditions")}</h2>

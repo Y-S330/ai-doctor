@@ -106,6 +106,9 @@ def describe(c, probability, columns, lang):
         "doctor": KNOW["specialists"][k["specialist"]][lang],
         "urgency": k["urgency"],
         "severity": urgency["label"][lang],
+        # "What to do now" for this condition, shown in its details on the result card.
+        # LINKED: ConditionCard.tsx (frontend), urgency texts in knowledge/urgency.json
+        "urgency_text": urgency[lang],
     }
 
 

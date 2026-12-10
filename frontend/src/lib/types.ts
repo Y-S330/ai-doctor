@@ -32,6 +32,7 @@ export interface Prediction {
   urgency: UrgencyLevel;
   severity: string; // short urgency label
   level?: ConfidenceLevel; // plain-word match level; missing in checks saved before 11 Dec 2026
+  urgency_text?: string; // "what to do now" for this condition; missing in checks saved before 11 Dec 2026
 }
 
 export interface PredictResult {

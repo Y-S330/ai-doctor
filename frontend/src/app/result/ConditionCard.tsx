@@ -84,6 +84,13 @@ export default function ConditionCard({
       <div
         className={`mt-3 space-y-4 border-t border-gray-100 pt-4 text-sm leading-7 text-gray-700 ${open ? "" : "hidden print:block"}`}
       >
+        {/* What to do now for this condition (moved here from the top of the page). LINKED: urgency_text in ml-api/main.py */}
+        <p className={`rounded-xl border px-3 py-2 ${URGENCY_STYLE[p.urgency]}`}>
+          <span className="font-semibold">
+            {t("whatToDoNow")}: {p.severity}
+          </span>
+          {p.urgency_text && <> · {p.urgency_text}</>}
+        </p>
         <p>{p.description}</p>
         <Section title={t("whatYouCanDo")} items={p.precautions} />
         <Section title={t("seeDoctorIf")} items={p.see_doctor_if} />
