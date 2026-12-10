@@ -158,10 +158,11 @@ search words unique, no medicine names or treatment advice.
 
 ## 9. Website
 - Symptom picker: own-words box, search, body-area browsing, selected chips; works on phones.
-- Result: what to do now first (a single red box for emergencies), then a calm one-line "not a diagnosis"
-  note (full disclaimer behind "Read more", always in the printout), the follow-up question, then the
-  conditions, each with a plain match word ("strong / possible / weak match") instead of a percentage,
-  the symptoms it matches, precautions, when to see a doctor and the specialist. The model version is
+- Result: at the top only a red box for emergencies or an amber one for urgent results (calm results
+  keep the top clean), then the follow-up question, a calm one-line "not a diagnosis" note (full
+  disclaimer behind "Read more", always in the printout), then the conditions, each with a plain match
+  word ("strong / possible / weak match") instead of a percentage, the symptoms it matches, and in its
+  details: what to do now, precautions, when to see a doctor and the specialist. The model version is
   still saved with each check, but no longer shown. The home page shows the same one-line note under
   the Start button.
 - A gentle warning when only 1–2 symptoms are chosen (results much less certain: with 1 symptom the right
