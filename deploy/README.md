@@ -1,13 +1,13 @@
 # Putting AI Doctor online
 
-**Status (10 Dec 2026): not live yet.** Everything is ready to deploy; what is missing is a free server for the
-backend. The project's rule is zero cost and no card, and in late 2026 every free container host checked needs
-something more (see "Where to run the backend").
+**Status: live since 10 Dec 2026.** Website https://ai-doctor-orcin.vercel.app, backend
+https://ai-doctor-api-production-77ca18db.up.railway.app (check: `/up`). All free, no card.
+Both update by themselves a few minutes after a push to `main` on GitHub.
 
 | Part | Where | What it is |
 |---|---|---|
 | Website (`frontend/`) | **Vercel** (free, no card) | the pages people see |
-| Backend + ML API (`backend/`, `ml-api/`) | **a container host** (below) | one container: `Dockerfile` + `deploy/start.sh`; the ML API is private inside it |
+| Backend + ML API (`backend/`, `ml-api/`) | **Railway** free plan (below) | one container: `Dockerfile` + `deploy/start.sh`; the ML API is private inside it |
 | Database | **Neon** (free, no card) | Postgres (a free container's disk is wiped on restart) |
 | Emails | **your Gmail** | `deploy/gmail-script.gs` (free hosts block normal email sending) |
 
@@ -16,16 +16,24 @@ never into git, a chat or a screenshot (crop logs before sharing: an error can p
 When a service asks for access to GitHub, choose **Only select repositories → ai-doctor**.
 
 ## Where to run the backend (checked 10 Dec 2026)
+**Used: Railway.** Its free plan gives $5 of use every month with no card (since 4 Dec 2026): up to 0.5 GB
+memory per service and a free `*.up.railway.app` address. New accounts start with a 30-day trial, then move
+to the free plan by themselves (never click "Upgrade"). Services sleep after 5–10 quiet minutes and wake on
+the next visit. Railway checks the GitHub account first; a "Limited Trial" would block outgoing traffic
+(the database and the Gmail script). Comparison notes: `deploy/HOSTING_CHECK_2026-12-10.md`.
+
+Other hosts checked, kept as backups:
+
 | Host | Free? | Why not (yet) |
 |---|---|---|
-| Render (free web service) | yes, 512 MB, Frankfurt | asks for a card to verify (a $1 hold, not charged) |
+| Render (free web service) | yes, 512 MB, Frankfurt | asks for a card to verify (a $1 hold, not charged); `render.yaml` is ready |
 | Hugging Face Spaces (Docker) | no | Docker Spaces need the paid PRO plan |
 | Back4app Containers | yes, no card, 256 MB | the free address only lives 60 minutes |
 | Koyeb | yes | asks for a card |
 | Azure for Students | yes, $100 credit a year, no card | needs a working university account or the GitHub Student Pack |
 | Your own PC + ngrok (what the team used) | yes, no card, one fixed free address | works only while the PC is on |
 
-Ready when one of these opens up: **Azure for Students** (after the GitHub Student Pack or a working university
+If Railway stops being free: **Azure for Students** (after the GitHub Student Pack or a working university
 account), **Render** (with a small card of the student's own, e.g. a virtual prepaid card), or **PC + ngrok** for
 demos. The `Dockerfile` works on any of the container hosts: it listens on `PORT` (8080 by default), runs as a
 normal user, and fits in 256 MB (small opcache; Argon2id at OWASP's minimum, 19 MiB / 2 passes).
@@ -52,10 +60,19 @@ $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create
 ```
 Gmail script: gear (**Project Settings**) → **Script properties** → add `MAIL_KEY` = key 2 → **Save**.
 
-## 4. The backend on a container host
-Create a service from the GitHub repository `Y-S330/ai-doctor`, branch `main`, root `./`, build with the
-**Dockerfile**, port **8080**, health check `/up`. Environment variables (each value pasted on its own, without
-the name and without quote marks):
+## 4. The backend on Railway (10 minutes)
+1. railway.com → **Login with GitHub** (only the ai-doctor repository). It should say **Trial Plan**, not
+   "Limited Trial".
+2. **New Project → GitHub Repository → Y-S330/ai-doctor**. Railway finds the `Dockerfile` itself. The first
+   start fails ("Healthcheck failure") until the variables below are in: that is expected.
+3. The service → **Variables → + New Variable** for each row below (each value pasted on its own, without the
+   name and without quote marks), plus `PORT` = `8080`. Then the purple **Deploy** button.
+4. **Settings → Networking → Generate Domain** (port 8080) if it has no `*.up.railway.app` address yet;
+   then add `APP_URL` = `https://` + that address (Railway does not fill it in, unlike Render).
+5. Optional: **Settings → Healthcheck Path** `/up`.
+
+On another container host: the same repository, branch `main`, root `./`, **Dockerfile**, port **8080**,
+health check `/up`, and the same variables.
 
 | Name | Value |
 |---|---|
@@ -90,6 +107,16 @@ This is the only site the API answers (config/cors.php).
   were pasted into the value).
 - **Website cannot reach the server**: check `NEXT_PUBLIC_API_URL` (Vercel) and `FRONTEND_URL` (backend):
   exact addresses, no `/` at the end. After changing `NEXT_PUBLIC_API_URL`, Vercel must **Redeploy**.
-- **No email**: the logs show "The Gmail script did not send the email"; check `MAIL_KEY` in the script equals
-  `MAIL_SCRIPT_KEY`, and that the script's access is **Anyone**.
+- **Health check fails, logs mention the database**: use Neon's address with **Connection pooling OFF**
+  (no `-pooler` in it).
+- **No email**: the logs show "The Gmail script did not send the email (HTTP 200: reason)". The reason says what
+  to fix:
+  - `wrong key`: `MAIL_KEY` in the script must equal `MAIL_SCRIPT_KEY`.
+  - `bad request: Failed to send email…`: Gmail refused the email itself. On 10 Dec 2026 the cause was a picture
+    from an outside image site (top4top) in the email; emails now only use the website's own logo. Keep it so.
+  - A Google page instead of a reason: the script's access is not **Anyone**.
+  Test the script on its own: script editor → run a function → *Executions* (left) shows each run.
+- **Slow (each click ~2 s)**: Railway and Neon should be in the same region (Railway: service → Settings →
+  Region; Neon: project → Settings). `DB_PERSISTENT=true` in the `Dockerfile` keeps the database connection open;
+  a `DB_PERSISTENT` = `false` variable on Railway turns that off if it ever causes trouble.
 - **Turn the email script off**: Gmail script → Deploy → Manage deployments → Archive.

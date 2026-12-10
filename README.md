@@ -60,10 +60,12 @@ type check, a check that the English and Arabic texts match, and, when the serve
 test `scripts\test-api.ps1` (sign up → verify → sign in → checks → privacy between users → password reset
 → delete account).
 
-## Put it online (free)
+## Live demo (free)
 
-Not live yet: ready for website on Vercel, backend + private ML API in one container (`Dockerfile`),
-database on Neon, emails through a Gmail script, all free. Which free host, and why none is used yet: [deploy/README.md](deploy/README.md).
+**https://ai-doctor-orcin.vercel.app** (live since 10 Dec 2026). Website on Vercel, backend + private ML API
+in one container (`Dockerfile`) on Railway's free plan, database on Neon, emails through a Gmail script:
+all free, no card. The server sleeps when nobody uses it, so the first visit can take a few seconds.
+How it was set up, step by step: [deploy/README.md](deploy/README.md).
 
 ## Retrain the model
 ```powershell

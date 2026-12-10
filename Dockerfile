@@ -44,12 +44,15 @@ RUN useradd -m -u 1000 app \
 USER app
 
 # Fixed for this container; secrets and site addresses are set in the host's settings (deploy/README.md).
+# DB_PERSISTENT: keep the Neon connection open between requests (LINKED: 'pgsql' in backend/config/database.php);
+# a DB_PERSISTENT=false variable on the host turns it off again.
 ENV PORT=8080 \
     APP_NAME="AI Doctor" \
     APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr \
     DB_CONNECTION=pgsql \
+    DB_PERSISTENT=true \
     CACHE_STORE=file \
     SESSION_DRIVER=array \
     QUEUE_CONNECTION=sync \

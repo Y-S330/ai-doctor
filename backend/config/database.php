@@ -97,6 +97,11 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // Keep the database connection open between requests instead of a new encrypted login on
+            // every click (that cost ~2 s per request on the live site, 11 Dec 2026). If Neon closed an
+            // idle connection, Laravel notices and connects again. Turn off with DB_PERSISTENT=false.
+            // LINKED: DB_PERSISTENT=true in the Dockerfile (the live container).
+            'options' => [PDO::ATTR_PERSISTENT => (bool) env('DB_PERSISTENT', false)],
         ],
 
         'sqlsrv' => [
