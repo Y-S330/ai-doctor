@@ -34,8 +34,12 @@ class GmailScriptTransport extends AbstractTransport
         ]);
 
         // The script answers {"ok": true} only after Gmail accepted the email.
+        // Otherwise log its reason: one of the fixed "note" words in deploy/gmail-script.gs (e.g. "wrong key"),
+        // or, if Google answered with a page instead, the start of that page's text. Never the key itself.
         if (! $response->successful() || $response->json('ok') !== true) {
-            throw new RuntimeException('The Gmail script did not send the email (HTTP ' . $response->status() . ').');
+            $reason = $response->json('note')
+                ?? mb_substr(trim(preg_replace('/\s+/', ' ', strip_tags($response->body()))), 0, 120);
+            throw new RuntimeException('The Gmail script did not send the email (HTTP ' . $response->status() . ': ' . $reason . ').');
         }
     }
 

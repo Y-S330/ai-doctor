@@ -6,7 +6,9 @@ use App\Models\User;
 use App\Services\AuthMailer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Http;
+use RuntimeException;
 use Tests\TestCase;
 
 /** Emails through the Gmail script (MAIL_MAILER=gmail_script). LINKED: app/Mail/GmailScriptTransport.php. */
@@ -47,6 +49,20 @@ class GmailScriptMailTest extends TestCase
         $user = User::factory()->unverified()->create();
 
         // AuthMailer catches the failure, so sign-up still answers and the user can ask for a resend.
+        // The log names the script's reason. LINKED: GmailScriptTransport::doSend.
+        Exceptions::fake();
         $this->assertFalse(app(AuthMailer::class)->sendVerification($user));
+        Exceptions::assertReported(fn (RuntimeException $e) => str_contains($e->getMessage(), 'HTTP 200: wrong key'));
+    }
+
+    public function test_a_google_page_instead_of_an_answer_is_logged_as_text(): void
+    {
+        // E.g. the script is not open to "Anyone": Google sends a page, not the script's JSON.
+        Http::fake([self::SCRIPT => Http::response('<html><body><p>Sign in to continue</p></body></html>')]);
+        $user = User::factory()->unverified()->create();
+
+        Exceptions::fake();
+        $this->assertFalse(app(AuthMailer::class)->sendVerification($user));
+        Exceptions::assertReported(fn (RuntimeException $e) => str_contains($e->getMessage(), 'HTTP 200: Sign in to continue'));
     }
 }
