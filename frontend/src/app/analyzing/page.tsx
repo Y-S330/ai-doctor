@@ -10,8 +10,18 @@ import { getToken } from "@/lib/auth";
 import { idsFromParam, loadSymptomList } from "@/lib/symptoms";
 import type { Check } from "@/lib/types";
 
-// Module-level so React's development double-mount can't save the same check twice.
-let activeRun: string | null = null;
+// Guard so the same check is never saved twice: React's development double-mount, and the development
+// server loading this page anew the first time, both run the effect again. Kept in sessionStorage (not a
+// variable), so it survives the page being loaded again; a guard older than 30 seconds is ignored.
+const RUN_GUARD = "analyzingRun";
+function alreadyRunning(runKey: string): boolean {
+  try {
+    const run = JSON.parse(sessionStorage.getItem(RUN_GUARD) ?? "null") as { key: string; at: number } | null;
+    return run !== null && run.key === runKey && Date.now() - run.at < 30_000;
+  } catch {
+    return false;
+  }
+}
 
 export default function AnalyzingPage() {
   return (
@@ -50,8 +60,8 @@ function Analyzing() {
     }
     const timer = setInterval(() => setProgress((p) => (p < 90 ? p + 2 : p)), 60);
     const runKey = `${param}|${lang}`;
-    if (activeRun === runKey) return () => clearInterval(timer); // already running (double mount)
-    activeRun = runKey;
+    if (alreadyRunning(runKey)) return () => clearInterval(timer); // already running (see RUN_GUARD)
+    sessionStorage.setItem(RUN_GUARD, JSON.stringify({ key: runKey, at: Date.now() }));
 
     // LINKED: backend POST /api/checks (CheckController@store) -> ml-api /predict.
     // Symptom ids are sent whole; ml-api text_match.py never splits a known id (some contain commas).
@@ -67,7 +77,7 @@ function Analyzing() {
       })
       .finally(() => {
         clearInterval(timer);
-        activeRun = null;
+        sessionStorage.removeItem(RUN_GUARD);
       });
     return () => clearInterval(timer);
     // Runs once per symptom list and language on purpose.

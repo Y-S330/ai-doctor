@@ -24,6 +24,7 @@ Test-Part 'Medical knowledge check'    'ml-api'   { .\venv\Scripts\python.exe kn
 Test-Part 'Backend tests (PHPUnit)'    'backend'  { php artisan test }
 Test-Part 'Website lint (ESLint)'      'frontend' { npx eslint . }
 Test-Part 'Website type check (tsc)'   'frontend' { npx tsc --noEmit }
+Test-Part 'Website texts EN = AR'       'scripts'  { node .\check-i18n.mjs }
 
 if ((Is-Up 'http://127.0.0.1:8002/health') -and (Is-Up 'http://127.0.0.1:8000/up')) {
     Test-Part 'End-to-end API test' 'scripts' { powershell -ExecutionPolicy Bypass -File .\test-api.ps1 }

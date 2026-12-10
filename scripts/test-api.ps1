@@ -140,6 +140,15 @@ Check 'delete with password (200)' ((Call DELETE '/api/user' @{ password = $pw }
 Check 'logout (200)' ((Call POST '/api/logout' $null $ta).code -eq 200)
 Check 'token dead after logout (401)' ((Call GET '/api/user' $null $ta).code -eq 401)
 
+# --- Continue as guest (LINKED: AuthController@guest) ---
+$g = Call POST '/api/guest'
+$tg = $g.json.token
+Check 'guest sign-in, no email or password (201)' ($g.code -eq 201 -and $tg -and $g.json.user.is_guest) "code=$($g.code)"
+Check 'guest can run a check (201)' ((Call POST '/api/checks' @{ symptoms = @('fever', 'cough'); lang = 'en' } $tg).code -eq 201)
+Check 'guest cannot edit profile (403)' ((Call PUT '/api/profile' @{ name = 'X' } $tg).code -eq 403)
+Check 'end guest session, no password (200)' ((Call DELETE '/api/user' $null $tg).code -eq 200)
+Check 'guest token dead after ending (401)' ((Call GET '/api/user' $null $tg).code -eq 401)
+
 # --- Deleting A also removes A's checks (cascade), and cleans up test users ---
 $ta = (Call POST '/api/login' @{ email = $a; password = 'NewPass123!' }).json.token
 Check 'delete A with password (200)' ((Call DELETE '/api/user' @{ password = 'NewPass123!' } $ta).code -eq 200)

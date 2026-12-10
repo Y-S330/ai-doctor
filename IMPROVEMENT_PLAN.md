@@ -301,6 +301,30 @@ Done in a separate copy of the project (`.claude/worktrees/mediguide-full-review
   `../extra/h2-deploy-2026-12-10/` and logged in `../MOVE_LOG.csv`.
 - Checked: all 6 test suites pass (PHPUnit 36 with the 2 email tests, pytest 45, end-to-end 37 steps).
 
+## Batch I (10 Dec 2026) — guest option, symptom-count warnings, clearer disclaimer, guide
+- **Continue as guest** (so anyone can try it without an email): `POST /api/guest` (`AuthController@guest`, new
+  `is_guest` column). The guest's sign-in ends after 24 hours; guests older than 24 hours and their checks are removed
+  when a new guest starts. A guest cannot change the profile, gets no emails, and ends the session (deletes
+  everything) without a password. Website: `GuestButton.tsx` on the sign-in page (with the "not a doctor" tick box),
+  guest view on the profile page. Privacy page updated. 6 new backend tests, 5 new end-to-end steps.
+- **Symptom-count warnings** (`SymptomCountNote.tsx`, picker and result, EN/AR): 1–2 symptoms → "results much less
+  certain, add more"; more than 10 → "one illness rarely causes that many; see a doctor". Numbers from the model's
+  own test (1 symptom: right condition in top 3 only 48%; 3+: over 90%) and the data (max 12 symptoms per case,
+  99% have 10 or fewer).
+- **Clearer disclaimer** on every result (`ml-api/knowledge/messages.json`): information to help decide the next
+  step, not a diagnosis; can be wrong; no medicine; a doctor who can examine you is always safest; severe or getting
+  worse → don't wait.
+- **Fixed:** the first check after the website server started could be saved twice (development only: the page
+  loaded again and the guard was lost). The guard now lives in sessionStorage.
+- **New check:** `scripts/check-i18n.mjs` (English and Arabic texts have the same keys, none empty), run by `test-all.ps1`.
+- **Docs:** `docs/HOW_IT_WORKS.md` (plain-language tour for the team); README and report say the code was reviewed
+  and improved with help from an AI coding assistant.
+- **Not added, on purpose:** named doctors or hospitals. It needs a list someone checks regularly; kept as the
+  "where to go" future plan. The result already names the kind of specialist and when to go.
+- Checked: PHPUnit 42, pytest 45, medical texts OK, EN = AR texts (197), lint and types clean, end-to-end 42 steps,
+  production build 16 pages; in the browser (EN and AR, phone size): guest sign-in with and without the tick box,
+  both warnings, guest profile, ending the guest session (guest and its checks gone from the database).
+
 ## Risks, handled up front
 - **Generated (not real-patient) data**: stated openly in the model card; the confidence and red-flag rules compensate.
 - **Medical text quality**: plain, conservative wording from public NIH sources; nothing prescribes medication.

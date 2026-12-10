@@ -1,6 +1,7 @@
 "use client";
 
 // The signed-in user's page: name and email (editable), their checks, sign out, delete account.
+// A guest ("Continue as guest") sees a note instead of the email and editing, and ends the session without a password.
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,10 +13,14 @@ import { api, LoginNeeded } from "@/lib/api";
 import { clearAuth } from "@/lib/auth";
 import { EMAIL } from "../register/RegisterForm";
 
+// How long a guest session lasts. LINKED: backend AuthController::GUEST_HOURS
+const GUEST_HOURS = 24;
+
 // LINKED: backend AuthController@me
 interface Me {
   name: string;
   email: string;
+  is_guest: boolean;
   created_at: string;
   analysesCompleted: number;
   daysActive: number;
@@ -93,16 +98,18 @@ export default function ProfilePage() {
     router.replace("/");
   };
 
-  const deleteAccount = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!password) return;
+  const deleteAccount = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!password && !me?.is_guest) return; // a guest has no password (LINKED: AuthController@deleteAccount)
     try {
-      await api("/api/user", { method: "DELETE", body: { password } }); // LINKED: AuthController@deleteAccount
+      await api("/api/user", { method: "DELETE", body: me?.is_guest ? {} : { password } }); // LINKED: AuthController@deleteAccount
       clearAuth();
       router.replace("/");
     } catch (err) {
       onError(err, () =>
-        setDeleteError((err as { status?: number }).status === 403 ? "wrongPassword" : commonErrorKey(err)),
+        me?.is_guest
+          ? setMessage({ kind: "error", key: commonErrorKey(err) })
+          : setDeleteError((err as { status?: number }).status === 403 ? "wrongPassword" : commonErrorKey(err)),
       );
     }
   };
@@ -120,25 +127,38 @@ export default function ProfilePage() {
             {/* Who, and since when */}
             <section className="flex flex-wrap items-center gap-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
               <div className="flex size-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 text-2xl font-bold text-white">
-                {me.name.trim().charAt(0).toUpperCase() || "?"}
+                {me.is_guest ? <User size={26} /> : me.name.trim().charAt(0).toUpperCase() || "?"}
               </div>
               <div className="min-w-0 flex-1">
-                <h1 className="truncate text-xl font-bold text-gray-900">{me.name}</h1>
-                <p className="truncate text-sm text-gray-500" dir="ltr">
-                  {me.email}
-                </p>
+                <h1 className="truncate text-xl font-bold text-gray-900">{me.is_guest ? t("guestName") : me.name}</h1>
+                {!me.is_guest && (
+                  <p className="truncate text-sm text-gray-500" dir="ltr">
+                    {me.email}
+                  </p>
+                )}
                 <p className="mt-1 text-xs text-gray-400">
                   {t("memberSince")}{" "}
                   {new Date(me.created_at).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { dateStyle: "long" })}
                 </p>
               </div>
-              <button
-                onClick={signOut}
-                className="rounded-xl border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
-              >
-                {t("signOut")}
-              </button>
+              {!me.is_guest && (
+                <button
+                  onClick={signOut}
+                  className="rounded-xl border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                >
+                  {t("signOut")}
+                </button>
+              )}
             </section>
+
+            {me.is_guest && (
+              <Notice kind="success">
+                {t("guestProfileNote", { hours: GUEST_HOURS })}{" "}
+                <Link href="/register" className="font-semibold underline">
+                  {t("signUp")}
+                </Link>
+              </Notice>
+            )}
 
             {/* Their checks */}
             <section className="grid gap-4 sm:grid-cols-2">
@@ -159,7 +179,8 @@ export default function ProfilePage() {
               </Link>
             </section>
 
-            {/* Personal information */}
+            {/* Personal information (a guest has none to edit) */}
+            {!me.is_guest && (
             <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-lg font-bold text-gray-900">{t("personalInfo")}</h2>
@@ -222,12 +243,20 @@ export default function ProfilePage() {
                 </dl>
               )}
             </section>
+            )}
 
             {/* Delete account: asks for the password in the page, not in a browser pop-up */}
             <section className="space-y-3 rounded-2xl border border-red-200 bg-white p-6">
-              <h2 className="text-lg font-bold text-red-700">{t("deleteAccount")}</h2>
-              <p className="text-sm text-gray-600">{t("deleteAccountText")}</p>
-              {deleting ? (
+              <h2 className="text-lg font-bold text-red-700">{t(me.is_guest ? "endGuestSession" : "deleteAccount")}</h2>
+              <p className="text-sm text-gray-600">{t(me.is_guest ? "endGuestText" : "deleteAccountText")}</p>
+              {me.is_guest ? (
+                <button
+                  onClick={() => deleteAccount()}
+                  className="rounded-xl bg-red-600 px-5 py-2 text-sm font-medium text-white hover:bg-red-700"
+                >
+                  {t("endGuestSession")}
+                </button>
+              ) : deleting ? (
                 <form onSubmit={deleteAccount} className="space-y-3">
                   <Field
                     label={t("passwordLabel")}

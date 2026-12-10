@@ -11,6 +11,7 @@ import { idsFromParam, idsToParam, loadSymptomList, searchSymptoms } from "@/lib
 import type { SymptomList } from "@/lib/types";
 import CategoryChips from "./CategoryChips";
 import FreeTextBox from "./FreeTextBox";
+import SymptomCountNote from "@/components/SymptomCountNote";
 
 const MAX_SYMPTOMS = 50; // LINKED: backend StoreCheckRequest / ml-api SymptomsIn allow 50
 
@@ -174,6 +175,8 @@ function SymptomPicker() {
         <p className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-[13px] leading-6 text-slate-700">
           <span className="font-bold text-blue-700">{t("note")}</span> {t("noteText")}
         </p>
+        {/* LINKED: components/SymptomCountNote.tsx (why 1-2 and more than 10) */}
+        <SymptomCountNote count={selected.length} className="mt-3" />
       </main>
 
       {/* Analyze button stays visible at the bottom */}

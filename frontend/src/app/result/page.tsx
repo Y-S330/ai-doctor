@@ -13,6 +13,7 @@ import type { Check, Lang } from "@/lib/types";
 import ConditionCard from "./ConditionCard";
 import FollowUp from "./FollowUp";
 import UrgencyBanner from "./UrgencyBanner";
+import SymptomCountNote from "@/components/SymptomCountNote";
 
 export default function ResultPage() {
   return (
@@ -145,6 +146,8 @@ function ResultView() {
             )}
 
             <UrgencyBanner result={check.result} />
+            {/* LINKED: components/SymptomCountNote.tsx */}
+            <SymptomCountNote count={check.result.valid_symptoms.length} className="print:hidden" />
 
             {check.result.urgency.level !== "emergency" && (
               // the follow-up question is part of the screen only, not the printed summary

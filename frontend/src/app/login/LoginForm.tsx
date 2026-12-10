@@ -1,12 +1,14 @@
 "use client";
 
 // Sign in. Wrong password, unverified email and too many tries each get their own clear message.
+// Below the form: "Continue as guest" (no email needed).
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { Lock, Mail } from "lucide-react";
 import AuthLayout, { Field, Notice, SubmitButton, commonErrorKey } from "@/components/AuthLayout";
+import GuestButton from "@/components/GuestButton";
 import { api, LoginNeeded } from "@/lib/api";
 import { setToken } from "@/lib/auth";
 
@@ -85,6 +87,8 @@ export default function Login() {
           {t("signUp")}
         </Link>
       </p>
+
+      <GuestButton />
     </AuthLayout>
   );
 }

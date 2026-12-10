@@ -6,6 +6,7 @@ You describe how you feel; it shows the conditions that best match, explains why
 it **never names or suggests any medicine**, and every result says so.
 
 The full write-up (problem, design, model, results, limits) is in [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md).
+A short, plain-language tour of how the parts work together: [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md).
 
 ## What it does
 - **Symptoms three ways:** describe them in your own words ("headache and sore throat but no fever"),
@@ -16,8 +17,12 @@ The full write-up (problem, design, model, results, limits) is in [`docs/PROJECT
   when to see a doctor and which specialist.
 - **Honest when unsure:** if no condition matches well, it says so and suggests a general practitioner.
 - **Follow-up question:** "Do you also have …?", the one symptom that best tells the top conditions apart.
+- **Warnings about the number of symptoms:** with only 1–2 symptoms it says the result is much less certain
+  and asks for more; with more than 10 it says one illness rarely causes that many and suggests seeing a doctor.
 - **History, print / PDF** summary for a doctor visit, accounts with email verification, full Arabic
   (right-to-left) and phone layouts.
+- **Continue as guest:** try it with no email or password. A guest account and its checks are deleted
+  after 24 hours (or straight away with "End guest session").
 
 ## Parts
 
@@ -51,7 +56,7 @@ password reset) are written to `backend\storage\logs\laravel.log`; open the link
 powershell -ExecutionPolicy Bypass -File scripts\test-all.ps1
 ```
 Runs: ML API tests (pytest), the medical-knowledge checker, backend tests (PHPUnit), website lint and
-type check, and, when the servers are running (`start-all.ps1 -TestMail`), the 37-step end-to-end API
+type check, a check that the English and Arabic texts match, and, when the servers are running (`start-all.ps1 -TestMail`), the 42-step end-to-end API
 test `scripts\test-api.ps1` (sign up → verify → sign in → checks → privacy between users → password reset
 → delete account).
 
@@ -78,6 +83,8 @@ The training data is generated from disease statistics, not real patients, so re
 Details: [`ml-model/reports/model_card.md`](ml-model/reports/model_card.md).
 
 ## Other notes
+- Built as a team graduation project. The code was reviewed and improved with help from an AI coding
+  assistant (Claude by Anthropic); commits it helped with say so in a `Co-Authored-By` line.
 - Older versions, duplicates and replaced files are in `../extra` (nothing was deleted); every move is listed
   in `../MOVE_LOG.csv`.
 - `IMPROVEMENT_PLAN.md` records each batch of work and what was checked.

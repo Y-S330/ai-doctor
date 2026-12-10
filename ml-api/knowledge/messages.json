@@ -1,8 +1,8 @@
 {
   "_about": "Fixed texts the API sends with every answer (safety wording). {symptom} is filled in by the API.",
   "disclaimer": {
-    "en": "AI Doctor is an assistant, not a doctor. It can be wrong, and it never recommends any medicine. Always confirm with a healthcare professional.",
-    "ar": "الطبيب الذكي مساعد وليس طبيبًا. قد يخطئ، ولا يوصي بأي علاج دوائي أبدًا. تأكد دائمًا مع أخصائي رعاية صحية."
+    "en": "This is information to help you decide what to do next, not a diagnosis. AI Doctor can be wrong and never recommends any medicine. A doctor who can examine you is always the safest choice, and if your symptoms are severe or getting worse, do not wait.",
+    "ar": "هذه معلومات تساعدك على تحديد خطوتك التالية، وليست تشخيصًا. قد يخطئ الطبيب الذكي، ولا يوصي بأي دواء أبدًا. الطبيب الذي يستطيع فحصك هو دائمًا الخيار الأكثر أمانًا، وإذا كانت أعراضك شديدة أو تزداد سوءًا فلا تنتظر."
   },
   "low_confidence": {
     "en": "We couldn't match your symptoms confidently. Please see a general practitioner.",

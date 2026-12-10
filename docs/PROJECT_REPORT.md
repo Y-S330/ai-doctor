@@ -1,6 +1,6 @@
 # AI Doctor (MediGuide AI): Project Report
 
-*Version of 9 December 2026 · model `nb-2026-12-09`*
+*Version of 10 December 2026 · model `nb-2026-12-09`*
 
 ## 1. Summary
 AI Doctor is a bilingual (English / Arabic) symptom checker for people who delay seeing a doctor. A user
@@ -161,6 +161,10 @@ search words unique, no medicine names or treatment advice.
 - Result: what to do now first (a single red box for emergencies), the follow-up question, then the
   conditions with plain match words ("strong / possible / weak match"), the reasons, precautions, when to
   see a doctor, specialist, disclaimer and model version.
+- A gentle warning when only 1–2 symptoms are chosen (results much less certain: with 1 symptom the right
+  condition is in the top 3 about half the time) or more than 10 (one illness rarely causes that many; in the
+  training data no condition has more than 12, 99% have 10 or fewer), on the picker and on the result.
+- "Continue as guest": no email or password; the guest account and its checks are deleted after 24 hours.
 - History of saved checks (delete one or all), printable summary for a doctor visit.
 - Every page in English and Arabic with right-to-left layout; switching language re-runs the result in it.
 
@@ -170,8 +174,8 @@ search words unique, no medicine names or treatment advice.
 |---|---|---|
 | Model service | 45 pytest checks (21 tests, some run on several inputs: answers, Arabic, negation, symptom names with commas, red flags, no medicine, limits, follow-up) | all pass |
 | Medical texts | `check_knowledge.py` | all OK |
-| Backend | 34 PHPUnit tests (accounts, email verification and password reset, ownership, password rules, checks, errors from the model service, safe headers) | all pass |
-| Whole system | `scripts/test-api.ps1`: 37 end-to-end steps against the running services | all pass |
+| Backend | 42 PHPUnit tests (accounts, guest accounts, email verification and password reset, ownership, password rules, checks, errors from the model service, safe headers) | all pass |
+| Whole system | `scripts/test-api.ps1`: 42 end-to-end steps against the running services | all pass |
 | Website | ESLint, TypeScript check, production build; manual browser test in EN/AR, desktop and phone | clean |
 
 `scripts/test-all.ps1` runs all of it.
@@ -179,7 +183,8 @@ search words unique, no medicine names or treatment advice.
 ## 11. Limits and ethics
 - Trained on **generated** data; real-world accuracy will be lower than the numbers above.
 - Knows only its 144 conditions and 244 symptoms; ignores age, sex, how long and how severe.
-- With 1–2 vague symptoms the honest answer is often "not confident". The app says so instead of guessing.
+- With 1–2 vague symptoms the honest answer is often "not confident". The app says so instead of guessing,
+  and warns when very few or very many symptoms are chosen.
 - Not a medical device and not validated clinically. Every result carries a disclaimer, sign-up asks the
   user to confirm they understand it is not a doctor, and emergencies tell the user to call their local
   emergency number.
@@ -197,6 +202,11 @@ and rebuilt the website. The step-by-step record is in `IMPROVEMENT_PLAN.md`.
 - Ask about age, sex and how long the symptoms have lasted, and use them.
 - More conditions and a clinician review of the medical texts in both languages.
 - A model trained on real (de-identified) clinical data, if such data becomes available.
+- "Where to go": nearby clinics and hospitals for the recommended specialist (a pilot for Greater Cairo).
+  It needs a reliable, regularly checked list of places, so it was left out of this version.
+
+*This project was built by the team; the code was reviewed and improved with help from an AI coding assistant
+(Claude by Anthropic).*
 
 ## How to run
 See the main [`README.md`](../README.md).

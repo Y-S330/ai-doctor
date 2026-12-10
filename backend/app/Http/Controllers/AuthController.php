@@ -91,6 +91,42 @@ class AuthController extends Controller
         ]);
     }
 
+    /** How long a guest session lasts. LINKED: GUEST_HOURS in frontend src/app/profile/ProfilePage.tsx */
+    public const GUEST_HOURS = 24;
+
+    /**
+     * "Continue as guest": a temporary account with no email or password, so anyone can try the site.
+     * The guest can run and keep checks like a normal account; the sign-in works for 24 hours, and guests
+     * older than that are removed (with their checks) whenever a new guest starts. A guest cannot change the
+     * profile or receive emails (the address ends in .invalid, which never exists).
+     * LINKED: frontend src/components/GuestButton.tsx; GUEST_HOURS in frontend src/app/profile/ProfilePage.tsx;
+     * the privacy page (privacy6Text) promises the 24 hours.
+     */
+    public function guest()
+    {
+        User::where('is_guest', true)
+            ->where('created_at', '<', now()->subHours(self::GUEST_HOURS))
+            ->each(function (User $old) {
+                $old->tokens()->delete();
+                $old->delete(); // its checks go too (cascading foreign key)
+            });
+
+        $user = new User();
+        $user->forceFill([
+            'name' => 'Guest',
+            'email' => 'guest-' . Str::uuid() . '@guest.invalid',
+            'password' => Str::random(40), // never shown, so nobody can sign in with it
+            'is_guest' => true,
+            'email_verified_at' => now(),
+        ])->save();
+
+        return response()->json([
+            'message' => 'Guest session started',
+            'token' => $user->createToken('guest', ['*'], now()->addHours(self::GUEST_HOURS))->plainTextToken,
+            'user' => $user,
+        ], 201);
+    }
+
     public function me(Request $request)
     {
         $user = $request->user();
@@ -111,6 +147,9 @@ class AuthController extends Controller
     public function updateProfile(Request $request)
     {
         $user = $request->user();
+        if ($user->is_guest) { // LINKED: AuthController@guest; the profile page hides editing for guests
+            return response()->json(['error' => 'Guest account', 'message' => 'A guest account cannot be changed. Create an account instead.'], 403);
+        }
         $this->lowercaseEmail($request);
 
         $data = $request->validate([
@@ -170,11 +209,15 @@ class AuthController extends Controller
 
     public function deleteAccount(Request $request)
     {
-        $request->validate(['password' => 'required']);
-
         $user = $request->user();
 
-        if (!Hash::check($request->password, $user->password)) {
+        // A guest has no password to give: "End guest session" deletes it straight away.
+        // LINKED: AuthController@guest; frontend src/app/profile/ProfilePage.tsx
+        if (!$user->is_guest) {
+            $request->validate(['password' => 'required']);
+        }
+
+        if (!$user->is_guest && !Hash::check($request->password, $user->password)) {
             return response()->json(['error' => 'Wrong password', 'message' => 'Wrong password'], 403);
         }
 
@@ -229,7 +272,8 @@ class AuthController extends Controller
         // At most one reset email per account per minute, so nobody can flood someone's inbox.
         // LINKED: config/auth.php passwords.users.throttle (60 seconds).
         $user = User::where('email', $request->email)->first();
-        if ($user && !Password::broker()->getRepository()->recentlyCreatedToken($user)) {
+        // Guests have no real address (LINKED: AuthController@guest), so they never get emails.
+        if ($user && !$user->is_guest && !Password::broker()->getRepository()->recentlyCreatedToken($user)) {
             $this->mailer->sendPasswordReset($user);
         }
 

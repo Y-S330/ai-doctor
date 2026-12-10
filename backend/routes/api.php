@@ -12,6 +12,7 @@ Route::middleware('throttle:auth')->group(function () {
     Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
     Route::post('/reset-password', [AuthController::class, 'resetPassword']);
     Route::post('/email/resend', [AuthController::class, 'resendVerification']);
+    Route::post('/guest', [AuthController::class, 'guest']); // "Continue as guest", 10 per minute per address
 });
 
 // Signed + expiring link from the verification email (called by the frontend's /verify-email page)
