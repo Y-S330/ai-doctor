@@ -10,6 +10,9 @@ if [ -z "$APP_KEY" ]; then
   export APP_KEY="base64:${APP_SECRET}"
 fi
 
+# The API's own address (email links): set APP_URL, or Render tells it in RENDER_EXTERNAL_URL.
+export APP_URL="${APP_URL:-$RENDER_EXTERNAL_URL}"
+
 # 1. New database tables only (existing accounts and checks are kept), then cached settings for speed.
 php artisan migrate --force
 php artisan config:cache

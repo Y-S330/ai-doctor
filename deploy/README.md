@@ -29,7 +29,8 @@ Ready when one of these opens up: **Azure for Students** (after the GitHub Stude
 account), **Render** (with a small card of the student's own, e.g. a virtual prepaid card), or **PC + ngrok** for
 demos. The `Dockerfile` works on any of the container hosts: it listens on `PORT` (8080 by default), runs as a
 normal user, and fits in 256 MB (small opcache; Argon2id at OWASP's minimum, 19 MiB / 2 passes).
-Old host-specific files (render.yaml, the Hugging Face version) are kept in `../extra/h2-deploy-2026-12-10/`.
+On Render use **New → Blueprint** with `render.yaml` (it asks for the values in step 4 except `APP_URL`, which Render
+fills in itself). The Hugging Face version is kept in `../extra/h2-deploy-2026-12-10/`.
 
 ---
 
