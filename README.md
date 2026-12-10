@@ -51,7 +51,7 @@ password reset) are written to `backend\storage\logs\laravel.log`; open the link
 powershell -ExecutionPolicy Bypass -File scripts\test-all.ps1
 ```
 Runs: ML API tests (pytest), the medical-knowledge checker, backend tests (PHPUnit), website lint and
-type check, and, when the servers are running (`start-all.ps1 -TestMail`), the 39-step end-to-end API
+type check, and, when the servers are running (`start-all.ps1 -TestMail`), the 37-step end-to-end API
 test `scripts\test-api.ps1` (sign up → verify → sign in → checks → privacy between users → password reset
 → delete account).
 

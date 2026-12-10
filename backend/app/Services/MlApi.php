@@ -37,11 +37,6 @@ class MlApi
         return Cache::remember('ml_api.symptoms', now()->addHour(), fn () => $this->call('get', '/symptoms'));
     }
 
-    public function health(): array
-    {
-        return $this->call('get', '/health');
-    }
-
     private function call(string $method, string $path, array $body = []): array
     {
         try {

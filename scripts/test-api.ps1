@@ -83,24 +83,21 @@ $tb = (Call POST '/api/login' @{ email = $b; password = $pw }).json.token
 Check 'login with other capitals works (200)' ((Call POST '/api/login' @{ email = $a.ToUpper(); password = $pw }).code -eq 200)
 Check 'same email in other capitals cannot register again (422)' ((Call POST '/api/register' @{ name = 'User A'; email = $a.ToUpper(); password = $pw; password_confirmation = $pw }).code -eq 422)
 
-# --- Chats belong to the user ---
-Check 'chat without login is refused (401)' ((Call POST '/api/chat/create').code -eq 401)
-$chat = Call POST '/api/chat/create' $null $ta
-Check 'create chat (owned by A)' ($chat.code -eq 200 -and $chat.json.chat.user_id -eq $la.json.user.id) "user_id=$($chat.json.chat.user_id)"
-$cid = $chat.json.chat.id
+# --- Checks: answers in English and Arabic, and only the owner can see them ---
+Check 'check without login is refused (401)' ((Call POST '/api/checks' @{ symptoms = @('fever') }).code -eq 401)
 
 # LINKED: answer format of ml-api/main.py /predict (top 5, confidence level, urgency, disclaimer).
-$en = Call POST '/api/chat/send' @{ chat_id = $cid; message = 'burning when peeing, peeing often, bladder pain'; lang = 'en' } $ta
-$p = $en.json.prediction
-Check 'predict EN: UTI + level + disclaimer' ($en.code -eq 200 -and $p.predictions[0].id -eq 'urinary tract infection' -and $p.predictions.Count -eq 5 -and $p.confidence_level -and $p.disclaimer) "$($p.predictions[0].id) $($p.predictions[0].confidence)% $($p.confidence_level)"
+$en = Call POST '/api/checks' @{ symptoms = @('burning when peeing', 'peeing often', 'bladder pain'); lang = 'en' } $ta
+$p = $en.json.data.result
+Check 'predict EN: UTI + level + disclaimer' ($en.code -eq 201 -and $p.predictions[0].id -eq 'urinary tract infection' -and $p.predictions.Count -eq 5 -and $p.confidence_level -and $p.disclaimer) "$($p.predictions[0].id) $($p.predictions[0].confidence)% $($p.confidence_level)"
 
-$ar = Call POST '/api/chat/send' @{ chat_id = $cid; message = 'itching, skin_rash'; lang = 'ar' } $ta
-$topAr = $ar.json.prediction.predictions[0]
-Check 'predict AR: Arabic disease + doctor' ($ar.code -eq 200 -and $topAr.disease -match '\p{IsArabic}' -and $topAr.doctor -match '\p{IsArabic}') "$($topAr.disease)"
+$ar = Call POST '/api/checks' @{ symptoms = @('itching', 'skin_rash'); lang = 'ar' } $ta
+$topAr = $ar.json.data.result.predictions[0]
+Check 'predict AR: Arabic disease + doctor' ($ar.code -eq 201 -and $topAr.disease -match '\p{IsArabic}' -and $topAr.doctor -match '\p{IsArabic}') "$($topAr.disease)"
 
-Check 'B cannot read A''s chat (404)' ((Call GET "/api/chat/$cid/messages" $null $tb).code -eq 404)
-Check 'B cannot post into A''s chat (404)' ((Call POST '/api/chat/send' @{ chat_id = $cid; message = 'itching' } $tb).code -eq 404)
-Check 'A reads own chat (4 messages)' ((Call GET "/api/chat/$cid/messages" $null $ta).json.messages.Count -eq 4)
+$eid = $en.json.data.id
+Check 'A reads own check (200)' ((Call GET "/api/checks/$eid" $null $ta).code -eq 200)
+Check 'B cannot delete A''s check (404)' ((Call DELETE "/api/checks/$eid" $null $tb).code -eq 404)
 
 # --- Checks + history (LINKED: backend CheckController, ml-api /predict) ---
 $ck = Call POST '/api/checks' @{ symptoms = @('burning when peeing', 'peeing often'); lang = 'en' } $ta
@@ -143,13 +140,13 @@ Check 'delete with password (200)' ((Call DELETE '/api/user' @{ password = $pw }
 Check 'logout (200)' ((Call POST '/api/logout' $null $ta).code -eq 200)
 Check 'token dead after logout (401)' ((Call GET '/api/user' $null $ta).code -eq 401)
 
-# --- Deleting A also removes A's chats, messages and checks (cascade), and cleans up test users ---
+# --- Deleting A also removes A's checks (cascade), and cleans up test users ---
 $ta = (Call POST '/api/login' @{ email = $a; password = 'NewPass123!' }).json.token
 Check 'delete A with password (200)' ((Call DELETE '/api/user' @{ password = 'NewPass123!' } $ta).code -eq 200)
 $db = Join-Path $PSScriptRoot '..\backend\database\database.sqlite'
 $py = Join-Path $PSScriptRoot '..\ml-api\venv\Scripts\python.exe'
-$left = & $py -c "import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); a,b=int(sys.argv[2]),int(sys.argv[3]); print(c.execute('select (select count(*) from chats where id=?)+(select count(*) from messages where chat_id=?)+(select count(*) from checks where user_id=?)',(a,a,b)).fetchone()[0])" $db $cid $la.json.user.id
-Check 'A''s chat, messages + checks removed with account' ($left -eq '0') "rows left=$left"
+$left = & $py -c "import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); print(c.execute('select count(*) from checks where user_id=?',(int(sys.argv[2]),)).fetchone()[0])" $db $la.json.user.id
+Check 'A''s checks removed with account' ($left -eq '0') "rows left=$left"
 
 Write-Host ''
 if ($script:fail -eq 0) { Write-Host 'ALL PASSED' -ForegroundColor Green } else { Write-Host "$script:fail FAILED" -ForegroundColor Red; exit 1 }

@@ -22,8 +22,6 @@ php artisan test
 | `GET /api/checks`, `GET /api/checks/{id}` | yes | History (20 per page) and one result, only the user's own |
 | `DELETE /api/checks/{id}`, `DELETE /api/checks` | yes | Delete one or all |
 
-The older `/api/chat/*` endpoints and `/api/test-ai` are no longer used by the website; they stay until the final cleanup.
-
 Errors from the ML API come back as 422 (symptoms not recognised, with the ML API's message in the request's
 language) or 503 (service unavailable; the website shows its own translated message).
 

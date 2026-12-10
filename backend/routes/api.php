@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CheckController;
 use App\Http\Controllers\SymptomController;
 use Illuminate\Support\Facades\Route;
@@ -40,12 +39,4 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/checks/{id}', [CheckController::class, 'show'])->whereNumber('id');
     Route::delete('/checks/{id}', [CheckController::class, 'destroy'])->whereNumber('id');
     Route::delete('/checks', [CheckController::class, 'destroyAll']);
-
-    // Older chat endpoints: no longer used by the website, kept until the final cleanup (see ChatController)
-    Route::post('/chat/create', [ChatController::class, 'createChat']);
-    Route::post('/chat/send', [ChatController::class, 'sendMessage'])->middleware('throttle:predict');
-    Route::get('/chat/{id}/messages', [ChatController::class, 'getMessages']);
 });
-
-// Is the ML API reachable? (older endpoint, kept until the final cleanup)
-Route::get('/test-ai', [ChatController::class, 'testAiConnection'])->middleware('throttle:auth');

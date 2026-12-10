@@ -170,8 +170,8 @@ search words unique, no medicine names or treatment advice.
 |---|---|---|
 | Model service | 45 pytest checks (21 tests, some run on several inputs: answers, Arabic, negation, symptom names with commas, red flags, no medicine, limits, follow-up) | all pass |
 | Medical texts | `check_knowledge.py` | all OK |
-| Backend | 36 PHPUnit tests (accounts, email verification and password reset, ownership, password rules, checks, errors from the model service, safe headers) | all pass |
-| Whole system | `scripts/test-api.ps1`: 39 end-to-end steps against the running services | all pass |
+| Backend | 34 PHPUnit tests (accounts, email verification and password reset, ownership, password rules, checks, errors from the model service, safe headers) | all pass |
+| Whole system | `scripts/test-api.ps1`: 37 end-to-end steps against the running services | all pass |
 | Website | ESLint, TypeScript check, production build; manual browser test in EN/AR, desktop and phone | clean |
 
 `scripts/test-all.ps1` runs all of it.

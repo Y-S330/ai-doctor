@@ -26,7 +26,6 @@ abstract class TestCase extends BaseTestCase
             '*/match' => Http::response(['matched' => [['input' => 'fever', 'id' => 'fever', 'name' => 'Fever']],
                                          'unknown' => [], 'message' => null]),
             '*/symptoms' => Http::response(['categories' => [], 'symptoms' => [['id' => 'fever']]]),
-            '*/health' => Http::response(['status' => 'ok', 'model_version' => 'nb-test']),
         ]);
     }
 }

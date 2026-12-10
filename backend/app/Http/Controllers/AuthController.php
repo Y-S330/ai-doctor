@@ -179,7 +179,7 @@ class AuthController extends Controller
         }
 
         // Everything goes: sign-in tokens, any open password-reset code, then the user
-        // (chats, messages and checks are removed by cascading foreign keys).
+        // (checks are removed by a cascading foreign key).
         // LINKED: the privacy page (frontend src/app/privacy) promises this.
         $user->tokens()->delete();
         Password::broker()->deleteToken($user);
